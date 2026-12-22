@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Bento design tokens (from A · Bento grid-html) */
+  --color-canvas: #f3f2ef;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f7f6f3;
+  --color-ink: #1b1a18;
+  --color-ink-muted: #5c5952;
+  --color-ink-soft: #c9c6bf;
+  --color-stroke: #d6d3cc;
+  --color-stroke-subtle: #e7e4dc;
+
+  --color-bento-orange: #ff7a29;
+  --color-bento-orange-hover: #f26b17;
+  --color-bento-link: #9a3c00;
+  --color-bento-link-hover: #6e2b00;
+  --color-bento-blush: #ffd9d6;
+  --color-bento-blush-ink: #8f2d27;
+  --color-bento-amber: #ffe7b3;
+  --color-bento-amber-ink: #8a5a00;
+  --color-bento-mint: #d8f0dc;
+  --color-bento-mint-ink: #1f6a33;
+  --color-bento-sky: #dce8f7;
+  --color-bento-sky-ink: #1e4d82;
+
+  /* shadcn compatibility */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+}
+
+:root {
+  --background: #f3f2ef;
+  --foreground: #1b1a18;
+  --card: #ffffff;
+  --card-foreground: #1b1a18;
+  --popover: #ffffff;
+  --popover-foreground: #1b1a18;
+  --primary: #1b1a18;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f6f3;
+  --secondary-foreground: #1b1a18;
+  --muted: #f7f6f3;
+  --muted-foreground: #5c5952;
+  --accent: #ff7a29;
+  --accent-foreground: #1b1a18;
+  --destructive: #c43b31;
+  --border: #d6d3cc;
+  --input: #d6d3cc;
+  --ring: #1b1a18;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-stroke-subtle outline-ink/30;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #f3f2ef;
+    color: #1b1a18;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f3f2ef;
+    color: #1b1a18;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.bento-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e7e4dc;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.bento-card-hover:hover {
+  border-color: #d6d3cc;
+  box-shadow: 0 10px 30px -18px rgba(27, 26, 24, 0.18);
+  transform: translateY(-1px);
+}
+
+.bento-pill {
+  border-radius: 9999px;
+  transition: background-color 150ms ease, transform 120ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.bento-pill:active {
+  transform: scale(0.98);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom warm subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3cc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b5ac;
+}
+
+@keyframes bento-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-bento-in {
+  animation: bento-fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bento-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: bento-slide-in-right 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
