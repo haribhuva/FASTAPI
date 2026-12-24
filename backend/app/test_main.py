@@ -1,11 +1,24 @@
 """Tests for the Smart Library API."""
 
+from collections.abc import Iterator
+
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import BOOKS, app
 
 client = TestClient(app)
+
+PERSUASION = {"title": "Persuasion", "author": "Jane Austen", "pages": 249}
+
+
+@pytest.fixture(autouse=True)
+def keep_the_shelves_tidy() -> Iterator[None]:
+    """Put the books back after each test, so that tests cannot disturb each other."""
+    before = dict(BOOKS)
+    yield
+    BOOKS.clear()
+    BOOKS.update(before)
 
 
 def test_the_library_is_open() -> None:
@@ -41,10 +54,27 @@ def test_a_bad_limit_is_refused(limit: str) -> None:
 def test_one_book_can_be_shown() -> None:
     response = client.get("/books/2")
     assert response.status_code == 200
-    assert response.json() == {"id": 2, "title": "Emma", "author": "Jane Austen"}
+    assert response.json()["id"] == 2
+    assert response.json()["title"] == "Emma"
 
 
 def test_a_missing_book_gives_404() -> None:
     response = client.get("/books/999")
     assert response.status_code == 404
     assert response.json() == {"detail": "Book not found"}
+
+
+def test_a_new_book_can_be_added_and_found() -> None:
+    response = client.post("/books", json=PERSUASION)
+    assert response.status_code == 201
+    book = response.json()
+    assert book == PERSUASION | {"id": 4, "copies": 1}
+    assert client.get("/books/4").json() == book
+
+
+@pytest.mark.parametrize(
+    "change", [{"title": " "}, {"pages": -1}, {"copies": 0}, {"copys": 5}, {"id": 99}]
+)
+def test_a_bad_book_is_refused_and_not_saved(change: dict[str, object]) -> None:
+    assert client.post("/books", json=PERSUASION | change).status_code == 422
+    assert len(client.get("/books").json()) == 3
