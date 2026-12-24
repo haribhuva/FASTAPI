@@ -19,6 +19,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
 | Branch | A separate line of saved work in Git. Changes on one branch do not alter another. | Setup |
 | Bug | A mistake in a program. | Lesson 1 |
+| Bulk change | One command that changes many rows, without loading them as objects. | Lesson 34 |
 | Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
 | Call | Using a function. | Lesson 3 |
 | Cartesian product | Every row of one list next to every row of another. | Lesson 33 |
@@ -169,6 +170,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | SQLAlchemy | The best-known database package for Python. | Lesson 27 |
 | SQLite | A small database that keeps everything in one file. | Lesson 25 |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
+| Stale object | An object whose values are older than those in the table. | Lesson 34 |
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
