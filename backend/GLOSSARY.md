@@ -23,15 +23,19 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Circular import | Two files need each other, so Python cannot finish reading either of them. | Lesson 18 |
 | Class | A description of what every object of one kind has. The blank form. | Lesson 4 |
 | Client | The side that asks. | Lesson 6 |
+| Column | One kind of fact in a table, such as the title. | Lesson 25 |
 | Command | A typed instruction that tells the computer to do one thing. | Setup |
 | Commit | A saved snapshot of the project in Git, with a short message. | Setup |
+| Commit (database) | "This is final, keep it." Without it, a change is lost. | Lesson 25 |
 | `conftest.py` | A file that pytest reads by itself. Its fixtures work in the whole folder. | Lesson 24 |
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
+| Constraint | A rule inside a table, such as `NOT NULL` or `UNIQUE`. It holds for every program. | Lesson 25 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
+| Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
@@ -94,6 +98,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Mutation testing | Damaging the code on purpose, to see whether a test notices. | Lesson 24 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
+| `NULL` | SQL's word for "no value". | Lesson 25 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
 | Package | Code written by other people that your project can use. | Setup |
@@ -102,6 +107,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
+| Primary key | The column that names each row. It is different for each row, and never changes. | Lesson 25 |
 | Process | A running program with its own memory. | Lesson 20 |
 | Production | The place where real people use the app. | Lesson 12 |
 | Protocol | An agreement about how two sides talk. | Lesson 6 |
@@ -119,7 +125,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Response | The answer sent by a server. | Lesson 6 |
 | `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |
 | REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
+| Rollback | Taking back all changes since the last commit. | Lesson 25 |
 | Router (`APIRouter`) | A group of routes that an app can include. | Lesson 18 |
+| Row | One thing in a table, such as one book. | Lesson 25 |
 | `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
@@ -128,11 +136,15 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
 | Source code | The text that programmers write to make a program. | Setup |
+| SQL | The language for speaking to a relational database. You say what you want, not how to get it. | Lesson 25 |
+| SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
+| SQLite | A small database that keeps everything in one file. | Lesson 25 |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |
+| Table | Rows and columns that hold facts about one kind of thing. | Lesson 25 |
 | Task | A job that has been handed to the event loop. | Lesson 13 |
 | Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |

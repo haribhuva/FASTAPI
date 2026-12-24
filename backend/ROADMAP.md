@@ -75,7 +75,7 @@ output models, clear errors, and tests. Start with the
 
 | Status | # | Title | After it, you can | Needs | Type |
 |---|---|---|---|---|---|
-| ⬜ | 25 | Tables, keys and plain SQL | Store and find books without an ORM | 7 | core |
+| ✅ | 25 | Tables, keys and plain SQL | Store and find books without an ORM | 7 | core |
 | ⬜ | 26 | Relationships, joins and normalisation | Design tables without duplicated facts | 25 | core |
 | ⬜ | 27 | Engine, connection, pool, transaction | Explain how Python talks to a database | 5, 26 | core |
 | ⬜ | 28 | Core vs ORM, and the Session | Choose the right tool for a query | 27 | core |
