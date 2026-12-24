@@ -1,205 +1,188 @@
-# FastAPI + Next.js Full-Stack Application
+# Smart Library: FastAPI Course + Next.js Workspace
 
-[![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.141%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Next.js](https://img.shields.io/badge/Next.js-16.3%2B-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.2%2B-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Package Manager: uv](https://img.shields.io/badge/uv-Package_Manager-DE5B43?logo=astral&logoColor=white)](https://github.com/astral-sh/uv)
+[![Python](https://img.shields.io/badge/Python-3.14-blue?logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.1-D71F00?logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.3-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A modern, full-stack web application workspace combining a high-performance **FastAPI** backend with a responsive **Next.js 16 & React 19** frontend. Built for rapid development, testing API integrations, and scalable layered architecture.
+This repository holds two projects:
 
----
+- **[`backend/`](backend)**: a step-by-step FastAPI and SQLAlchemy course for beginners. Its lessons build one real project, the **Smart Library API**, which manages books, members, loans and reviews.
+- **[`frontend/`](frontend)**: an HR workspace interface with a Bento Grid design, built with Next.js. It runs on demo data.
+
+The two are **not connected yet**. See [Current status](#current-status).
 
 <p align="center">
-  <img src="assets/FastAPI.png" alt="FastAPI Application Banner" width="800" style="border-radius: 8px;">
+  <img src="assets/FastAPI.png" alt="FastAPI banner" width="800">
 </p>
 
----
+## Contents
 
-## 📋 Table of Contents
+- [Current status](#current-status)
+- [Run the backend](#run-the-backend)
+- [Run the frontend](#run-the-frontend)
+- [API overview](#api-overview)
+- [The course](#the-course)
+- [Tests and checks](#tests-and-checks)
+- [Project structure](#project-structure)
+- [License](#license)
 
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Architecture](#-project-architecture)
-- [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Backend Setup](#backend-setup)
-  - [Frontend Setup](#frontend-setup)
-- [API Reference](#-api-reference)
-- [Testing](#-testing)
-- [License](#-license)
+## Current status
 
----
+| Part | Status |
+|---|---|
+| Course | Lessons 1 to 69 of 103 are written (parts A to D) |
+| Smart Library API | Works, with login, roles, migrations and rate limits |
+| Frontend pages | Work with demo data, which is saved in your browser |
+| Frontend login | Does not work with the API yet: the form sends a `username`, but the API expects an `email`. Open [`/homepage`](http://localhost:3000/homepage) directly instead |
 
-## ⚡ Features
+## Run the backend
 
-- **High-Performance FastAPI Backend**: Async-ready Python backend powered by Uvicorn and Pydantic v2 validation.
-- **PostgreSQL + SQLAlchemy Async**: `asyncpg` engine with auto table-create on startup (dev only, Alembic later).
-- **Modern Next.js 16 Frontend**: Built with React 19, TypeScript, Next.js App Router, Tailwind CSS v4, and shadcn/ui components.
-- **Blazing Fast Package Management**: Python dependencies managed with **[uv](https://github.com/astral-sh/uv)** for fast virtual environment management and deterministic locks.
-- **Minimal Layered Base**: `api` / `db` / `service` / `constants` — add modules as development goes further.
-- **Built-in API Docs**: Auto-generated interactive OpenAPI docs available via Swagger UI and ReDoc.
-
----
-
-## 🛠️ Tech Stack
-
-### Backend
-- **Framework**: [FastAPI](https://fastapi.tiangolo.com/) (v0.141+)
-- **Language**: Python 3.12+
-- **ASGI Server**: [Uvicorn](https://www.uvicorn.org/)
-- **Package Manager**: [uv](https://github.com/astral-sh/uv)
-- **Data Validation**: [Pydantic](https://docs.pydantic.dev/)
-- **Testing & Tooling**: Pytest, HTTPX, Black
-
-### Frontend
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
-- **Library**: [React 19](https://react.dev/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) & Base UI
-- **Linter**: ESLint (`eslint-config-next`)
-
----
-
-## 📁 Project Architecture
-
-```text
-FASTAPI/
-├── assets/                       # Static media assets & documentation references
-│   ├── FastAPI.png               # Project banner image
-│   └── fastapi-modern-python-web-development.pdf # Reference documentation
-├── backend/                      # FastAPI Python Application
-│   ├── pyproject.toml            # Backend dependencies & scripts configuration
-│   ├── uv.lock                   # Deterministic package lockfile
-│   ├── .env                      # DB_URL (e.g. postgresql+asyncpg://...)
-│   ├── README.md                 # Backend DB setup guide
-│   └── app/                      # Source code
-│       ├── main.py               # FastAPI entrypoint + lifespan (creates tables)
-│       ├── constants/            # Env config (DB_URL)
-│       ├── db/                   # engine.py, model.py (Base, Login, Task)
-│       ├── api/v1/endpoints/     # Route controllers (auth.py)
-│       ├── service/              # Business logic (add as you go)
-│       └── test/                 # Tests (add as you go)
-├── frontend/                     # Next.js 16 + React 19 Application
-│   ├── package.json              # Frontend dependencies and scripts
-│   ├── next.config.ts            # Next.js configuration
-│   ├── components.json           # shadcn/ui configuration
-│   ├── app/                      # Next.js App Router (pages & layouts)
-│   │   ├── layout.tsx            # Root layout component
-│   │   ├── page.tsx              # Main entry page
-│   │   ├── globals.css           # Global Tailwind CSS styles
-│   │   └── homepage/             # Homepage view
-│   ├── components/               # Reusable UI components (shadcn/ui, Base UI)
-│   └── lib/                      # Utility functions & helpers
-└── README.md                     # Repository documentation
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Ensure you have the following installed on your machine:
-- **Python**: `>= 3.12`
-- **Node.js**: `>= 18.0.0`
-- **uv**: (Recommended) Fast Python package installer (`pip install uv` or `curl -LsSf https://astral.sh/uv/install.sh | sh`)
-
----
-
-### Backend Setup
-
-1. **Navigate to the backend directory**:
-   ```bash
-   cd backend
-   ```
-
-2. **Install dependencies**:
-   Using `uv` (recommended):
-   ```bash
-   uv sync
-   ```
-
-   *Alternatively, using standard `pip`*:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-   pip install -e .
-   ```
-
-3. **Start the FastAPI Development Server**:
-    Using `uv`:
-    ```bash
-    uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-    ```
-    
-    The backend API will now be running at `http://localhost:8000`.
-    Tables are auto-created on startup via `lifespan`. See `backend/README.md` for manual DB init.
-
----
-
-### Frontend Setup
-
-1. **Navigate to the frontend directory**:
-   ```bash
-   cd frontend
-   ```
-
-2. **Install Node dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the Next.js Development Server**:
-   ```bash
-   npm run dev
-   ```
-
-   Open your browser and navigate to `http://localhost:3000`.
-
----
-
-## 📖 API Reference
-
-FastAPI automatically generates interactive API documentation. Once the backend server is running, you can access:
-
-- **Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **ReDoc**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
-
-Current endpoints live under `backend/app/api/v1/endpoints/` (e.g. `POST /login`).
-Add new routers there as development goes further.
-
----
-
-## 🧪 Testing & Linting
-
-### Backend Unit Tests
-
-Run the test suite using `pytest`:
+You need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The project uses Python 3.14.
 
 ```bash
-cd backend
-uv run pytest
+git clone https://github.com/haribhuva/FASTAPI.git
+cd FASTAPI/backend
+uv sync                             # install the exact locked packages
+uv run alembic upgrade head         # create the tables
+uv run python -m app.add_examples   # add three example books
+uv run uvicorn app.main:app --reload --no-proxy-headers --no-access-log
 ```
 
-### Frontend Linting
+Then open the interactive documentation at <http://127.0.0.1:8000/docs>.
 
-Run ESLint to verify code quality and formatting:
+Without any settings, the app keeps its data in a SQLite file, `backend/library.db`.
+
+### Use PostgreSQL instead
+
+You also need [Docker](https://docs.docker.com/get-started/get-docker/). In `backend/`, copy the example settings:
+
+```bash
+cp .env.example .env
+```
+
+Choose your own `LIBRARY_DATABASE_PASSWORD` in `.env`, and then start the database:
+
+```bash
+docker compose up --detach --wait
+```
+
+Now run the `alembic`, `add_examples` and `uvicorn` commands from above again. Git ignores `.env`, so your password stays on your computer.
+
+### Become a librarian
+
+Changing books needs a librarian. Join with `POST /members` in `/docs`, and then run this in `backend/`:
+
+```bash
+uv run python -m app.make_librarian your@email.example
+```
+
+Then log in with `POST /login` on the same page.
+
+## Run the frontend
+
+You need [Node.js](https://nodejs.org/) 20.9 or newer. From the project root:
 
 ```bash
 cd frontend
-npm run lint
+npm ci
+npm run dev
 ```
 
----
+Then open <http://localhost:3000/homepage>.
 
-## 📄 License
+| Page | Address |
+|---|---|
+| Home | `/homepage` |
+| Admin | `/admin` |
+| Employees | `/employees`, `/employees/new` |
+| Requests | `/requests` |
+| Calendar | `/calendar` |
+| Settings | `/settings` |
 
-Distributed under the MIT License. See [`LICENSE`](LICENSE) for more details.
+## API overview
 
-Developed with ❤️ by **[haribhuva](https://github.com/haribhuva)**.
+| Address | Methods | Who may use it |
+|---|---|---|
+| `/books`, `/books/{book_id}` | `GET` | everybody |
+| `/books`, `/books/{book_id}` | `POST`, `PUT`, `DELETE` | librarians |
+| `/books/{book_id}/reviews` | `GET` | everybody |
+| `/books/{book_id}/reviews` | `POST` | members |
+| `/members` | `POST` | everybody |
+| `/members/{member_id}` | `GET` | librarians |
+| `/loans` | `GET`, `POST` | members for themselves, librarians for everybody |
+| `/loans/{loan_id}` | `DELETE` | librarians |
+| `/login`, `/logout` | `POST` | everybody |
+| `/me` | `GET` | members |
+| `/me/password` | `PUT` | members |
+| `/me/sessions` | `DELETE` | members |
 
+"Members" means anybody who is logged in. The [app's own README](backend/app/README.md) explains each file.
+
+## The course
+
+Each lesson explains one problem from first principles, with small scripts that work, break and then improve.
+
+| Part | Subject | Lessons | Status |
+|---|---|---|---|
+| A | Foundations | 1–7 | ✅ written |
+| B | FastAPI core | 8–24 | ✅ written |
+| C | Database and SQLAlchemy | 25–48 | ✅ written |
+| D | Middleware and security | 49–69 | ✅ written |
+| E | Production and optimisation | 70–83 | ⬜ planned |
+| F | AI engineering with FastAPI | 84–99 | ⬜ planned |
+| G | Capstone | 100–103 | ⬜ planned |
+
+Start here:
+
+1. [Setup guide](backend/docs/SETUP.md): prepare your computer
+2. [Roadmap](backend/ROADMAP.md): all lessons and checkpoints
+3. [Lesson 1](backend/lessons/lesson_01_toolbox): your toolbox
+4. [Glossary](backend/GLOSSARY.md): the meaning of new words
+
+## Tests and checks
+
+In `backend/`:
+
+```bash
+uv run pytest app        # test the Smart Library API
+uv run pytest            # test the app and all lessons (takes a few minutes)
+uv run ruff check .      # look for mistakes
+```
+
+In `frontend/`:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Project structure
+
+```text
+FASTAPI/
+├── backend/
+│   ├── app/            # the Smart Library API and its tests
+│   ├── lessons/        # one folder for each lesson, and the checkpoints
+│   ├── migrations/     # the history of the database tables (Alembic)
+│   ├── docs/           # setup guide and course rules
+│   ├── compose.yaml    # PostgreSQL in Docker
+│   ├── .env.example    # example settings
+│   ├── GLOSSARY.md
+│   └── ROADMAP.md
+├── frontend/
+│   ├── app/            # pages (Next.js App Router)
+│   ├── components/     # Bento Grid and shared components
+│   ├── lib/            # demo data, types and helpers
+│   └── public/         # images and icons
+├── assets/             # README banner and reference book
+└── LICENSE
+```
+
+## License
+
+The code is available under the [MIT License](LICENSE).
+
+Made by [haribhuva](https://github.com/haribhuva).
