@@ -16,14 +16,19 @@ SAFE_HEADERS = {
 }
 
 
+# For one year, the browser uses only HTTPS for us, even if a link says http.
+ONLY_HTTPS = {"Strict-Transport-Security": "max-age=31536000"}
+
+
 class SafeHeaders:
-    def __init__(self, app: ASGIApp) -> None:
+    def __init__(self, app: ASGIApp, only_https: bool = False) -> None:
         self.app = app
+        self.headers = SAFE_HEADERS | (ONLY_HTTPS if only_https else {})
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         async def send_safely(message: Message) -> None:
             if message["type"] == "http.response.start":
-                MutableHeaders(scope=message).update(SAFE_HEADERS)
+                MutableHeaders(scope=message).update(self.headers)
             await send(message)
 
         await self.app(scope, receive, send_safely)
@@ -42,12 +47,15 @@ class OnlyOurPages:
 
     def is_ours(self, headers: Headers) -> bool:
         origin = headers.get("origin")
-        if origin is not None:
-            our_own = urlsplit(origin).netloc == headers.get("host")
-            return our_own or origin in self.allowed_origins
-        # Every modern browser sends this. Programs such as curl send neither,
+        if origin in self.allowed_origins:
+            return True
+        # Modern browsers judge this themselves, and look at http or https too.
+        site = headers.get("sec-fetch-site")
+        if site is not None:
+            return site in {"same-origin", "none"}
+        # Old browsers send only Origin. Programs such as curl send neither,
         # but they do not hold the cookies of our visitors.
-        return headers.get("sec-fetch-site", "none") in {"same-origin", "none"}
+        return origin is None or urlsplit(origin).netloc == headers.get("host")
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         changing = scope["type"] == "http" and scope["method"] not in ONLY_READING

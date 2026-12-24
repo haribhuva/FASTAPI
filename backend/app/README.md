@@ -8,6 +8,9 @@ uv run python -m app.add_examples   # three books, only on empty shelves
 uv run uvicorn app.main:app --reload --no-proxy-headers
 ```
 
+This folder shows the **newest** state of the project. Older lessons describe how it looked at their time.
+So a command from lesson 20 may now ask for a login. `git log --oneline -- app` shows which lessons changed it.
+
 The address in your `.env` file decides where the books are kept. From lesson 36 on, that is PostgreSQL in Docker, so start it first: `docker compose up --detach --wait`. Without an address, the app uses the file `library.db`.
 
 Then open http://127.0.0.1:8000/docs. Since lesson 57, most changes need a librarian. Join with `POST /members`, and then run:

@@ -66,6 +66,7 @@ def test_a_bucket_fills_up_again_and_old_ones_are_forgotten() -> None:
         ({"Sec-Fetch-Site": "same-origin"}, True),
         ({"Origin": "https://evil.example", "Sec-Fetch-Site": "cross-site"}, False),
         ({"Origin": "null"}, False),
+        ({"Origin": "http://localhost", "Sec-Fetch-Site": "cross-site"}, False),
         ({"Origin": "https://evil.localhost"}, False),
         ({"Sec-Fetch-Site": "cross-site"}, False),
         ({"Sec-Fetch-Site": "same-site"}, False),

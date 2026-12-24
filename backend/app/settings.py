@@ -1,11 +1,14 @@
 """Settings that may differ between computers. See .env.example."""
 
 from functools import lru_cache
-from typing import Annotated
+from typing import Annotated, Literal, Self
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL, make_url
+
+# The one from .env.example. Everybody knows it.
+EXAMPLE_PASSWORD = "choose-a-long-password"  # noqa: S105
 
 
 class Settings(BaseSettings):
@@ -17,6 +20,9 @@ class Settings(BaseSettings):
         # The password is a secret, so errors must not print the values.
         hide_input_in_errors=True,
     )
+
+    # "production" means: on the internet. Then dangerous settings are refused.
+    environment: Literal["local", "production"] = "local"
 
     # At least 10, because /books shows 10 books when nobody asks for a limit.
     max_books_per_page: Annotated[int, Field(ge=10, le=1_000)] = 100
@@ -36,6 +42,29 @@ class Settings(BaseSettings):
     # Each address may send this many requests at once, and then so many each second.
     burst_of_requests: Annotated[int, Field(ge=1)] = 60
     requests_per_second: Annotated[float, Field(gt=0)] = 10
+
+    @model_validator(mode="after")
+    def refuse_dangerous_settings(self) -> Self:
+        """Better no app than an open one (lesson 60). The texts name no values."""
+        if self.environment == "local":
+            return self
+        password = self.database_password.get_secret_value()
+        rules = {
+            "database_password needs at least 15 letters of your own": (
+                len(password) >= 15 and password != EXAMPLE_PASSWORD
+            ),
+            "secure_cookies must be true": self.secure_cookies,
+            "allowed_hosts must name your hosts": (
+                bool(self.allowed_hosts) and "*" not in self.allowed_hosts
+            ),
+            "allowed_origins must begin with https://": all(
+                origin.startswith("https://") for origin in self.allowed_origins
+            ),
+        }
+        problems = [problem for problem, good in rules.items() if not good]
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
 
     def database_address(self) -> URL:
         """Join the address and the password. A SQLite file has no password."""

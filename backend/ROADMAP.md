@@ -128,10 +128,10 @@ same moment. Prove it with a test. Start with the
 | ✅ | 56 | CSRF | Protect cookie-based logins | 51, 54 | core |
 | ✅ | 57 | OAuth2 scopes and roles | Separate members from librarians | 54 | core |
 | ✅ | 58 | Object-level permissions | Stop one member reading another's loans | 57 | core |
-| ⬜ | 59 | A01 Broken Access Control, with SSRF | Find and close access holes | 58 | core |
-| ⬜ | 60 | A02 Security Misconfiguration | Check settings before release | 12, 51 | core |
-| ⬜ | 61 | A03 Software Supply Chain Failures | Check and lock packages | 1 | core |
-| ⬜ | 62 | A04 Cryptographic Failures | Protect stored and moving data | 53 | core |
+| ✅ | 59 | A01 Broken Access Control, with SSRF | Find and close access holes | 58 | core |
+| ✅ | 60 | A02 Security Misconfiguration | Check settings before release | 12, 51 | core |
+| ✅ | 61 | A03 Software Supply Chain Failures | Check and lock packages | 1 | core |
+| ✅ | 62 | A04 Cryptographic Failures | Protect stored and moving data | 53 | core |
 | ⬜ | 63 | A05 Injection | Prove and block SQL injection | 28 | core |
 | ⬜ | 64 | A06 Insecure Design | Think like an attacker before coding | 40, 58 | core |
 | ⬜ | 65 | A07 Authentication Failures | Defend the login against guessing | 52, 55 | core |

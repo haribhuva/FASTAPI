@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from app.settings import Settings
+from app.settings import EXAMPLE_PASSWORD, Settings
 
 EXAMPLE = Path(__file__).parent.parent / ".env.example"
 
@@ -42,3 +42,35 @@ def test_the_password_is_joined_but_never_printed(
     settings = Settings()
     assert settings.database_address().password == "p@ss/word"
     assert "p@ss" not in f"{settings} {settings.database_address()}"
+
+
+SAFE = {
+    "environment": "production",
+    "database_password": "seven quiet otters",
+    "secure_cookies": True,
+    "allowed_hosts": ["library.example"],
+    "allowed_origins": ["https://library.example"],
+}
+
+
+def test_safe_settings_may_go_on_the_internet() -> None:
+    assert Settings(**SAFE).environment == "production"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"database_password": EXAMPLE_PASSWORD},
+        {"database_password": "short"},
+        {"secure_cookies": False},
+        {"allowed_hosts": ["*"]},
+        {"allowed_hosts": []},
+        {"allowed_origins": ["http://library.example"]},
+        {"allowed_origins": ["*"]},
+    ],
+)
+def test_dangerous_settings_stop_the_app(change: dict[str, object]) -> None:
+    with pytest.raises(ValidationError) as caught:
+        Settings(**(SAFE | change))
+    # The text may land in a log. It must not contain the password.
+    assert str(change.get("database_password", "otters")) not in str(caught.value)

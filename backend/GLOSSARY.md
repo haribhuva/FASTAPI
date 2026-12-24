@@ -80,6 +80,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Docker | A tool that runs a program in a closed box, with everything that it needs. | Lesson 36 |
 | Driver | The package that talks to one kind of database. | Lesson 27 |
 | Eager loading | Fetching linked things in advance, with the first question. | Lesson 33 |
+| Encryption | Hiding a text with a key, so that only somebody with the key can read it again. | Lesson 62 |
 | Engine | SQLAlchemy's entrance to a database. It knows the address, and owns the pool. | Lesson 27 |
 | Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
 | Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
@@ -101,10 +102,12 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | GIL | A rule inside normal Python: only one thread of a program runs Python code at a time. | Lesson 20 |
 | GitHub | A website that stores Git repositories. | Lesson 2 |
 | Greenlet | A small helper with which SQLAlchemy can stop in the middle of normal code and wait. | Lesson 35 |
+| Hash | A calculation that turns any text into a value of fixed length. It cannot be calculated back. | Lesson 53 |
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
 | Header | A labelled fact about a request or a response. | Lesson 6 |
 | Helper thread | A second line of work beside the event loop. FastAPI runs normal `def` functions there. | Lesson 14 |
 | Host header | The name of the server that a visitor wants to reach. A visitor can forge it. | Lesson 51 |
+| HSTS | A header that tells the browser: use only HTTPS with us. | Lesson 60 |
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
@@ -219,6 +222,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Row | One thing in a table, such as one book. | Lesson 25 |
 | Salt | Random letters that are hashed together with a password, so that equal passwords look different. | Lesson 53 |
 | SameSite | A rule in a cookie: when does the browser keep it back? | Lesson 56 |
+| SBOM | A list of all parts of a program, in a form that other programs can read. | Lesson 61 |
 | Scope | A word in a token that says what one may do with this token. | Lesson 57 |
 | `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
@@ -237,6 +241,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
 | SQLAlchemy | The best-known database package for Python. | Lesson 27 |
 | SQLite | A small database that keeps everything in one file. | Lesson 25 |
+| SSRF | An attacker makes your server send requests to places that they cannot reach themselves. | Lesson 59 |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Stale object | An object whose values are older than those in the table. | Lesson 34 |
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
@@ -245,6 +250,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Statistics | What the database knows about the values in a table. It uses this to choose a way. | Lesson 41 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |
+| Supply chain | Everything that comes into your project from others, such as packages and tools. | Lesson 61 |
 | Table | Rows and columns that hold facts about one kind of thing. | Lesson 25 |
 | Table lock | A lock on a whole table. Some commands take a strong one, and stop everybody. | Lesson 43 |
 | Task | A job that has been handed to the event loop. | Lesson 13 |

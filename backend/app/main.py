@@ -18,7 +18,14 @@ set_up_logs()
 settings = get_settings()
 buckets = Buckets(settings.burst_of_requests, settings.requests_per_second)
 
-app = FastAPI(title="Smart Library", max_body_size=MOST_BYTES)
+on_the_internet = settings.environment == "production"
+
+app = FastAPI(
+    title="Smart Library",
+    max_body_size=MOST_BYTES,
+    # Without the list of all routes, /docs is gone too.
+    openapi_url=None if on_the_internet else "/openapi.json",
+)
 add_error_handlers(app)
 # The last one is the outermost one. Read this list from the bottom to the top.
 app.add_middleware(GZipMiddleware, minimum_size=1_000, compresslevel=5)
@@ -33,7 +40,7 @@ app.add_middleware(
     expose_headers=["X-Request-ID", "Retry-After"],
 )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
-app.add_middleware(SafeHeaders)
+app.add_middleware(SafeHeaders, only_https=on_the_internet)
 app.add_middleware(RequestFacts)
 app.include_router(login.router)
 app.include_router(books.router)
