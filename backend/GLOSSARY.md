@@ -8,7 +8,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | API key | A password that one program uses with another program's service. | Lesson 12 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
+| `async def` | Makes a function that can pause while it waits. | Lesson 13 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
+| `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
 | Body | The main data inside a request or a response. | Lesson 6 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
 | Branch | A separate line of saved work in Git. Changes on one branch do not alter another. | Setup |
@@ -22,6 +24,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
+| Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
@@ -32,6 +35,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
+| Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
@@ -96,9 +100,11 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
+| Task | A job that has been handed to the event loop. | Lesson 13 |
 | Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |
 | TestClient | A tool that sends requests to your app inside a test, without a server. | Lesson 8 |
+| Time limit (timeout) | The longest time that we are willing to wait. | Lesson 13 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
