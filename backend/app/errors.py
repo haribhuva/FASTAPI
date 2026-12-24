@@ -30,6 +30,12 @@ class MemberNotFoundError(LibraryError):
     detail = "Member not found"
 
 
+class EmailTakenError(LibraryError):
+    status_code = 409
+    code = "email_taken"
+    detail = "A member with this email address exists already"
+
+
 def answer_library_error(request: Request, error: LibraryError) -> JSONResponse:
     """Answer with the status and the code that the error carries."""
     return JSONResponse(

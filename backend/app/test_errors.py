@@ -5,22 +5,23 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.errors import add_error_handlers
-from app.main import app
-
-client = TestClient(app)
 
 
 @pytest.mark.parametrize(
     ("path", "code"),
     [("/books/999999", "book_not_found"), ("/members/999999", "member_not_found")],
 )
-def test_a_missing_thing_has_its_own_code(path: str, code: str) -> None:
+def test_a_missing_thing_has_its_own_code(
+    client: TestClient, path: str, code: str
+) -> None:
     response = client.get(path)
     assert response.status_code == 404
     assert response.json()["code"] == code
 
 
-def test_a_422_names_the_field_but_does_not_repeat_the_value() -> None:
+def test_a_422_names_the_field_but_does_not_repeat_the_value(
+    client: TestClient,
+) -> None:
     sent = {"name": "Asha", "email": "asha@example.com", "password": "my-secret-word"}
     response = client.post("/members", json=sent)
     assert response.status_code == 422

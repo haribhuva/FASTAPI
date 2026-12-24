@@ -1,0 +1,43 @@
+"""Tests for the database itself: files, rules and the real way to open it."""
+
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.add_examples import add_examples
+from app.main import app
+from app.models import Book
+from app.settings import get_settings
+
+
+def test_books_are_still_there_after_a_restart(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("LIBRARY_DATABASE_URL", f"sqlite:///{tmp_path}/real.db")
+    get_settings.cache_clear()
+    try:
+        book = {"title": "Kim", "author": "Rudyard Kipling", "pages": 368}
+        with TestClient(app) as first:
+            assert first.post("/books", json=book).status_code == 201
+        with TestClient(app) as second:
+            assert second.get("/books/1").json()["title"] == "Kim"
+    finally:
+        get_settings.cache_clear()
+
+
+def test_examples_are_added_only_once(new_session: sessionmaker[Session]) -> None:
+    with new_session() as session:
+        assert add_examples(session) == 0
+
+
+@pytest.mark.parametrize("facts", [{"pages": 0}, {"copies": -1}, {"title": None}])
+def test_the_table_refuses_bad_books(
+    new_session: sessionmaker[Session], facts: dict[str, object]
+) -> None:
+    good = {"title": "Kim", "author": "Rudyard Kipling", "pages": 368, "copies": 1}
+    with new_session() as session, pytest.raises(IntegrityError):
+        session.add(Book(**(good | facts)))
+        session.commit()

@@ -1,16 +1,17 @@
 """Everything about books."""
 
-import threading
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import select
 
+from app.database import Db
 from app.errors import BookNotFoundError
+from app.models import LARGEST_ID, Book
 from app.settings import get_settings
 
 settings = get_settings()
-books_lock = threading.Lock()
 router = APIRouter(prefix="/books", tags=["books"])
 
 
@@ -26,67 +27,62 @@ class NewBook(BaseModel):
     copies: Annotated[int, Field(ge=1, le=1_000)] = 1
 
 
-class Book(NewBook):
-    """A book on our shelves. The library chooses its number."""
+class PublicBook(BaseModel):
+    """What everybody may see about a book."""
+
+    model_config = ConfigDict(from_attributes=True)
 
     id: int
+    title: str
+    author: str
+    pages: int
+    copies: int
 
 
-# Books live in memory for now, so changes are lost when the server stops.
-# Part C of the course replaces this dictionary with a database.
-BOOKS: dict[int, Book] = {
-    1: Book(id=1, title="Dune", author="Frank Herbert", pages=412),
-    2: Book(id=2, title="Emma", author="Jane Austen", pages=474, copies=2),
-    3: Book(id=3, title="Kim", author="Rudyard Kipling", pages=368),
-}
-
-
-def get_book(book_id: Annotated[int, Path(ge=1)]) -> Book:
+def get_book(book_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db) -> Book:
     """Find the book named in the path, or answer 404."""
-    if book_id not in BOOKS:
+    book = db.get(Book, book_id)
+    if book is None:
         raise BookNotFoundError
-    return BOOKS[book_id]
+    return book
 
 
 AskedBook = Annotated[Book, Depends(get_book)]
 
 
-@router.get("")
+@router.get("", response_model=list[PublicBook])
 def list_books(
+    db: Db,
     word: Annotated[str, Query(max_length=100)] = "",
     limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
 ) -> list[Book]:
     """Show books whose title contains a word, up to the highest limit."""
-    # A copy, because another visitor may add a book while we look.
-    with books_lock:
-        books = list(BOOKS.values())
-    found = []
-    for book in books:
-        if word.lower() in book.title.lower():
-            found.append(book)
-    return found[:limit]
+    question = select(Book).order_by(Book.id).limit(limit)
+    if word:
+        # autoescape: a % from a visitor is only a %, and not "anything".
+        question = question.where(Book.title.icontains(word, autoescape=True))
+    return list(db.scalars(question))
 
 
-@router.get("/{book_id}")
+@router.get("/{book_id}", response_model=PublicBook)
 def show_book(book: AskedBook) -> Book:
     """Show one book."""
     return book
 
 
-@router.put("/{book_id}")
-def replace_book(book: AskedBook, new_facts: NewBook) -> Book:
+@router.put("/{book_id}", response_model=PublicBook)
+def replace_book(book: AskedBook, new_facts: NewBook, db: Db) -> Book:
     """Replace all the facts of one book. Its number stays the same."""
-    changed = Book(id=book.id, **new_facts.model_dump())
-    BOOKS[book.id] = changed
-    return changed
+    for name, value in new_facts.model_dump().items():
+        setattr(book, name, value)
+    db.commit()
+    return book
 
 
-@router.post("", status_code=201)
-def add_book(new_book: NewBook) -> Book:
-    """Add a book, and give it the next free number."""
-    # Two requests at once must not get the same number.
-    with books_lock:
-        book_id = max(BOOKS, default=0) + 1
-        book = Book(id=book_id, **new_book.model_dump())
-        BOOKS[book_id] = book
+@router.post("", status_code=201, response_model=PublicBook)
+def add_book(new_book: NewBook, db: Db) -> Book:
+    """Add a book. The database chooses its number."""
+    book = Book(**new_book.model_dump())
+    db.add(book)
+    db.commit()
     return book

@@ -3,8 +3,11 @@
 This is the real project. It improves after each lesson. Start it from `backend`:
 
 ```bash
+uv run python -m app.add_examples   # three books, only on empty shelves
 uv run uvicorn app.main:app --reload
 ```
+
+The books are kept in the file `library.db`. To start again with empty shelves, stop the app and delete it.
 
 Then open http://127.0.0.1:8000/docs. Run its tests with `uv run pytest app`.
 
@@ -14,10 +17,15 @@ books by meaning and answer questions through "Ask the Librarian".
 | File | What it holds |
 |---|---|
 | [main.py](main.py) | Makes the app, and joins the parts |
+| [database.py](database.py) | The engine, and a session for each request |
+| [models.py](models.py) | The tables |
 | [books.py](books.py) | Everything about books |
 | [members.py](members.py) | Everything about members |
 | [errors.py](errors.py) | The errors and their answers |
 | [settings.py](settings.py) | The settings |
-| [conftest.py](conftest.py) | Tidies up after each test |
+| [add_examples.py](add_examples.py) | Puts three books on empty shelves |
+| [conftest.py](conftest.py) | Gives each test its own database |
 
 Lessons 8 to 17 talk about code in `main.py`. In lesson 18 we moved it into these files.
+Until lesson 30, the books and members lived in dictionaries, `BOOKS` and `MEMBERS`, with a lock for each. In lesson 31
+they moved into the database.

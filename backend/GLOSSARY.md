@@ -80,6 +80,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
 | Identity map | The Session's list of its objects. One row is always one object. | Lesson 29 |
+| `IntegrityError` | SQLAlchemy's error when a rule of a table says no. | Lesson 31 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
 | Job queue | A list of written jobs that wait for a worker. | Lesson 23 |

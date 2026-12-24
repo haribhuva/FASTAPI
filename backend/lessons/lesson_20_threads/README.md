@@ -243,7 +243,7 @@ There is also a newer kind of Python without a GIL. It is a separate installatio
 The app had a race condition of its own. To add a book, it looks for the highest number, and then saves the book under the next one. Two visitors at the same moment
 could get the **same** number, and one book would disappear.
 
-[app/books.py](../../app/books.py) and [app/members.py](../../app/members.py) now use a lock around these two steps:
+[app/books.py](../../app/books.py) and [app/members.py](../../app/members.py) now use a lock around these two steps (until lesson 31, in which the database takes over this work):
 
 ```python
 with books_lock:

@@ -1,14 +1,15 @@
 """Everything about members."""
 
-import threading
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.exc import IntegrityError
 
-from app.errors import MemberNotFoundError
+from app.database import Db
+from app.errors import EmailTakenError, MemberNotFoundError
+from app.models import LARGEST_ID, Member
 
-members_lock = threading.Lock()
 router = APIRouter(prefix="/members", tags=["members"])
 
 
@@ -21,45 +22,39 @@ class NewMember(BaseModel):
     email: Annotated[str, Field(min_length=3, max_length=254)]
 
 
-class StoredMember(NewMember):
-    """What the library keeps. Never send this to a visitor."""
-
-    id: int
-
-
 class PublicMember(BaseModel):
     """What everybody may see about a member."""
+
+    model_config = ConfigDict(from_attributes=True)
 
     id: int
     name: str
 
 
-# Members live in memory too, for now.
-MEMBERS: dict[int, StoredMember] = {}
-
-
-def get_member(member_id: Annotated[int, Path(ge=1)]) -> StoredMember:
+def get_member(member_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db) -> Member:
     """Find the member named in the path, or answer 404."""
-    if member_id not in MEMBERS:
+    member = db.get(Member, member_id)
+    if member is None:
         raise MemberNotFoundError
-    return MEMBERS[member_id]
+    return member
 
 
-AskedMember = Annotated[StoredMember, Depends(get_member)]
+AskedMember = Annotated[Member, Depends(get_member)]
 
 
 @router.post("", status_code=201, response_model=PublicMember)
-def join(new_member: NewMember) -> StoredMember:
+def join(new_member: NewMember, db: Db) -> Member:
     """Join the library."""
-    # Two requests at once must not get the same number.
-    with members_lock:
-        member_id = max(MEMBERS, default=0) + 1
-        member = StoredMember(id=member_id, **new_member.model_dump())
-        MEMBERS[member_id] = member
+    member = Member(**new_member.model_dump())
+    db.add(member)
+    try:
+        db.commit()
+    except IntegrityError as error:
+        raise EmailTakenError from error
     return member
 
 
 @router.get("/{member_id}", response_model=PublicMember)
-def show_member(member: AskedMember) -> StoredMember:
+def show_member(member: AskedMember) -> Member:
     """Show a member's public facts."""
     return member

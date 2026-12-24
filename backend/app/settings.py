@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     # At least 10, because /books shows 10 books when nobody asks for a limit.
     max_books_per_page: Annotated[int, Field(ge=10, le=1_000)] = 100
+    database_url: str = "sqlite:///library.db"
 
 
 @lru_cache
