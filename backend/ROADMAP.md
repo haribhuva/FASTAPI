@@ -19,7 +19,7 @@
 | ✅ | 3 | Functions, type hints, exceptions, first test | Write a small function and prove it works | 1 | core |
 | ✅ | 4 | Classes and decorators | Explain what `@something` does | 3 | core |
 | ✅ | 5 | Context managers and generators | Clean up safely and handle data piece by piece | 4 | core |
-| ⬜ | 6 | How the internet works | Follow a request from client to server and back | 3 | core |
+| ✅ | 6 | How the internet works | Follow a request from client to server and back | 3 | core |
 | ⬜ | 7 | JSON, status codes and REST | Design clear web addresses and replies | 6 | core |
 
 ### ⬜ Checkpoint A
