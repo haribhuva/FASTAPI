@@ -29,6 +29,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Commit (database) | "This is final, keep it." Without it, a change is lost. | Lesson 25 |
 | `conftest.py` | A file that pytest reads by itself. Its fixtures work in the whole folder. | Lesson 24 |
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
+| Connection pool | Open connections that are lent out, and used again and again. | Lesson 27 |
 | Constraint | A rule inside a table, such as `NOT NULL` or `UNIQUE`. It holds for every program. | Lesson 25 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
@@ -48,6 +49,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Development | Your own computer, where you write the app. | Lesson 12 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
+| Driver | The package that talks to one kind of database. | Lesson 27 |
+| Engine | SQLAlchemy's entrance to a database. It knows the address, and owns the pool. | Lesson 27 |
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
 | Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
@@ -143,6 +146,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Source code | The text that programmers write to make a program. | Setup |
 | SQL | The language for speaking to a relational database. You say what you want, not how to get it. | Lesson 25 |
 | SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
+| SQLAlchemy | The best-known database package for Python. | Lesson 27 |
 | SQLite | A small database that keeps everything in one file. | Lesson 25 |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
@@ -159,6 +163,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Time limit (timeout) | The longest time that we are willing to wait. | Lesson 13 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
+| Transaction | Changes that happen all together, or not at all. | Lesson 27 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
 | `UploadFile` | FastAPI's type for a file that a visitor sends. | Lesson 21 |
