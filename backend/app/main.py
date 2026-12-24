@@ -2,13 +2,15 @@
 
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Path, Query
+from fastapi import Depends, FastAPI, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.errors import BookNotFoundError, MemberNotFoundError, add_error_handlers
 from app.settings import get_settings
 
 settings = get_settings()
 app = FastAPI(title="Smart Library")
+add_error_handlers(app)
 
 
 class NewBook(BaseModel):
@@ -65,14 +67,14 @@ MEMBERS: dict[int, StoredMember] = {}
 def get_book(book_id: Annotated[int, Path(ge=1)]) -> Book:
     """Find the book named in the path, or answer 404."""
     if book_id not in BOOKS:
-        raise HTTPException(status_code=404, detail="Book not found")
+        raise BookNotFoundError
     return BOOKS[book_id]
 
 
 def get_member(member_id: Annotated[int, Path(ge=1)]) -> StoredMember:
     """Find the member named in the path, or answer 404."""
     if member_id not in MEMBERS:
-        raise HTTPException(status_code=404, detail="Member not found")
+        raise MemberNotFoundError
     return MEMBERS[member_id]
 
 

@@ -1,0 +1,70 @@
+"""The Smart Library's own errors, and the one place that turns them into answers."""
+
+import logging
+import uuid
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+logger = logging.getLogger("library")
+
+
+class LibraryError(Exception):
+    """A problem that a visitor can understand."""
+
+    status_code = 400
+    code = "library_error"
+    detail = "The library cannot do this"
+
+
+class BookNotFoundError(LibraryError):
+    status_code = 404
+    code = "book_not_found"
+    detail = "Book not found"
+
+
+class MemberNotFoundError(LibraryError):
+    status_code = 404
+    code = "member_not_found"
+    detail = "Member not found"
+
+
+def answer_library_error(request: Request, error: LibraryError) -> JSONResponse:
+    """Answer with the status and the code that the error carries."""
+    return JSONResponse(
+        status_code=error.status_code,
+        content={"code": error.code, "detail": error.detail},
+    )
+
+
+def answer_bad_input(request: Request, error: RequestValidationError) -> JSONResponse:
+    """Say what is wrong, but do not repeat what the visitor sent."""
+    problems = []
+    for problem in error.errors():
+        problems.append({"where": problem["loc"], "problem": problem["msg"]})
+    return JSONResponse(
+        status_code=422,
+        content={"code": "bad_input", "detail": "Check your input", "errors": problems},
+    )
+
+
+def answer_surprise(request: Request, error: Exception) -> JSONResponse:
+    """Give the visitor a number, and keep the details in our own log."""
+    error_id = uuid.uuid4().hex[:8]
+    logger.error("error %s in %s %s", error_id, request.method, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "code": "internal_error",
+            "detail": "Something went wrong on our side",
+            "error_id": error_id,
+        },
+    )
+
+
+def add_error_handlers(app: FastAPI) -> None:
+    """Tell the app which function answers which error."""
+    app.add_exception_handler(LibraryError, answer_library_error)
+    app.add_exception_handler(RequestValidationError, answer_bad_input)
+    app.add_exception_handler(Exception, answer_surprise)

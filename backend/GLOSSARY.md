@@ -41,6 +41,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
 | Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
+| Exception handler | A function that turns an exception into an answer for the visitor. | Lesson 17 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |

@@ -63,7 +63,7 @@ def test_one_book_can_be_shown() -> None:
 def test_a_missing_book_gives_404() -> None:
     response = client.get("/books/999")
     assert response.status_code == 404
-    assert response.json() == {"detail": "Book not found"}
+    assert response.json() == {"code": "book_not_found", "detail": "Book not found"}
 
 
 def test_a_new_book_can_be_added_and_found() -> None:
