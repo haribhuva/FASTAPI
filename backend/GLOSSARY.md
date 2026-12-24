@@ -58,6 +58,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | ISBN | The number that identifies a book. | Lesson 3 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
+| Leak | Something is taken and never given back, or private facts get out. | Lesson 16 |
 | List | Several values in order. | Lesson 3 |
 | `Literal` | A type hint that allows only the exact values you list. | Lesson 12 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
@@ -96,6 +97,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Response | The answer sent by a server. | Lesson 6 |
 | `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |
 | REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
+| `scope` (of a dependency) | How long a dependency is kept: for the function, or for the whole request. | Lesson 16 |
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
