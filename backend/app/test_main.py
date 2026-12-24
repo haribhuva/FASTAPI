@@ -10,7 +10,8 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.models import Member
 
 PERSUASION = {"title": "Persuasion", "author": "Jane Austen", "pages": 249}
-ASHA = {"name": "Asha", "email": "asha@example.com"}
+SECRET = "a quiet reading room"
+ASHA = {"name": "Asha", "email": "asha@example.com", "password": SECRET}
 
 
 def test_the_library_is_open(client: TestClient) -> None:
@@ -139,7 +140,7 @@ def test_the_same_email_address_cannot_join_twice(client: TestClient) -> None:
 def test_a_refused_member_does_not_disturb_the_next_one(client: TestClient) -> None:
     for _ in range(20):  # more than the pool has connections
         client.post("/members", json=ASHA)
-    ravi = {"name": "Ravi", "email": "ravi@example.com"}
+    ravi = ASHA | {"name": "Ravi", "email": "ravi@example.com"}
     assert client.post("/members", json=ravi).status_code == 201
 
 

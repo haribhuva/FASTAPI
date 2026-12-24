@@ -122,7 +122,7 @@ def test_only_three_are_inside() -> None:
     assert seats.taken == {}
 ```
 
-No lock is needed. The middleware runs in the event loop, in one thread. Between looking and adding, there is no `await`, so nobody can come in between (lesson 13).
+No lock is needed. The middleware runs in the event loop, in one thread. Between looking and adding, there is no `await`, so nobody can come in between (lesson 13). In the test, `with client` keeps all requests in one event loop, as in a real server.
 
 ## Quiz
 

@@ -79,9 +79,11 @@ if len(self.buckets) > self.most_visitors:
 - A new visitor has a full bucket. So a browser may load a page with ten requests at once.
 - There is no edge between two minutes.
 - `pop` takes the visitor out, and then we put them back **at the end** of the dictionary. So the first one in the dictionary has been quiet for longest. `next(iter(...))` finds this first one, and we forget it if there are too many.
-- A `Lock` protects the dictionary, as in lesson 20.
+- A `Lock` protects the dictionary, as in lesson 20. Our middleware alone would not need it, because it runs in the event loop. But a normal `def` route may use the same class one day.
 
-The middleware `RateLimit` takes the address from `scope["client"]`. This is the other end of the real connection, and nobody can simply write something else there.
+The middleware `RateLimit` takes the address from `scope["client"]`. This is the other end of the connection.
+
+**Careful:** Uvicorn believes `X-Forwarded-For` by itself if the request comes from your own computer (`127.0.0.1`), because a proxy often runs there. Then our limit has the same hole again. So without a proxy, start the app with `--no-proxy-headers`.
 
 ### A limit for the body
 
@@ -128,10 +130,10 @@ One look into the bucket needs 3.5 µs. You will not notice it.
 |---|---|---|
 | Fixed window | Twice as many at the edge | If the limit must be exact |
 | Bucket of tokens | A little more thinking | Hardly ever |
-| Name = network address | A whole school may share one address | After the login, count for each member |
+| Name = network address | A whole school may share one address. And with IPv6, one visitor may have very many | After the login, count for each member |
 | Counting in memory | Each copy of the app counts alone, and a restart forgets | With several copies. Then count in Redis (lesson 72) |
 
-**Behind a proxy** (lesson 79), every request comes from the address of the proxy. Then all visitors would share one bucket. Uvicorn can take the real address from `X-Forwarded-For`, but only if the request comes from a proxy that you name in `--forwarded-allow-ips`.
+**Behind a proxy** (lesson 79), every request comes from the address of the proxy. Then all visitors would share one bucket. Then you want Uvicorn to read `X-Forwarded-For`. It does that only for requests from `127.0.0.1`, or from a proxy that you name in `--forwarded-allow-ips`. The proxy must overwrite whatever the visitor wrote there.
 
 Rate limiting does not stop an attack from a hundred thousand computers. That needs help in front of your server.
 
@@ -139,7 +141,8 @@ Rate limiting does not stop an attack from a hundred thousand computers. That ne
 
 - [app/main.py](../../app/main.py): no body above 1 MB.
 - [app/limits.py](../../app/limits.py): each address may send 60 requests at once, and then 10 each second. Both are settings.
-- `RateLimit` lies inside of the CORS layer. So a frontend can read the 429, and show a friendly text.
+- `RateLimit` lies inside of the CORS layer. So a frontend can read the 429, and show a friendly text. Preflights are answered further outside, so they are not counted.
+- [app/README.md](../../app/README.md) starts the app with `--no-proxy-headers`.
 
 ## Remember
 

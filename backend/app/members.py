@@ -8,7 +8,9 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database import Db
 from app.errors import EmailTakenError, MemberNotFoundError
+from app.login import Librarian, Password
 from app.models import LARGEST_ID, Member
+from app.passwords import HashingSeat, hash_password
 
 router = APIRouter(prefix="/members", tags=["members"])
 
@@ -20,6 +22,7 @@ class NewMember(BaseModel):
 
     name: Annotated[str, Field(min_length=1, max_length=100)]
     email: Annotated[str, Field(min_length=3, max_length=254)]
+    password: Password
 
 
 class PublicMember(BaseModel):
@@ -43,9 +46,10 @@ AskedMember = Annotated[Member, Depends(get_member)]
 
 
 @router.post("", status_code=201, response_model=PublicMember)
-def join(new_member: NewMember, db: Db) -> Member:
-    """Join the library."""
-    member = Member(**new_member.model_dump())
+def join(new_member: NewMember, db: Db, seat: HashingSeat) -> Member:
+    """Join the library. Only a hash of the password is kept."""
+    facts = new_member.model_dump(exclude={"password"})
+    member = Member(**facts, password_hash=hash_password(new_member.password))
     db.add(member)
     try:
         db.commit()
@@ -55,6 +59,6 @@ def join(new_member: NewMember, db: Db) -> Member:
 
 
 @router.get("/{member_id}", response_model=PublicMember)
-def show_member(member: AskedMember) -> Member:
-    """Show a member's public facts."""
+def show_member(librarian: Librarian, member: AskedMember) -> Member:
+    """Show a member's public facts. Only for librarians."""
     return member

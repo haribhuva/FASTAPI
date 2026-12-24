@@ -88,7 +88,7 @@ app.add_middleware(RequestFacts)
 
 - `__call__` makes an object usable like a function. So `RequestFacts(app)` is an ASGI app again.
 - There is no `response` object here. The answer passes through `send` in pieces (lesson 14). So we give the app **our own** `send`. It looks at the first piece, adds the header, and passes everything on. `nonlocal` means: change the variable `status` of the function around it.
-- `finally` runs after a crash too. Nobody told us a status then, so it is still 500.
+- `finally` runs after a crash too. Nobody told us a status then, so it is still 500. (This time also contains background tasks, because `self.app` returns only after them. In the simple style, `call_next` returns earlier.)
 - `GOOD_NUMBER.fullmatch(sent)` allows only 8 to 64 letters, digits and `-`. Everything else gets a new number.
 - `%r` writes the path as Python would show it. A line break becomes the two characters `\n`. So one visit is always one line.
 
@@ -144,7 +144,7 @@ Is that important? A question to the database often needs a millisecond too. So 
 | Easy to read | yes | You must know `scope`, `receive` and `send` |
 | Cost | about 1 ms | almost nothing |
 | Change the body of an answer | easy | difficult, since it comes in pieces |
-| A `ContextVar` that the **route** sets | not visible in the middleware | visible |
+| A `ContextVar` that the **route** sets | not visible in the middleware | visible, but only from an `async def` route |
 | Good for | A few small things, and first attempts | Whatever runs for every request for years |
 
 ## What changed in the Smart Library

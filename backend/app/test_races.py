@@ -9,6 +9,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.conftest import LIBRARIAN
 from app.errors import LibraryError
 from app.loans import NewLoan, bring_back, lend
 from app.models import Book, Loan, Member
@@ -53,7 +54,7 @@ def shelf(new_session: sessionmaker[Session]) -> tuple[int, int]:
 @pytest.mark.usefixtures("members")
 def test_the_last_copy_is_lent_once(new_session: sessionmaker[Session]) -> None:
     def visit(session: Session, number: int) -> None:
-        lend(NewLoan(book_id=1, member_id=number), session, date(2026, 3, 1))
+        lend(NewLoan(book_id=1, member_id=number), session, date(2026, 3, 1), LIBRARIAN)
 
     answers = all_at_once(new_session, visit)
     assert sorted(answers) == ["no_copy_left"] * (VISITORS - 1) + ["ok"]
@@ -63,8 +64,10 @@ def test_the_last_copy_is_lent_once(new_session: sessionmaker[Session]) -> None:
 @pytest.mark.usefixtures("members")
 def test_one_loan_comes_back_once(new_session: sessionmaker[Session]) -> None:
     with new_session() as session:
-        lend(NewLoan(book_id=1, member_id=1), session, date(2026, 3, 1))
-    answers = all_at_once(new_session, lambda session, number: bring_back(1, session))
+        lend(NewLoan(book_id=1, member_id=1), session, date(2026, 3, 1), LIBRARIAN)
+    answers = all_at_once(
+        new_session, lambda session, number: bring_back(1, session, LIBRARIAN)
+    )
     assert sorted(answers) == ["loan_not_found"] * (VISITORS - 1) + ["ok"]
     assert shelf(new_session) == (1, 0)
 
@@ -78,7 +81,9 @@ def test_the_same_key_at_the_same_moment(new_session: sessionmaker[Session]) -> 
 
     def visit(session: Session, number: int) -> None:
         wish = NewLoan(book_id=1, member_id=1)
-        loan_ids.append(lend(wish, session, date(2026, 3, 1), "one-single-wish").id)
+        loan_ids.append(
+            lend(wish, session, date(2026, 3, 1), LIBRARIAN, "one-single-wish").id
+        )
 
     assert all_at_once(new_session, visit) == ["ok"] * VISITORS
     assert loan_ids == [1] * VISITORS

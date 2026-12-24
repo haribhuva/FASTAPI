@@ -16,7 +16,7 @@ from app.models import Book
 from app.settings import get_settings
 
 
-def test_books_are_still_there_after_a_restart(
+def test_members_are_still_there_after_a_restart(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.setenv("LIBRARY_DATABASE_URL", f"sqlite:///{tmp_path}/real.db")
@@ -25,11 +25,12 @@ def test_books_are_still_there_after_a_restart(
     upgrade(engine)
     engine.dispose()
     try:
-        book = {"title": "Kim", "author": "Rudyard Kipling", "pages": 368}
-        with TestClient(app, base_url="http://localhost") as first:
-            assert first.post("/books", json=book).status_code == 201
-        with TestClient(app, base_url="http://localhost") as second:
-            assert second.get("/books/1").json()["title"] == "Kim"
+        asha = {"email": "asha@example.com", "password": "a quiet reading room"}
+        with TestClient(app, base_url="https://localhost") as first:
+            joined = first.post("/members", json=asha | {"name": "Asha"})
+            assert joined.status_code == 201
+        with TestClient(app, base_url="https://localhost") as second:
+            assert second.post("/login", json=asha).json()["name"] == "Asha"
     finally:
         get_settings.cache_clear()
 

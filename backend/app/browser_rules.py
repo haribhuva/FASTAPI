@@ -1,6 +1,9 @@
-"""Headers that tell the browser to be careful (lesson 51)."""
+"""Rules for browsers: careful headers, and no forged requests (51 and 56)."""
 
-from starlette.datastructures import MutableHeaders
+from urllib.parse import urlsplit
+
+from fastapi.responses import JSONResponse
+from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 SAFE_HEADERS = {
@@ -24,3 +27,31 @@ class SafeHeaders:
             await send(message)
 
         await self.app(scope, receive, send_safely)
+
+
+ONLY_READING = {"GET", "HEAD", "OPTIONS"}
+FORGED = {"code": "foreign_page", "detail": "This page may not change anything here"}
+
+
+class OnlyOurPages:
+    """Refuse changes that a foreign website asks for in the name of our visitor."""
+
+    def __init__(self, app: ASGIApp, allowed_origins: list[str]) -> None:
+        self.app = app
+        self.allowed_origins = set(allowed_origins)
+
+    def is_ours(self, headers: Headers) -> bool:
+        origin = headers.get("origin")
+        if origin is not None:
+            our_own = urlsplit(origin).netloc == headers.get("host")
+            return our_own or origin in self.allowed_origins
+        # Every modern browser sends this. Programs such as curl send neither,
+        # but they do not hold the cookies of our visitors.
+        return headers.get("sec-fetch-site", "none") in {"same-origin", "none"}
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        changing = scope["type"] == "http" and scope["method"] not in ONLY_READING
+        if changing and not self.is_ours(Headers(scope=scope)):
+            await JSONResponse(FORGED, status_code=403)(scope, receive, send)
+            return
+        await self.app(scope, receive, send)

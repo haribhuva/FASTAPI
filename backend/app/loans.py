@@ -16,7 +16,9 @@ from app.errors import (
     LoanNotFoundError,
     MemberNotFoundError,
     NoCopyLeftError,
+    NotAllowedError,
 )
+from app.login import CurrentMember, Librarian
 from app.members import PublicMember
 from app.models import LARGEST_ID, Book, LendingKey, Loan, Member
 from app.settings import get_settings
@@ -63,11 +65,14 @@ def get_today() -> date:
 
 @router.get("", response_model=list[PublicLoan])
 def list_loans(
+    me: CurrentMember,
     db: Db,
     limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
     before: Annotated[int, Query(ge=1, le=LARGEST_ID)] = LARGEST_ID,
 ) -> list[Loan]:
     """Show the newest loans, with their books and members.
+
+    Librarians see all loans. Members see only their own.
 
     For the next page, send the number of the last loan as "before" (lesson 44).
     """
@@ -78,6 +83,8 @@ def list_loans(
         .order_by(Loan.id.desc())
         .limit(limit)
     )
+    if not me.is_librarian:
+        question = question.where(Loan.member_id == me.id)
     return list(db.scalars(question))
 
 
@@ -103,12 +110,19 @@ def lend(
     new_loan: NewLoan,
     db: Db,
     today: Annotated[date, Depends(get_today)],
-    idempotency_key: Annotated[str | None, Header(min_length=8, max_length=100)] = None,
+    me: CurrentMember,
+    idempotency_key: Annotated[str | None, Header(min_length=8, max_length=80)] = None,
 ) -> PublicLoan:
-    """Lend a book to a member. The same Idempotency-Key never lends twice."""
+    """Lend a book to a member. The same Idempotency-Key never lends twice.
+
+    Librarians lend to everybody. Members borrow only for themselves.
+    """
+    if not me.is_librarian and new_loan.member_id != me.id:
+        raise NotAllowedError
     lending_key = None
     if idempotency_key is not None:
-        lending_key = reserve_key(db, idempotency_key, new_loan)
+        # Two members may choose the same key without seeing each other's answer.
+        lending_key = reserve_key(db, f"{me.id}:{idempotency_key}", new_loan)
         if isinstance(lending_key, PublicLoan):
             return lending_key
     book = db.get(Book, new_loan.book_id)
@@ -138,8 +152,10 @@ def lend(
 
 
 @router.delete("/{loan_id}", status_code=204)
-def bring_back(loan_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db) -> None:
-    """The book is on the shelf again."""
+def bring_back(
+    loan_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db, librarian: Librarian
+) -> None:
+    """The book is on the shelf again. Only a librarian can say so."""
     book_id = db.scalar(select(Loan.book_id).where(Loan.id == loan_id))
     if book_id is None:
         raise LoanNotFoundError

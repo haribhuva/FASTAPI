@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, func
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, false, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -54,6 +54,21 @@ class Member(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(254), unique=True)
+    # Members from the time before lesson 53 have none, and cannot log in.
+    password_hash: Mapped[str | None] = mapped_column(String(255))
+    is_librarian: Mapped[bool] = mapped_column(default=False, server_default=false())
+
+
+class LoginSession(Base):
+    """One login on one device. Only a fingerprint of the token is kept."""
+
+    __tablename__ = "login_sessions"
+
+    fingerprint: Mapped[str] = mapped_column(String(64), primary_key=True)
+    member_id: Mapped[int] = mapped_column(
+        ForeignKey("members.id", ondelete="CASCADE"), index=True
+    )
+    ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
 
 
 class Loan(Base):

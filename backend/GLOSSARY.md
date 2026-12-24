@@ -5,17 +5,23 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Word | Plain meaning | First used |
 |---|---|---|
 | .gitignore | A list of file names that Git should ignore. | Lesson 2 |
+| 401 Unauthorized | The status for a visitor whom we do not know. They must log in. | Lesson 53 |
+| 403 Forbidden | The status for somebody whom we know, but who may not do this. | Lesson 53 |
 | 429 Too Many Requests | The status for a visitor who sends too much. `Retry-After` says how long to wait. | Lesson 52 |
+| Access token | A short-lived token for every request. | Lesson 55 |
 | ACID | The four promises of a database: all or nothing, the rules hold, no disturbance, and it survives. | Lesson 38 |
 | Alembic | The program that runs migrations, and remembers how far each database has come. | Lesson 37 |
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | API key | A password that one program uses with another program's service. | Lesson 12 |
+| Argon2 | A slow hash that was made for passwords. | Lesson 53 |
 | ASGI | An agreement about how a Python web server and an app talk to each other. | Lesson 14 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | `async def` | Makes a function that can pause while it waits. | Lesson 13 |
 | AsyncSession | A Session for `async def` code. Everything that asks the database needs `await`. | Lesson 35 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
+| Authentication | The answer to the question: who are you? | Lesson 53 |
+| Authorization | The answer to the question: may you do this? | Lesson 53 |
 | Autoflush | The Session sends your changes by itself before it asks a question. | Lesson 30 |
 | Autogenerate | Alembic compares the models with the tables, and suggests a migration. | Lesson 37 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
@@ -23,6 +29,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
 | Body | The main data inside a request or a response. | Lesson 6 |
+| BOLA | Broken Object Level Authorization: the app forgets to ask whether a thing belongs to the visitor. | Lesson 58 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
 | Bug | A mistake in a program. | Lesson 1 |
 | Bulk change | One command that changes many rows, without loading them as objects. | Lesson 34 |
@@ -31,6 +38,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Cartesian product | Every row of one list next to every row of another. | Lesson 33 |
 | Cascade | Passing an action, such as deleting, on from a parent to its children. | Lesson 32 |
 | Circular import | Two files need each other, so Python cannot finish reading either of them. | Lesson 18 |
+| Claim | One fact in a JWT, such as `sub` or `exp`. | Lesson 54 |
 | Class | A description of what every object of one kind has. The blank form. | Lesson 4 |
 | Client | The side that asks. | Lesson 6 |
 | Column | One kind of fact in a table, such as the title. | Lesson 25 |
@@ -52,6 +60,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | CORS | The agreement by which a server allows websites from other origins to read its answers in a browser. | Lesson 51 |
 | Covering index | An index that holds the whole answer, so the table is not needed. | Lesson 42 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
+| CSRF | A foreign website sends a request in the name of a visitor who is logged in. | Lesson 56 |
 | Cursor | A bookmark in a long list. It says where to go on. | Lesson 44 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
@@ -112,6 +121,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Job queue | A list of written jobs that wait for a worker. | Lesson 23 |
 | Join | Putting rows of several tables together, for one question. | Lesson 26 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
+| JWT | JSON Web Token. A small signed text with facts. Everybody can read it, but nobody can change it. | Lesson 54 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | Keyset pagination | Asking for the rows after the last one that you have seen. | Lesson 44 |
 | Lazy loading | Fetching a linked thing only when somebody touches it. | Lesson 33 |
@@ -151,6 +161,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Normalisation | Planning tables so that each fact stands in only one place. | Lesson 26 |
 | `NULL` | SQL's word for "no value". | Lesson 25 |
+| OAuth2 | An agreement about how a program gets a token in the name of a person. | Lesson 57 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | Offset | How many rows to skip, before the first one is shown. | Lesson 44 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
@@ -191,6 +202,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Read your own writes | Whoever has changed something must see the change. | Lesson 47 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
 | Refresh | Reading an object's row again right now. | Lesson 30 |
+| Refresh token | A long-lived token that is only used to get a new access token. | Lesson 55 |
 | Relationship | How things in two tables belong together: one to many, or many to many. | Lesson 26 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
@@ -199,18 +211,26 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Response | The answer sent by a server. | Lesson 6 |
 | `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |
 | REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
+| Revocation | Taking back a token before it runs out. | Lesson 55 |
+| Role | What a person is, such as member or librarian. It limits what they may do. | Lesson 57 |
 | Rollback | Taking back all changes since the last commit. | Lesson 25 |
+| Rotation (tokens) | Each refresh token works once, and is exchanged for a new one. | Lesson 55 |
 | Router (`APIRouter`) | A group of routes that an app can include. | Lesson 18 |
 | Row | One thing in a table, such as one book. | Lesson 25 |
+| Salt | Random letters that are hashed together with a password, so that equal passwords look different. | Lesson 53 |
+| SameSite | A rule in a cookie: when does the browser keep it back? | Lesson 56 |
+| Scope | A word in a token that says what one may do with this token. | Lesson 57 |
 | `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Sequential scan | Reading a whole table from the beginning to the end. | Lesson 41 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Server-sent events (SSE) | News from the server over one open HTTP answer. Only the server speaks. | Lesson 22 |
 | Session | The ORM's desk. It holds a transaction, and the objects that you work with. | Lesson 28 |
+| Session (login) | A long random number for a visitor. Our list knows who it is. | Lesson 54 |
 | `sessionmaker` | A factory that makes a fresh Session for each job. | Lesson 28 |
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
+| Signature | A value that proves that a text comes from somebody with the secret key, and was not changed. | Lesson 54 |
 | Slow query log | A list of the questions that needed more than a certain time. | Lesson 47 |
 | Soft delete | Marking a row as removed, and not deleting it. | Lesson 32 |
 | SQL | The language for speaking to a relational database. You say what you want, not how to get it. | Lesson 25 |
@@ -234,6 +254,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Thread pool | A small group of threads that are used again and again. | Lesson 20 |
 | Time limit (timeout) | The longest time that we are willing to wait. | Lesson 13 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
+| Token | A text that stands for a login or a permission. | Lesson 54 |
 | Token bucket | A way to limit requests: each one costs a token, and new tokens arrive all the time. | Lesson 52 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Transaction | Changes that happen all together, or not at all. | Lesson 27 |

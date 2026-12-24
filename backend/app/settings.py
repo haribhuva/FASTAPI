@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     # a browser (lesson 51). In .env, a list is written like this: ["a", "b"]
     allowed_hosts: list[str] = ["localhost", "127.0.0.1"]
     allowed_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Browsers send the login cookie only over HTTPS, and to this computer itself.
+    secure_cookies: bool = True
     # Each address may send this many requests at once, and then so many each second.
     burst_of_requests: Annotated[int, Field(ge=1)] = 60
     requests_per_second: Annotated[float, Field(gt=0)] = 10

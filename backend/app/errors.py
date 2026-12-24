@@ -49,6 +49,24 @@ class LoanNotFoundError(LibraryError):
     detail = "Loan not found"
 
 
+class NotLoggedInError(LibraryError):
+    status_code = 401
+    code = "not_logged_in"
+    detail = "Please log in"
+
+
+class WrongLoginError(LibraryError):
+    status_code = 401
+    code = "wrong_login"
+    detail = "The email address or the password is wrong"
+
+
+class NotAllowedError(LibraryError):
+    status_code = 403
+    code = "not_allowed"
+    detail = "Only librarians may do this"
+
+
 class NoCopyLeftError(LibraryError):
     status_code = 409
     code = "no_copy_left"
@@ -95,7 +113,7 @@ def answer_bad_input(request: Request, error: RequestValidationError) -> JSONRes
 def answer_busy(request: Request, error: SQLAlchemyError) -> JSONResponse:
     """No free connection, or no lock. The visitor may try again in a moment."""
     name = type(error).__name__
-    logger.warning("busy: %s in %s %s", name, request.method, request.url.path)
+    logger.warning("busy: %s in %s %r", name, request.method, request.url.path)
     return JSONResponse(
         status_code=503,
         content={"code": "library_busy", "detail": "Please try again in a moment"},
@@ -114,7 +132,7 @@ def answer_surprise(request: Request, error: Exception) -> JSONResponse:
     """Give the visitor a number, and keep the details in our own log."""
     # This answer is made outside of our middleware, so the header is added here.
     error_id = request_id.get()
-    logger.error("error %s in %s %s", error_id, request.method, request.url.path)
+    logger.error("error %s in %s %r", error_id, request.method, request.url.path)
     return JSONResponse(
         status_code=500,
         content={

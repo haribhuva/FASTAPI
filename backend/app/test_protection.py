@@ -55,3 +55,25 @@ def test_a_bucket_fills_up_again_and_old_ones_are_forgotten() -> None:
     for number in range(10):
         small.wait_for(str(number))
     assert len(small.buckets) == 3
+
+
+@pytest.mark.parametrize(
+    ("headers", "allowed"),
+    [
+        ({}, True),  # a program such as curl
+        ({"Origin": "https://localhost"}, True),
+        ({"Origin": FRONTEND, "Sec-Fetch-Site": "same-site"}, True),
+        ({"Sec-Fetch-Site": "same-origin"}, True),
+        ({"Origin": "https://evil.example", "Sec-Fetch-Site": "cross-site"}, False),
+        ({"Origin": "null"}, False),
+        ({"Origin": "https://evil.localhost"}, False),
+        ({"Sec-Fetch-Site": "cross-site"}, False),
+        ({"Sec-Fetch-Site": "same-site"}, False),
+    ],
+)
+def test_foreign_pages_cannot_change_anything(
+    client: TestClient, headers: dict[str, str], allowed: bool
+) -> None:
+    answer = client.post("/logout", headers=headers)
+    assert answer.status_code == (204 if allowed else 403)
+    assert client.get("/books", headers=headers).status_code == 200

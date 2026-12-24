@@ -122,12 +122,12 @@ same moment. Prove it with a test. Start with the
 | ✅ | 50 | Request IDs, timing, two middleware styles | Compare `BaseHTTPMiddleware` with pure ASGI | 49 | core |
 | ✅ | 51 | CORS, trusted hosts, headers, compression | Set safe browser rules | 49 | core |
 | ✅ | 52 | Body size limits and rate limiting | Limit greedy or hostile clients | 50 | core |
-| ⬜ | 53 | Identity, permission, password hashing | Store passwords safely | 31 | core |
-| ⬜ | 54 | Sessions vs JWT | Choose a login method | 53 | core |
-| ⬜ | 55 | Refresh tokens and revocation | Log someone out for real | 54 | core |
-| ⬜ | 56 | CSRF | Protect cookie-based logins | 51, 54 | core |
-| ⬜ | 57 | OAuth2 scopes and roles | Separate members from librarians | 54 | core |
-| ⬜ | 58 | Object-level permissions | Stop one member reading another's loans | 57 | core |
+| ✅ | 53 | Identity, permission, password hashing | Store passwords safely | 31 | core |
+| ✅ | 54 | Sessions vs JWT | Choose a login method | 53 | core |
+| ✅ | 55 | Refresh tokens and revocation | Log someone out for real | 54 | core |
+| ✅ | 56 | CSRF | Protect cookie-based logins | 51, 54 | core |
+| ✅ | 57 | OAuth2 scopes and roles | Separate members from librarians | 54 | core |
+| ✅ | 58 | Object-level permissions | Stop one member reading another's loans | 57 | core |
 | ⬜ | 59 | A01 Broken Access Control, with SSRF | Find and close access holes | 58 | core |
 | ⬜ | 60 | A02 Security Misconfiguration | Check settings before release | 12, 51 | core |
 | ⬜ | 61 | A03 Software Supply Chain Failures | Check and lock packages | 1 | core |

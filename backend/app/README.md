@@ -5,12 +5,20 @@ This is the real project. It improves after each lesson. Start it from `backend`
 ```bash
 uv run alembic upgrade head         # make or change the tables
 uv run python -m app.add_examples   # three books, only on empty shelves
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload --no-proxy-headers
 ```
 
 The address in your `.env` file decides where the books are kept. From lesson 36 on, that is PostgreSQL in Docker, so start it first: `docker compose up --detach --wait`. Without an address, the app uses the file `library.db`.
 
-Then open http://127.0.0.1:8000/docs. Run its tests with `uv run pytest app`, and with `TEST_ON=postgres` in front to use PostgreSQL.
+Then open http://127.0.0.1:8000/docs. Since lesson 57, most changes need a librarian. Join with `POST /members`, and then run:
+
+```bash
+uv run python -m app.make_librarian your@email.example
+```
+
+Then run `POST /login` in `/docs`. The browser keeps the cookie, so you are logged in on this page.
+
+ Run its tests with `uv run pytest app`, and with `TEST_ON=postgres` in front to use PostgreSQL.
 
 By the end it will manage books, members, loans and reviews. It will also search
 books by meaning and answer questions through "Ask the Librarian".
@@ -20,6 +28,9 @@ books by meaning and answer questions through "Ask the Librarian".
 | [main.py](main.py) | Makes the app, and joins the parts |
 | [database.py](database.py) | The engine, and a session for each request |
 | [models.py](models.py) | The tables |
+| [login.py](login.py) | Login, logout, and the rules "logged in" and "librarian" |
+| [passwords.py](passwords.py) | Slow hashes for passwords |
+| [make_librarian.py](make_librarian.py) | Makes a member a librarian. Only on the server |
 | [books.py](books.py) | Everything about books |
 | [members.py](members.py) | Everything about members |
 | [loans.py](loans.py) | Lending books, and bringing them back |

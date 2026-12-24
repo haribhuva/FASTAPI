@@ -1,0 +1,175 @@
+"""Who are you, and what may you do? Login, logout and the rules for routes."""
+
+import hashlib
+import secrets
+from datetime import UTC, datetime, timedelta
+from typing import Annotated
+
+from fastapi import APIRouter, Cookie, Depends, Response
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import delete, select
+
+from app.database import Db
+from app.errors import NotAllowedError, NotLoggedInError, WrongLoginError
+from app.models import LoginSession, Member
+from app.passwords import HashingSeat, check_password, hash_password
+from app.settings import get_settings
+
+COOKIE = "library_session"
+SESSION_TIME = timedelta(hours=12)
+
+settings = get_settings()
+router = APIRouter(tags=["login"])
+
+Password = Annotated[str, Field(min_length=15, max_length=128)]
+
+
+class Login(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: Annotated[str, Field(max_length=254)]
+    # No minimum here: a short password is simply wrong.
+    password: Annotated[str, Field(max_length=128)]
+
+
+class PasswordChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    old_password: Annotated[str, Field(max_length=128)]
+    new_password: Password
+
+
+class Me(BaseModel):
+    """What members may see about themselves."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: str
+    is_librarian: bool
+
+
+def fingerprint(token: str) -> str:
+    """Only this is saved. Whoever steals the table cannot use it to log in.
+
+    A quick hash is right here: nobody can guess 256 random bits.
+    """
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def get_now() -> datetime:
+    """A dependency, so that a test can move the clock."""
+    return datetime.now(UTC)
+
+
+Now = Annotated[datetime, Depends(get_now)]
+Token = Annotated[str | None, Cookie(alias=COOKIE, max_length=100)]
+
+
+def get_current_member(db: Db, now: Now, token: Token = None) -> Member:
+    """Who is asking? Without a valid session, the answer is 401."""
+    if token is None:
+        raise NotLoggedInError
+    question = (
+        select(Member)
+        .join(LoginSession, LoginSession.member_id == Member.id)
+        .where(LoginSession.fingerprint == fingerprint(token))
+        .where(LoginSession.ends_at > now)
+    )
+    member = db.scalars(question).one_or_none()
+    if member is None:
+        raise NotLoggedInError
+    return member
+
+
+CurrentMember = Annotated[Member, Depends(get_current_member)]
+
+
+def get_librarian(member: CurrentMember) -> Member:
+    """Only librarians get past this point. All others get 403."""
+    if not member.is_librarian:
+        raise NotAllowedError
+    return member
+
+
+Librarian = Annotated[Member, Depends(get_librarian)]
+
+
+def start_session(db: Db, response: Response, member: Member, now: datetime) -> None:
+    """Save a new session, and give its token to the browser."""
+    token = secrets.token_urlsafe(32)
+    ends_at = now + SESSION_TIME
+    db.execute(delete(LoginSession).where(LoginSession.ends_at <= now))
+    db.add(
+        LoginSession(
+            fingerprint=fingerprint(token), member_id=member.id, ends_at=ends_at
+        )
+    )
+    db.commit()
+    response.set_cookie(
+        COOKIE,
+        token,
+        max_age=int(SESSION_TIME.total_seconds()),
+        httponly=True,  # scripts cannot read it
+        secure=settings.secure_cookies,  # it travels only over HTTPS
+        samesite="lax",  # other websites cannot send it along with a form
+    )
+
+
+@router.post("/login", response_model=Me)
+def log_in(
+    login: Login, response: Response, db: Db, now: Now, seat: HashingSeat
+) -> Member:
+    """Start a session. The answer never says what exactly was wrong."""
+    member = db.scalars(select(Member).where(Member.email == login.email)).one_or_none()
+    stored = member.password_hash if member else None
+    right, new_hash = check_password(login.password, stored)
+    if member is None or not right:
+        raise WrongLoginError
+    if new_hash is not None:
+        member.password_hash = new_hash
+    start_session(db, response, member, now)
+    return member
+
+
+@router.post("/logout", status_code=204)
+def log_out(response: Response, db: Db, token: Token = None) -> None:
+    """End this session, here and in the database."""
+    if token is not None:
+        ended = LoginSession.fingerprint == fingerprint(token)
+        db.execute(delete(LoginSession).where(ended))
+        db.commit()
+    response.delete_cookie(COOKIE)
+
+
+@router.get("/me", response_model=Me)
+def show_me(me: CurrentMember) -> Member:
+    """Show who is logged in."""
+    return me
+
+
+@router.delete("/me/sessions", status_code=204)
+def log_out_everywhere(response: Response, me: CurrentMember, db: Db) -> None:
+    """End all sessions of this member, on every device."""
+    db.execute(delete(LoginSession).where(LoginSession.member_id == me.id))
+    db.commit()
+    response.delete_cookie(COOKIE)
+
+
+@router.put("/me/password", status_code=204)
+def change_password(
+    change: PasswordChange,
+    response: Response,
+    me: CurrentMember,
+    db: Db,
+    now: Now,
+    seat: HashingSeat,
+) -> None:
+    """Set a new password, end all sessions, and start a new one for this device."""
+    right, _ = check_password(change.old_password, me.password_hash)
+    if not right:
+        raise WrongLoginError
+    me.password_hash = hash_password(change.new_password)
+    db.execute(delete(LoginSession).where(LoginSession.member_id == me.id))
+    start_session(db, response, me, now)

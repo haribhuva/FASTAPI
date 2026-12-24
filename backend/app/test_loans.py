@@ -8,9 +8,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, event, select
 from sqlalchemy.orm import Session, joinedload, sessionmaker
 
+from app.conftest import LIBRARIAN, act_as
 from app.loans import bring_back, get_today
 from app.main import app
-from app.models import Loan, Review
+from app.models import Loan, Member, Review
+
+ASHA = Member(id=1, name="Asha", email="asha@example.com", is_librarian=False)
 
 
 @pytest.fixture(autouse=True)
@@ -18,7 +21,8 @@ def two_members(client: TestClient) -> Iterator[None]:
     """Asha and Ravi are members, and today is 1 March 2026."""
     app.dependency_overrides[get_today] = lambda: date(2026, 3, 1)
     for name in ("Asha", "Ravi"):
-        member = {"name": name, "email": f"{name.lower()}@example.com"}
+        email = f"{name.lower()}@example.com"
+        member = {"name": name, "email": email, "password": "a quiet reading room"}
         assert client.post("/members", json=member).status_code == 201
     yield
 
@@ -97,18 +101,22 @@ def test_a_lent_book_cannot_be_deleted(client: TestClient) -> None:
 
 
 def test_a_member_reviews_a_book_once(client: TestClient) -> None:
-    review = {"member_id": 1, "stars": 5, "comment": "Wonderful"}
-    assert client.post("/books/1/reviews", json=review).json() == review
+    act_as(ASHA)
+    review = {"stars": 5, "comment": "Wonderful"}
+    saved = client.post("/books/1/reviews", json=review)
+    assert saved.json() == review | {"member_id": 1}
     again = client.post("/books/1/reviews", json=review | {"stars": 1})
     assert (again.status_code, again.json()["code"]) == (409, "already_reviewed")
-    assert client.get("/books/1/reviews").json() == [review]
+    assert client.get("/books/1/reviews").json() == [saved.json()]
     assert client.get("/books/2/reviews").json() == []
 
 
 def test_reviews_go_with_the_book(
     client: TestClient, new_session: sessionmaker[Session]
 ) -> None:
-    client.post("/books/3/reviews", json={"member_id": 1, "stars": 5})
+    act_as(ASHA)
+    assert client.post("/books/3/reviews", json={"stars": 5}).status_code == 201
+    act_as(LIBRARIAN)
     assert client.delete("/books/3").status_code == 204
     with new_session() as session:
         assert session.scalars(select(Review)).all() == []
@@ -141,13 +149,14 @@ def test_two_returns_at_once_lose_no_copy(
             (second, second.get_one(Loan, 2, options=both)),
         ]
         for session, loan in loans:
-            bring_back(loan.id, session)
+            bring_back(loan.id, session, LIBRARIAN)
     assert copies(client, 2) == 2
 
 
-@pytest.mark.parametrize("change", [{"stars": 0}, {"stars": 6}, {"book_id": 2}])
+@pytest.mark.parametrize("change", [{"stars": 0}, {"stars": 6}, {"member_id": 2}])
 def test_a_bad_review_is_refused(client: TestClient, change: dict[str, int]) -> None:
-    review = {"member_id": 1, "stars": 5}
+    act_as(ASHA)
+    review = {"stars": 5}
     assert client.post("/books/1/reviews", json=review | change).status_code == 422
 
 

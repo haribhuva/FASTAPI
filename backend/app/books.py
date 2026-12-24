@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database import Db
 from app.errors import BookIsLentError, BookNotFoundError
+from app.login import Librarian
 from app.models import LARGEST_ID, Book
 from app.settings import get_settings
 
@@ -81,7 +82,9 @@ def show_book(book: AskedBook) -> Book:
 
 
 @router.put("/{book_id}", response_model=PublicBook)
-def replace_book(book: AskedBook, new_facts: BookFacts, db: Db) -> Book:
+def replace_book(
+    librarian: Librarian, book: AskedBook, new_facts: BookFacts, db: Db
+) -> Book:
     """Replace all the facts of one book. Its number and its copies stay the same."""
     for name, value in new_facts.model_dump().items():
         setattr(book, name, value)
@@ -90,7 +93,7 @@ def replace_book(book: AskedBook, new_facts: BookFacts, db: Db) -> Book:
 
 
 @router.post("", status_code=201, response_model=PublicBook)
-def add_book(new_book: NewBook, db: Db) -> Book:
+def add_book(librarian: Librarian, new_book: NewBook, db: Db) -> Book:
     """Add a book. The database chooses its number."""
     book = Book(**new_book.model_dump())
     db.add(book)
@@ -99,7 +102,7 @@ def add_book(new_book: NewBook, db: Db) -> Book:
 
 
 @router.delete("/{book_id}", status_code=204)
-def remove_book(book: AskedBook, db: Db) -> None:
+def remove_book(librarian: Librarian, book: AskedBook, db: Db) -> None:
     """Delete a book with its reviews, but only if nobody has it."""
     db.delete(book)
     try:

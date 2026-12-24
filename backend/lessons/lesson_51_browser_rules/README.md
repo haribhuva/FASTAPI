@@ -74,7 +74,7 @@ a stranger reads Asha's loans: True
 Click here: http://free-prizes.example/new-password?code=4711
 ```
 
-1. **The star.** A browser does not accept `*` together with cookies. So the middleware is "helpful": if a cookie comes, it repeats the origin of whoever asks. Now **every** website may read Asha's loans. (Modern browsers often keep the cookie back in this situation. That is a second lock, and you will meet it in lesson 56. Do not rely on it alone.)
+1. **The star.** A browser does not accept `*` together with cookies. So the middleware is "helpful": with `allow_credentials=True`, it repeats the origin of whoever asks. Now **every** website may read Asha's loans. (Modern browsers often keep the cookie back in this situation. That is a second lock, and you will meet it in lesson 56. Do not rely on it alone.)
 2. **The forged host.** Each request names the server in the `Host` header. Our app built the link for a new password from it. An attacker asks for a new password **for Asha**, and writes their own host. Asha gets a real mail from our library, with a link to the attacker. When she clicks, the secret code is theirs.
 
 ## 5. Make it right
@@ -167,5 +167,5 @@ Now try the [exercises](EXERCISES.md).
 
 - `reference/fastapi/docs/en/docs/tutorial/cors.md` and `reference/fastapi/docs/en/docs/advanced/middleware.md`
 - [MDN: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
-- The installed Starlette, `middleware/cors.py`: with `*` and a cookie, it answers with the origin that asked
+- The installed Starlette, `middleware/cors.py`: with `*` and `allow_credentials=True`, it answers with the origin that asked
 - [test_lesson.py](test_lesson.py) checks the claims.
