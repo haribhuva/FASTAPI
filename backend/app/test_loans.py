@@ -149,3 +149,56 @@ def test_two_returns_at_once_lose_no_copy(
 def test_a_bad_review_is_refused(client: TestClient, change: dict[str, int]) -> None:
     review = {"member_id": 1, "stars": 5}
     assert client.post("/books/1/reviews", json=review | change).status_code == 422
+
+
+def lend_with_key(client: TestClient, key: str, **change: int) -> tuple[int, dict]:
+    loan = {"book_id": 2, "member_id": 1} | change
+    response = client.post("/loans", json=loan, headers={"Idempotency-Key": key})
+    return response.status_code, response.json()
+
+
+def test_a_repeated_request_gets_the_same_answer(client: TestClient) -> None:
+    first = lend_with_key(client, "asha-wants-emma")
+    assert first[0] == 201
+    assert lend_with_key(client, "asha-wants-emma") == first
+    assert copies(client, 2) == 1
+    # Even after the book has come back, the old request must not lend again.
+    client.delete(f"/loans/{first[1]['id']}")
+    assert lend_with_key(client, "asha-wants-emma") == first
+    assert copies(client, 2) == 2
+
+
+def test_another_key_is_another_loan(client: TestClient) -> None:
+    lend_with_key(client, "first-visit")
+    lend_with_key(client, "second-visit")
+    assert copies(client, 2) == 0
+
+
+def test_a_key_cannot_be_used_for_something_else(client: TestClient) -> None:
+    lend_with_key(client, "asha-wants-emma")
+    status, answer = lend_with_key(client, "asha-wants-emma", member_id=2)
+    assert (status, answer["code"]) == (422, "key_used_differently")
+    assert copies(client, 2) == 1
+
+
+def test_after_an_error_the_key_is_free(client: TestClient) -> None:
+    lend(client, 1, 2)
+    assert lend_with_key(client, "asha-wants-dune", book_id=1)[0] == 409
+    client.delete("/loans/1")
+    assert lend_with_key(client, "asha-wants-dune", book_id=1)[0] == 201
+
+
+def test_a_return_locks_the_book_before_the_loan(
+    client: TestClient, new_session: sessionmaker[Session]
+) -> None:
+    # Deleting a book takes the same order. With another one, both could wait
+    # for each other (lesson 40).
+    lend(client, 1, 1)
+    commands = []
+
+    @event.listens_for(new_session.kw["bind"], "before_cursor_execute")
+    def write_down(connection, cursor, command, *rest) -> None:  # noqa: ANN001, ANN002
+        commands.append(command.split()[0])
+
+    assert client.delete("/loans/1").status_code == 204
+    assert commands == ["SELECT", "UPDATE", "DELETE"]

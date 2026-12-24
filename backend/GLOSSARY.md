@@ -47,6 +47,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
+| Deadlock | Two or more wait for each other in a circle, so nobody can go on. | Lesson 40 |
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
 | Default value | The value used when none is given. | Lesson 9 |
@@ -68,6 +69,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | Exception handler | A function that turns an exception into an answer for the visitor. | Lesson 17 |
 | Expired object | An object whose values are marked as old. They are read again when you use them. | Lesson 30 |
+| EXPLAIN ANALYZE | Runs a question, and shows how the database found the answer. | Lesson 41 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
@@ -86,8 +88,11 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
+| Idempotency key | A name for one wish. With the same key, the wish is fulfilled only once. | Lesson 40 |
+| Idempotent | You can repeat it, and nothing more happens. | Lesson 40 |
 | Identity map | The Session's list of its objects. One row is always one object. | Lesson 29 |
 | Image | The packed box of Docker, as you download it. It never changes. | Lesson 36 |
+| Index | A sorted list of values with the places of their rows, like a card catalogue. | Lesson 41 |
 | `IntegrityError` | SQLAlchemy's error when a rule of a table says no. | Lesson 31 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
@@ -166,6 +171,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Row | One thing in a table, such as one book. | Lesson 25 |
 | `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
+| Sequential scan | Reading a whole table from the beginning to the end. | Lesson 41 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Server-sent events (SSE) | News from the server over one open HTTP answer. Only the server speaks. | Lesson 22 |
 | Session | The ORM's desk. It holds a transaction, and the objects that you work with. | Lesson 28 |
@@ -181,6 +187,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Stale object | An object whose values are older than those in the table. | Lesson 34 |
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
+| Statistics | What the database knows about the values in a table. It uses this to choose a way. | Lesson 41 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |
 | Table | Rows and columns that hold facts about one kind of thing. | Lesson 25 |

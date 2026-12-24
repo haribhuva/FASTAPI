@@ -90,8 +90,8 @@ output models, clear errors, and tests. Start with the
 | ✅ | 37 | Alembic migrations | Change tables with a history | 36 | core |
 | ✅ | 38 | ACID and isolation levels | Explain what users see during a transaction | 36 | core |
 | ✅ | 39 | Two members, one last copy | Stop race conditions with either locking style | 38 | core |
-| ⬜ | 40 | Deadlocks and idempotency | Retry safely without double-borrowing | 39 | core |
-| ⬜ | 41 | Indexes and EXPLAIN ANALYZE | Find and fix a slow query | 36 | core |
+| ✅ | 40 | Deadlocks and idempotency | Retry safely without double-borrowing | 39 | core |
+| ✅ | 41 | Indexes and EXPLAIN ANALYZE | Find and fix a slow query | 36 | core |
 | ⬜ | 42 | Partial and covering indexes, and when indexes hurt | Avoid useless indexes | 41 | core |
 | ⬜ | 43 | Safe changes on a large live table | Migrate without freezing users | 37, 39, 42 | core |
 | ⬜ | 44 | Offset vs keyset pagination | Keep page 5,000 fast | 41 | core |

@@ -214,7 +214,7 @@ You find them in [loans.py](../../app/loans.py), [reviews.py](../../app/reviews.
 
 Three details in this code are worth a look:
 
-- `loan.book.copies = Book.copies + 1` in `bring_back`. Here the **database** adds the 1. With `+= 1`, Python would calculate with the number that it has read. If two members bring a copy back at the same moment, one of the two would be lost.
+- `Book.copies + 1` in `bring_back`. (Lesson 39 improves this function once more.) Here the **database** adds the 1. With `+= 1`, Python would calculate with the number that it has read. If two members bring a copy back at the same moment, one of the two would be lost.
 - `sqlite_autoincrement` in `models.py`. Without it, SQLite may give an old number to a new loan (lesson 25). Then a repeated "bring back loan 1" could end the loan of somebody else.
 - `PUT /books/{book_id}` no longer accepts `copies`. They change through loans now, and correcting a title must not touch them.
 

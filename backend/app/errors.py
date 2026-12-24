@@ -48,6 +48,12 @@ class NoCopyLeftError(LibraryError):
     detail = "All copies of this book are lent"
 
 
+class KeyUsedDifferentlyError(LibraryError):
+    status_code = 422
+    code = "key_used_differently"
+    detail = "This Idempotency-Key belongs to a request with other content"
+
+
 class BookIsLentError(LibraryError):
     status_code = 409
     code = "book_is_lent"

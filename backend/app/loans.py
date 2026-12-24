@@ -3,20 +3,22 @@
 from datetime import date, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, Header, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select
+from sqlalchemy import delete, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
 from app.database import Db
 from app.errors import (
     BookNotFoundError,
+    KeyUsedDifferentlyError,
     LoanNotFoundError,
     MemberNotFoundError,
     NoCopyLeftError,
 )
 from app.members import PublicMember
-from app.models import LARGEST_ID, Book, Loan, Member
+from app.models import LARGEST_ID, Book, LendingKey, Loan, Member
 from app.settings import get_settings
 
 LOAN_TIME = timedelta(days=28)
@@ -74,33 +76,73 @@ def list_loans(
     return list(db.scalars(question))
 
 
+def reserve_key(db: Db, key: str, new_loan: NewLoan) -> LendingKey | PublicLoan:
+    """Take the key for this request, or give back the answer that it had before."""
+    lending_key = LendingKey(key=key, **new_loan.model_dump())
+    db.add(lending_key)
+    try:
+        # If another request with this key is working now, we wait here for its end.
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+    else:
+        return lending_key
+    earlier = db.get_one(LendingKey, key)
+    if (earlier.book_id, earlier.member_id) != (new_loan.book_id, new_loan.member_id):
+        raise KeyUsedDifferentlyError
+    return PublicLoan.model_validate(earlier.answer)
+
+
 @router.post("", status_code=201, response_model=PublicLoan)
-def lend(new_loan: NewLoan, db: Db, today: Annotated[date, Depends(get_today)]) -> Loan:
-    """Lend a book to a member."""
+def lend(
+    new_loan: NewLoan,
+    db: Db,
+    today: Annotated[date, Depends(get_today)],
+    idempotency_key: Annotated[str | None, Header(min_length=8, max_length=100)] = None,
+) -> PublicLoan:
+    """Lend a book to a member. The same Idempotency-Key never lends twice."""
+    lending_key = None
+    if idempotency_key is not None:
+        lending_key = reserve_key(db, idempotency_key, new_loan)
+        if isinstance(lending_key, PublicLoan):
+            return lending_key
     book = db.get(Book, new_loan.book_id)
     if book is None:
         raise BookNotFoundError
     member = db.get(Member, new_loan.member_id)
     if member is None:
         raise MemberNotFoundError
-    if book.copies == 0:
+    # Look and subtract in one step, so that nobody can come in between (lesson 39).
+    take_one = (
+        update(Book)
+        .where(Book.id == book.id, Book.copies > 0)
+        .values(copies=Book.copies - 1)
+    )
+    if db.execute(take_one).rowcount == 0:
         raise NoCopyLeftError
-    # Known weak point: two requests at once can both see the last copy.
-    # Lesson 39 repairs it.
-    book.copies -= 1
     loan = Loan(book=book, member=member, due_on=today + LOAN_TIME)
     db.add(loan)
+    db.flush()
+    answer = PublicLoan.model_validate(loan)
+    if lending_key is not None:
+        lending_key.answer = answer.model_dump(mode="json")
+    # The key and the loan are saved together. After an error, both are gone,
+    # so the visitor may use the same key again.
     db.commit()
-    return loan
+    return answer
 
 
 @router.delete("/{loan_id}", status_code=204)
 def bring_back(loan_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db) -> None:
     """The book is on the shelf again."""
-    loan = db.get(Loan, loan_id, options=[joinedload(Loan.book)])
-    if loan is None:
+    book_id = db.scalar(select(Loan.book_id).where(Loan.id == loan_id))
+    if book_id is None:
         raise LoanNotFoundError
-    # The database adds the 1, so two returns at once cannot lose a copy.
-    loan.book.copies = Book.copies + 1
-    db.delete(loan)
+    # First the book, then the loan. Everybody locks in this order (lesson 40).
+    one_more = update(Book).where(Book.id == book_id).values(copies=Book.copies + 1)
+    db.execute(one_more)
+    # Only one request can really delete the loan. For all others, we stop here,
+    # and without a commit, their extra copy disappears again.
+    if db.execute(delete(Loan).where(Loan.id == loan_id)).rowcount == 0:
+        raise LoanNotFoundError
     db.commit()
