@@ -41,7 +41,7 @@ with the [instructions and sample data](lessons/checkpoint_a/README.md).
 |---|---|---|---|---|---|
 | ✅ | 8 | First API and automatic docs | Run and test the first Smart Library API | 4, 7 | core |
 | ✅ | 9 | Path, query, body, header and cookie inputs | Choose the right place for each input | 8 | core |
-| ⬜ | 10 | Pydantic validation | Reject bad data at the door | 9 | core |
+| ✅ | 10 | Pydantic validation | Reject bad data at the door | 9 | core |
 | ⬜ | 11 | Separate input and output models | Stop private fields leaking out | 10 | core |
 | ⬜ | 12 | Settings and secrets | Keep passwords out of code | 10 | core |
 | ⬜ | 13 | Waiting vs working: async basics | Explain `async`, `await` and the event loop | 5, 8 | core |

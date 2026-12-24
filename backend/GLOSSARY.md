@@ -28,6 +28,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
+| Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
 | Generator | A function that hands over values one at a time with `yield`. | Lesson 5 |
@@ -54,6 +55,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Method (of a class) | A function that belongs to an object. | Lesson 4 |
 | Microsecond | One millionth of a second. | Lesson 3 |
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
+| Model | A class that describes what good data looks like. | Lesson 10 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
@@ -64,6 +66,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Port | A number that says which program on a computer you want. | Lesson 6 |
 | Protocol | An agreement about how two sides talk. | Lesson 6 |
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
+| Pydantic | The tool that compares data with a model. | Lesson 10 |
 | pytest | The tool we use to run tests. | Lesson 3 |
 | Python | A language for giving a computer instructions, and the program that carries them out. | Lesson 1 |
 | Query | The part of an address after `?`, used to narrow down a list. | Lesson 9 |
@@ -88,6 +91,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
 | uv | The tool we use to install packages and run Python for this project. | Setup |
 | Uvicorn | The server program that listens on a port and passes requests to FastAPI. | Lesson 8 |
+| Validation | Checking that data follows the rules before using it. | Lesson 10 |
 | Variable | A name for a value. | Lesson 3 |
 | Version | A number that names one edition of a package. | Lesson 1 |
 | Virtual environment | A private set of packages for one project. Ours is in the `.venv` folder. | Lesson 1 |
