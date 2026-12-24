@@ -27,6 +27,14 @@ class Settings(BaseSettings):
     # must stay below the limit of the server, which is 100 by default (lesson 46).
     database_pool_size: Annotated[int, Field(ge=1, le=50)] = 5
 
+    # Names under which visitors may reach the app, and websites that may use it from
+    # a browser (lesson 51). In .env, a list is written like this: ["a", "b"]
+    allowed_hosts: list[str] = ["localhost", "127.0.0.1"]
+    allowed_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Each address may send this many requests at once, and then so many each second.
+    burst_of_requests: Annotated[int, Field(ge=1)] = 60
+    requests_per_second: Annotated[float, Field(gt=0)] = 10
+
     def database_address(self) -> URL:
         """Join the address and the password. A SQLite file has no password."""
         address = make_url(self.database_url)

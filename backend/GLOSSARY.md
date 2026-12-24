@@ -5,6 +5,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Word | Plain meaning | First used |
 |---|---|---|
 | .gitignore | A list of file names that Git should ignore. | Lesson 2 |
+| 429 Too Many Requests | The status for a visitor who sends too much. `Retry-After` says how long to wait. | Lesson 52 |
 | ACID | The four promises of a database: all or nothing, the rules hold, no disturbance, and it survives. | Lesson 38 |
 | Alembic | The program that runs migrations, and remembers how far each database has come. | Lesson 37 |
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
@@ -35,6 +36,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Column | One kind of fact in a table, such as the title. | Lesson 25 |
 | Commit (database) | "This is final, keep it." Without it, a change is lost. | Lesson 25 |
 | Compose | The part of Docker that reads a file with a description, and starts the containers in it. | Lesson 36 |
+| Compression | Packing data so that it becomes smaller on its way. | Lesson 51 |
 | `conftest.py` | A file that pytest reads by itself. Its fixtures work in the whole folder. | Lesson 24 |
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Connection pool | Open connections that are lent out, and used again and again. | Lesson 27 |
@@ -47,6 +49,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
 | Core (SQLAlchemy) | The lower layer of SQLAlchemy. It builds SQL, and gives rows. | Lesson 28 |
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
+| CORS | The agreement by which a server allows websites from other origins to read its answers in a browser. | Lesson 51 |
 | Covering index | An index that holds the whole answer, so the table is not needed. | Lesson 42 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Cursor | A bookmark in a long list. It says where to go on. | Lesson 44 |
@@ -92,6 +95,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
 | Header | A labelled fact about a request or a response. | Lesson 6 |
 | Helper thread | A second line of work beside the event loop. FastAPI runs normal `def` functions there. | Lesson 14 |
+| Host header | The name of the server that a visitor wants to reach. A visitor can forge it. | Lesson 51 |
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
@@ -151,6 +155,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Offset | How many rows to skip, before the first one is shown. | Lesson 44 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
 | Optimistic locking | Look without a lock, and save only if nothing has changed since. | Lesson 39 |
+| Origin | The beginning of an address: scheme, host and port. | Lesson 51 |
 | ORM | Object-relational mapper. It turns rows into objects, and changes of objects into SQL. | Lesson 28 |
 | Orphan | A child that was taken out of its parent's list. | Lesson 32 |
 | Pagination | Showing a long list in pieces. | Lesson 44 |
@@ -167,6 +172,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Port | A number that says which program on a computer you want. | Lesson 6 |
 | PostgreSQL | A database server for many users at once. | Lesson 36 |
 | Pre-ping | A small check before a connection from the pool is used. | Lesson 46 |
+| Preflight | The question "may I?" that a browser sends before an unusual request. | Lesson 51 |
 | Primary key | The column that names each row. It is different for each row, and never changes. | Lesson 25 |
 | Process | A running program with its own memory. | Lesson 20 |
 | Production | The place where real people use the app. | Lesson 12 |
@@ -180,6 +186,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Query | The part of an address after `?`, used to narrow down a list. | Lesson 9 |
 | Race condition | A mistake where the result depends on who comes first. | Lesson 20 |
 | Raise | To stop with an exception. | Lesson 3 |
+| Rate limiting | A limit for the number of requests that one visitor may send. | Lesson 52 |
 | Read replica | A second database that repeats all changes, a little later. It is only for reading. | Lesson 47 |
 | Read your own writes | Whoever has changed something must see the change. | Lesson 47 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
@@ -227,6 +234,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Thread pool | A small group of threads that are used again and again. | Lesson 20 |
 | Time limit (timeout) | The longest time that we are willing to wait. | Lesson 13 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
+| Token bucket | A way to limit requests: each one costs a token, and new tokens arrive all the time. | Lesson 52 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Transaction | Changes that happen all together, or not at all. | Lesson 27 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |

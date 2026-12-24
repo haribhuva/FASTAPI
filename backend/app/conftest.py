@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.add_examples import add_examples
 from app.database import Base, make_engine, open_database
-from app.main import app
+from app.main import app, buckets
 from app.practice_database import practice_database
 
 
@@ -41,6 +41,7 @@ def new_session(engine: Engine) -> sessionmaker[Session]:
 def client(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     """Start the app with the test's own database, and never with the real one."""
     app.dependency_overrides[open_database] = lambda: new_session
-    with TestClient(app) as test_client:
+    buckets.forget()
+    with TestClient(app, base_url="http://localhost") as test_client:
         yield test_client
     app.dependency_overrides.clear()

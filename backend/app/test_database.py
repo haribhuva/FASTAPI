@@ -26,9 +26,9 @@ def test_books_are_still_there_after_a_restart(
     engine.dispose()
     try:
         book = {"title": "Kim", "author": "Rudyard Kipling", "pages": 368}
-        with TestClient(app) as first:
+        with TestClient(app, base_url="http://localhost") as first:
             assert first.post("/books", json=book).status_code == 201
-        with TestClient(app) as second:
+        with TestClient(app, base_url="http://localhost") as second:
             assert second.get("/books/1").json()["title"] == "Kim"
     finally:
         get_settings.cache_clear()

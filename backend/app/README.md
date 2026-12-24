@@ -26,6 +26,8 @@ books by meaning and answer questions through "Ask the Librarian".
 | [reviews.py](reviews.py) | What members think of books |
 | [errors.py](errors.py) | The errors and their answers |
 | [request_facts.py](request_facts.py) | A number, a time and a log line for each request |
+| [browser_rules.py](browser_rules.py) | Headers that make browsers careful |
+| [limits.py](limits.py) | How many requests each visitor may send |
 | [slow_questions.py](slow_questions.py) | A log line for each slow question to the database |
 | [settings.py](settings.py) | The settings |
 | [add_examples.py](add_examples.py) | Puts three books on empty shelves |

@@ -120,7 +120,7 @@ So a table is **not** split "to make everything faster".
 | Old data disappears in a moment | A job that makes new parts. If it fails, writing stops |
 | Questions with the date read one part | Questions without it read all parts |
 | Each part can be cleaned up alone | No rule "unique" without the date |
-| | More complicated migrations. Later, you cannot simply switch it on for an existing table. You must copy the rows |
+| | More complicated migrations. Later, an existing table can become one large part. To split its old rows, you must copy them |
 
 The PostgreSQL manual gives a rule of thumb: it is worth it when the table is **larger than the memory** of the server.
 

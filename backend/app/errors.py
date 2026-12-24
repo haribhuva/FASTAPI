@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
+from app.browser_rules import SAFE_HEADERS
 from app.request_facts import request_id
 
 logger = logging.getLogger("library")
@@ -121,7 +122,7 @@ def answer_surprise(request: Request, error: Exception) -> JSONResponse:
             "detail": "Something went wrong on our side",
             "error_id": error_id,
         },
-        headers={"X-Request-ID": error_id},
+        headers={"X-Request-ID": error_id, **SAFE_HEADERS},
     )
 
 

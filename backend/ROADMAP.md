@@ -120,8 +120,8 @@ same moment. Prove it with a test. Start with the
 |---|---|---|---|---|---|
 | ✅ | 49 | What middleware is, order, vs dependencies | Put shared logic in the right place | 14, 15 | core |
 | ✅ | 50 | Request IDs, timing, two middleware styles | Compare `BaseHTTPMiddleware` with pure ASGI | 49 | core |
-| ⬜ | 51 | CORS, trusted hosts, headers, compression | Set safe browser rules | 49 | core |
-| ⬜ | 52 | Body size limits and rate limiting | Limit greedy or hostile clients | 50 | core |
+| ✅ | 51 | CORS, trusted hosts, headers, compression | Set safe browser rules | 49 | core |
+| ✅ | 52 | Body size limits and rate limiting | Limit greedy or hostile clients | 50 | core |
 | ⬜ | 53 | Identity, permission, password hashing | Store passwords safely | 31 | core |
 | ⬜ | 54 | Sessions vs JWT | Choose a login method | 53 | core |
 | ⬜ | 55 | Refresh tokens and revocation | Log someone out for real | 54 | core |

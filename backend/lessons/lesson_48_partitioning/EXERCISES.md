@@ -24,6 +24,7 @@ In `my_archive.py`, write `archive(engine, month, folder: Path) -> int`. It writ
 
 1. If writing the file fails, the part must still be there.
 2. If the program stops in the middle, there must never be a half-written file with the final name. A good trick: write into `name.part` first, and rename it at the end with `Path.replace`.
+3. Nobody may add a visit between the copy and the `DROP`. `LOCK TABLE name IN SHARE MODE` stops all writers until the commit.
 
 Test the normal way, and a folder that does not exist.
 
