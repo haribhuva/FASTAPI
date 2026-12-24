@@ -6,6 +6,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 |---|---|---|
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
+| API key | A password that one program uses with another program's service. | Lesson 12 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | Body | The main data inside a request or a response. | Lesson 6 |
@@ -22,12 +23,15 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
+| Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
 | Default value | The value used when none is given. | Lesson 9 |
 | Dependency | A package that your project, or another package, needs in order to work. | Lesson 1 |
+| Development | Your own computer, where you write the app. | Lesson 12 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
+| Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
@@ -46,9 +50,11 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | List | Several values in order. | Lesson 3 |
+| `Literal` | A type hint that allows only the exact values you list. | Lesson 12 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
 | Log | A written record of what a program did. | Lesson 9 |
+| `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
 | Mass assignment | An attack: a visitor sends extra fields, and the app saves them. | Lesson 11 |
 | Megabyte (MB) | About one million bytes. A byte is the space for one simple letter. | Lesson 5 |
 | Memory | The fast, limited space where a running program keeps its values. | Lesson 5 |
@@ -67,6 +73,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
+| Production | The place where real people use the app. | Lesson 12 |
 | Protocol | An agreement about how two sides talk. | Lesson 6 |
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
 | Pydantic | The tool that compares data with a model. | Lesson 10 |
@@ -84,6 +91,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
+| Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
 | Source code | The text that programmers write to make a program. | Setup |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |

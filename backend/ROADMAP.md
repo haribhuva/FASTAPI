@@ -43,7 +43,7 @@ with the [instructions and sample data](lessons/checkpoint_a/README.md).
 | ✅ | 9 | Path, query, body, header and cookie inputs | Choose the right place for each input | 8 | core |
 | ✅ | 10 | Pydantic validation | Reject bad data at the door | 9 | core |
 | ✅ | 11 | Separate input and output models | Stop private fields leaking out | 10 | core |
-| ⬜ | 12 | Settings and secrets | Keep passwords out of code | 10 | core |
+| ✅ | 12 | Settings and secrets | Keep passwords out of code | 10 | core |
 | ⬜ | 13 | Waiting vs working: async basics | Explain `async`, `await` and the event loop | 5, 8 | core |
 | ⬜ | 14 | Under FastAPI: a request's full journey | Say what Uvicorn, ASGI, Starlette and Pydantic each do | 10, 13 | core |
 | ⬜ | 15 | Dependency injection | Share logic without copying it | 9 | core |

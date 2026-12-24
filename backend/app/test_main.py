@@ -48,7 +48,7 @@ def test_a_limit_makes_the_list_shorter() -> None:
     assert len(client.get("/books?limit=2").json()) == 2
 
 
-@pytest.mark.parametrize("limit", ["0", "-1", "101", "many"])
+@pytest.mark.parametrize("limit", ["0", "-1", "1001", "many"])
 def test_a_bad_limit_is_refused(limit: str) -> None:
     assert client.get("/books", params={"limit": limit}).status_code == 422
 

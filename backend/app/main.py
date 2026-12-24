@@ -5,6 +5,9 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.settings import get_settings
+
+settings = get_settings()
 app = FastAPI(title="Smart Library")
 
 
@@ -68,9 +71,9 @@ def welcome() -> dict[str, str]:
 @app.get("/books")
 def list_books(
     word: Annotated[str, Query(max_length=100)] = "",
-    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+    limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
 ) -> list[Book]:
-    """Show books whose title contains a word, but never more than 100 at once."""
+    """Show books whose title contains a word, up to the highest limit."""
     found = []
     for book in BOOKS.values():
         if word.lower() in book.title.lower():
