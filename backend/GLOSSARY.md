@@ -47,6 +47,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Dependency injection | A function says what it needs, and somebody else hands it over. | Lesson 15 |
 | `dependency_overrides` | A dictionary that replaces a dependency, for example in a test. | Lesson 15 |
 | `Depends` | Tells FastAPI to call a function first, and to hand over its answer. | Lesson 15 |
+| Detached object | An object whose Session is closed. Its changes are not saved. | Lesson 29 |
 | Development | Your own computer, where you write the app. | Lesson 12 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
@@ -75,6 +76,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
+| Identity map | The Session's list of its objects. One row is always one object. | Lesson 29 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
 | Job queue | A list of written jobs that wait for a worker. | Lesson 23 |
@@ -116,6 +118,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
+| Persistent object | An object that is in a Session, and also has a row in the table. | Lesson 29 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
 | Primary key | The column that names each row. It is different for each row, and never changes. | Lesson 25 |
 | Process | A running program with its own memory. | Lesson 20 |
@@ -170,6 +173,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Transaction | Changes that happen all together, or not at all. | Lesson 27 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
+| Unit of work | The Session collects changes, and writes them together in the right order. | Lesson 29 |
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
 | `UploadFile` | FastAPI's type for a file that a visitor sends. | Lesson 21 |
 | uv | The tool we use to install packages and run Python for this project. | Setup |
