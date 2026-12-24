@@ -202,3 +202,13 @@ def test_a_return_locks_the_book_before_the_loan(
 
     assert client.delete("/loans/1").status_code == 204
     assert commands == ["SELECT", "UPDATE", "DELETE"]
+
+
+def test_pages_of_loans(client: TestClient) -> None:
+    for book_id in (1, 2, 3):
+        lend(client, book_id, 1)
+    first = [loan["id"] for loan in client.get("/loans?limit=2").json()]
+    # A new loan arrives. It belongs before the first page, not into the second.
+    lend(client, 2, 2)
+    second = [loan["id"] for loan in client.get("/loans?limit=2&before=2").json()]
+    assert (first, second) == ([3, 2], [1])

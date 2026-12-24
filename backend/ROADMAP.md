@@ -95,7 +95,7 @@ output models, clear errors, and tests. Start with the
 | ✅ | 42 | Partial and covering indexes, and when indexes hurt | Avoid useless indexes | 41 | core |
 | ✅ | 43 | Safe changes on a large live table | Migrate without freezing users | 37, 39, 42 | core |
 | ✅ | 44 | Offset vs keyset pagination | Keep page 5,000 fast | 41 | core |
-| ⬜ | 45 | Bulk operations and large results | Handle 100,000+ rows with little memory | 34, 36 | core |
+| ✅ | 45 | Bulk operations and large results | Handle 100,000+ rows with little memory | 34, 36 | core |
 | ⬜ | 46 | Pool sizing, exhaustion, timeouts | Stop the app running out of connections | 20, 36 | core |
 | ⬜ | 47 | Slow query logs and read replicas | Find slow queries and spread out reads | 41, 46 | optional |
 | ⬜ | 48 | Partitioning | Decide if a huge table should be split | 42 | optional |

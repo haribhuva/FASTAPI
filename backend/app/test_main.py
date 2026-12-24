@@ -148,3 +148,15 @@ def test_a_number_that_no_column_can_hold_is_refused(
     client: TestClient, path: str
 ) -> None:
     assert client.get(path).status_code == 422
+
+
+def test_pages_of_books(client: TestClient) -> None:
+    def numbers(address: str) -> list[int]:
+        return [book["id"] for book in client.get(address).json()]
+
+    assert numbers("/books?limit=2") == [1, 2]
+    # A book that disappears between two pages does not move the next page.
+    client.delete("/books/1")
+    assert numbers("/books?limit=2&after=2") == [3]
+    assert numbers("/books?limit=2&after=3") == []
+    assert client.get("/books?after=-1").status_code == 422

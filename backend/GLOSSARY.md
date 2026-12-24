@@ -42,6 +42,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Container | A running box, made from an image. | Lesson 36 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
+| COPY | PostgreSQL's own command for bringing in large amounts of rows. | Lesson 45 |
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
 | Core (SQLAlchemy) | The lower layer of SQLAlchemy. It builds SQL, and gives rows. | Lesson 28 |
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
@@ -224,3 +225,4 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Worker | A program that takes jobs from a queue and does them. | Lesson 23 |
 | Wrapper | A new function placed around an old one. | Lesson 4 |
 | Write skew | Two transactions decide with the same facts, change different rows, and break a rule together. | Lesson 38 |
+| yield_per | Fetch a long result in batches, and forget the old rows. | Lesson 45 |

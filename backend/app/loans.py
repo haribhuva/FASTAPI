@@ -65,11 +65,16 @@ def get_today() -> date:
 def list_loans(
     db: Db,
     limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
+    before: Annotated[int, Query(ge=1, le=LARGEST_ID)] = LARGEST_ID,
 ) -> list[Loan]:
-    """Show the newest loans, with their books and members."""
+    """Show the newest loans, with their books and members.
+
+    For the next page, send the number of the last loan as "before" (lesson 44).
+    """
     question = (
         select(Loan)
         .options(joinedload(Loan.book), joinedload(Loan.member))
+        .where(Loan.id < before)
         .order_by(Loan.id.desc())
         .limit(limit)
     )

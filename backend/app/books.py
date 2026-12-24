@@ -61,9 +61,13 @@ def list_books(
     db: Db,
     word: Annotated[str, Query(max_length=100)] = "",
     limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
+    after: Annotated[int, Query(ge=0, le=LARGEST_ID)] = 0,
 ) -> list[Book]:
-    """Show books whose title contains a word, up to the highest limit."""
-    question = select(Book).order_by(Book.id).limit(limit)
+    """Show books whose title contains a word.
+
+    For the next page, send the number of the last book as "after" (lesson 44).
+    """
+    question = select(Book).where(Book.id > after).order_by(Book.id).limit(limit)
     if word:
         # autoescape: a % from a visitor is only a %, and not "anything".
         question = question.where(Book.title.icontains(word, autoescape=True))
