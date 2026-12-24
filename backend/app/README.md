@@ -25,6 +25,8 @@ books by meaning and answer questions through "Ask the Librarian".
 | [loans.py](loans.py) | Lending books, and bringing them back |
 | [reviews.py](reviews.py) | What members think of books |
 | [errors.py](errors.py) | The errors and their answers |
+| [request_facts.py](request_facts.py) | A number, a time and a log line for each request |
+| [slow_questions.py](slow_questions.py) | A log line for each slow question to the database |
 | [settings.py](settings.py) | The settings |
 | [add_examples.py](add_examples.py) | Puts three books on empty shelves |
 | [migrate.py](migrate.py) | Runs the migrations from Python, for tests and lessons |

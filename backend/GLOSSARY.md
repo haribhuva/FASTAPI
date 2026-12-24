@@ -41,6 +41,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Constraint | A rule inside a table, such as `NOT NULL` or `UNIQUE`. It holds for every program. | Lesson 25 |
 | Container | A running box, made from an image. | Lesson 36 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
+| ContextVar | A variable that has its own value for each request, even if many run at once. | Lesson 50 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
 | COPY | PostgreSQL's own command for bringing in large amounts of rows. | Lesson 45 |
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
@@ -119,6 +120,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
 | lock_timeout | How long a command waits for a lock, before it gives up. | Lesson 43 |
 | Log | A written record of what a program did. | Lesson 9 |
+| Log injection | A visitor sends text that looks like a line of our log. | Lesson 50 |
+| Logging filter | A small object that sees each log line before it is written. | Lesson 50 |
 | Lost update | Two programs read the same value, and the second save overwrites the first. | Lesson 38 |
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
 | Mass assignment | An attack: a visitor sends extra fields, and the app saves them. | Lesson 11 |
@@ -130,6 +133,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Method (HTTP) | The word that says what to do with a resource, such as `GET` or `POST`. | Lesson 7 |
 | Method (of a class) | A function that belongs to an object. | Lesson 4 |
 | Microsecond | One millionth of a second. | Lesson 3 |
+| Middleware | Code that wraps the whole app. It sees every request and every answer. | Lesson 49 |
 | Migration | One numbered step that changes the tables of a database. | Lesson 37 |
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Model | A class that describes what good data looks like. | Lesson 10 |
@@ -168,6 +172,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Production | The place where real people use the app. | Lesson 12 |
 | Protocol | An agreement about how two sides talk. | Lesson 6 |
 | Pruning | Leaving out the parts that cannot contain an answer. | Lesson 48 |
+| Pure ASGI middleware | A class that wraps the app and works with `scope`, `receive` and `send`. It is very cheap. | Lesson 50 |
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
 | Pydantic | The tool that compares data with a model. | Lesson 10 |
 | pytest | The tool we use to run tests. | Lesson 3 |
@@ -182,6 +187,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Relationship | How things in two tables belong together: one to many, or many to many. | Lesson 26 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
+| Request ID | A number for one request, in every log line and in the answer. | Lesson 50 |
 | Resource | A thing that an address names, such as one book. | Lesson 7 |
 | Response | The answer sent by a server. | Lesson 6 |
 | `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |

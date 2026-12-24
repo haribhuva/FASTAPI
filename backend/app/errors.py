@@ -1,13 +1,14 @@
 """The Smart Library's own errors, and the one place that turns them into answers."""
 
 import logging
-import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
+
+from app.request_facts import request_id
 
 logger = logging.getLogger("library")
 
@@ -110,7 +111,8 @@ def answer_database_error(request: Request, error: OperationalError) -> JSONResp
 
 def answer_surprise(request: Request, error: Exception) -> JSONResponse:
     """Give the visitor a number, and keep the details in our own log."""
-    error_id = uuid.uuid4().hex[:8]
+    # This answer is made outside of our middleware, so the header is added here.
+    error_id = request_id.get()
     logger.error("error %s in %s %s", error_id, request.method, request.url.path)
     return JSONResponse(
         status_code=500,
@@ -119,6 +121,7 @@ def answer_surprise(request: Request, error: Exception) -> JSONResponse:
             "detail": "Something went wrong on our side",
             "error_id": error_id,
         },
+        headers={"X-Request-ID": error_id},
     )
 
 

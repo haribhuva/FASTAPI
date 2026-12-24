@@ -118,8 +118,8 @@ same moment. Prove it with a test. Start with the
 
 | Status | # | Title | After it, you can | Needs | Type |
 |---|---|---|---|---|---|
-| ⬜ | 49 | What middleware is, order, vs dependencies | Put shared logic in the right place | 14, 15 | core |
-| ⬜ | 50 | Request IDs, timing, two middleware styles | Compare `BaseHTTPMiddleware` with pure ASGI | 49 | core |
+| ✅ | 49 | What middleware is, order, vs dependencies | Put shared logic in the right place | 14, 15 | core |
+| ✅ | 50 | Request IDs, timing, two middleware styles | Compare `BaseHTTPMiddleware` with pure ASGI | 49 | core |
 | ⬜ | 51 | CORS, trusted hosts, headers, compression | Set safe browser rules | 49 | core |
 | ⬜ | 52 | Body size limits and rate limiting | Limit greedy or hostile clients | 50 | core |
 | ⬜ | 53 | Identity, permission, password hashing | Store passwords safely | 31 | core |
