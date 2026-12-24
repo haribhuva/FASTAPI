@@ -1,0 +1,38 @@
+[project]
+name = "smart-library"
+version = "0.1.0"
+description = "Smart Library: a FastAPI, SQLAlchemy and AI course project"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi==0.168.4",
+    "pydantic==2.14.4",
+    "sqlalchemy==2.1.10",
+    "uvicorn==0.58.0",
+]
+
+[tool.uv]
+# This is an application we run, not a package we publish.
+package = false
+
+[tool.pytest.ini_options]
+# Many lessons share file names such as step1_works.py. These two settings let
+# tests import them by full path, so files from different lessons never mix.
+addopts = ["--import-mode=importlib"]
+pythonpath = ["."]
+testpaths = ["lessons", "app"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+extend-exclude = ["reference"]
+
+[tool.ruff.lint]
+# E/F: mistakes, I: import order, UP: modern syntax, B: likely bugs,
+# ANN: missing type hints
+select = ["E", "F", "I", "UP", "B", "ANN"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]

@@ -1,0 +1,17 @@
+# Downloaded source code, used only for checking facts
+reference/
+
+# Real settings and secrets. Only .env.example may be saved in Git.
+.env
+.env.*
+!.env.example
+
+# Files that tools create and can recreate
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Local database files made by the lessons
+*.db
+*.sqlite3
