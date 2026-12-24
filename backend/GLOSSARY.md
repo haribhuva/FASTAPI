@@ -12,6 +12,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `async def` | Makes a function that can pause while it waits. | Lesson 13 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
+| Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
 | Body | The main data inside a request or a response. | Lesson 6 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
@@ -64,6 +65,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
+| Job queue | A list of written jobs that wait for a worker. | Lesson 23 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | Leak | Something is taken and never given back, or private facts get out. | Lesson 16 |
@@ -118,6 +120,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
+| Server-sent events (SSE) | News from the server over one open HTTP answer. Only the server speaks. | Lesson 22 |
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
 | Source code | The text that programmers write to make a program. | Setup |
@@ -125,6 +128,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
+| Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |
 | Task | A job that has been handed to the event loop. | Lesson 13 |
 | Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |
@@ -143,4 +147,6 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Variable | A name for a value. | Lesson 3 |
 | Version | A number that names one edition of a package. | Lesson 1 |
 | Virtual environment | A private set of packages for one project. Ours is in the `.venv` folder. | Lesson 1 |
+| WebSocket | An open connection on which both sides can speak at any time. | Lesson 22 |
+| Worker | A program that takes jobs from a queue and does them. | Lesson 23 |
 | Wrapper | A new function placed around an old one. | Lesson 4 |

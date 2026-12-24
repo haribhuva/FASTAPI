@@ -1,0 +1,35 @@
+<!doctype html>
+<title>The library, live</title>
+<h1>The library, live</h1>
+
+<h2>Your place in the queue (server-sent events)</h2>
+<button id="start">Ask</button>
+<p id="place">-</p>
+
+<h2>The help desk (WebSocket)</h2>
+<input id="text" placeholder="Write something">
+<button id="send">Send</button>
+<ul id="messages"></ul>
+
+<script>
+  const place = document.getElementById("place");
+  document.getElementById("start").onclick = () => {
+    const news = new EventSource("/queue");
+    news.onmessage = (event) => {
+      place.textContent = "People before you: " + JSON.parse(event.data);
+    };
+    // Without this, the browser asks again when the stream ends.
+    news.onerror = () => news.close();
+  };
+
+  const desk = new WebSocket("ws://" + location.host + "/desk");
+  desk.onmessage = (event) => {
+    const line = document.createElement("li");
+    // textContent shows text only. It never runs a visitor's HTML.
+    line.textContent = event.data;
+    document.getElementById("messages").append(line);
+  };
+  document.getElementById("send").onclick = () => {
+    desk.send(document.getElementById("text").value);
+  };
+</script>
