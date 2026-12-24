@@ -40,6 +40,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
 | Default value | The value used when none is given. | Lesson 9 |
+| Denormalisation | Keeping a copy of a fact on purpose, to read faster. | Lesson 26 |
 | Dependency | A package that your project, or another package, needs in order to work. | Lesson 1 |
 | Dependency injection | A function says what it needs, and somebody else hands it over. | Lesson 15 |
 | `dependency_overrides` | A dictionary that replaces a dependency, for example in a test. | Lesson 15 |
@@ -55,6 +56,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
+| Foreign key | A column that holds the primary key of a row in another table. | Lesson 26 |
 | Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
 | Future | A receipt for an answer that comes later. | Lesson 20 |
@@ -72,6 +74,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
 | Job queue | A list of written jobs that wait for a worker. | Lesson 23 |
+| Join | Putting rows of several tables together, for one question. | Lesson 26 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | Leak | Something is taken and never given back, or private facts get out. | Lesson 16 |
@@ -98,6 +101,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Mutation testing | Damaging the code on purpose, to see whether a test notices. | Lesson 24 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
+| Normalisation | Planning tables so that each fact stands in only one place. | Lesson 26 |
 | `NULL` | SQL's word for "no value". | Lesson 25 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
@@ -119,6 +123,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Race condition | A mistake where the result depends on who comes first. | Lesson 20 |
 | Raise | To stop with an exception. | Lesson 3 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
+| Relationship | How things in two tables belong together: one to many, or many to many. | Lesson 26 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
 | Resource | A thing that an address names, such as one book. | Lesson 7 |
