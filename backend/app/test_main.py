@@ -98,3 +98,18 @@ def test_a_visitor_cannot_set_facts_that_are_not_theirs() -> None:
 
 def test_a_missing_member_gives_404() -> None:
     assert client.get("/members/1").status_code == 404
+
+
+def test_a_book_can_be_replaced_twice_with_the_same_result() -> None:
+    first = client.put("/books/1", json=PERSUASION)
+    second = client.put("/books/1", json=PERSUASION)
+    assert first.status_code == 200
+    assert first.json() == second.json()
+    assert client.get("/books/1").json()["title"] == "Persuasion"
+    assert len(client.get("/books").json()) == 3
+
+
+def test_replacing_follows_the_same_rules_as_showing_and_adding() -> None:
+    assert client.put("/books/999999", json=PERSUASION).status_code == 404
+    assert client.put("/books/0", json=PERSUASION).status_code == 422
+    assert client.put("/books/1", json=PERSUASION | {"pages": 0}).status_code == 422

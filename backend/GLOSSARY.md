@@ -7,6 +7,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | API key | A password that one program uses with another program's service. | Lesson 12 |
+| ASGI | An agreement about how a Python web server and an app talk to each other. | Lesson 14 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | `async def` | Makes a function that can pause while it waits. | Lesson 13 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
@@ -30,6 +31,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
 | Default value | The value used when none is given. | Lesson 9 |
 | Dependency | A package that your project, or another package, needs in order to work. | Lesson 1 |
+| Dependency injection | A function says what it needs, and somebody else hands it over. | Lesson 15 |
+| `dependency_overrides` | A dictionary that replaces a dependency, for example in a test. | Lesson 15 |
+| `Depends` | Tells FastAPI to call a function first, and to hand over its answer. | Lesson 15 |
 | Development | Your own computer, where you write the app. | Lesson 12 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
@@ -47,6 +51,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | .gitignore | A list of file names that Git should ignore. | Lesson 2 |
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
 | Header | A labelled fact about a request or a response. | Lesson 6 |
+| Helper thread | A second line of work beside the event loop. FastAPI runs normal `def` functions there. | Lesson 14 |
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
@@ -98,6 +103,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
 | Source code | The text that programmers write to make a program. | Setup |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
+| Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Task | A job that has been handed to the event loop. | Lesson 13 |

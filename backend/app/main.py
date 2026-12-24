@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Path, Query
+from fastapi import Depends, FastAPI, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.settings import get_settings
@@ -62,6 +62,24 @@ BOOKS: dict[int, Book] = {
 MEMBERS: dict[int, StoredMember] = {}
 
 
+def get_book(book_id: Annotated[int, Path(ge=1)]) -> Book:
+    """Find the book named in the path, or answer 404."""
+    if book_id not in BOOKS:
+        raise HTTPException(status_code=404, detail="Book not found")
+    return BOOKS[book_id]
+
+
+def get_member(member_id: Annotated[int, Path(ge=1)]) -> StoredMember:
+    """Find the member named in the path, or answer 404."""
+    if member_id not in MEMBERS:
+        raise HTTPException(status_code=404, detail="Member not found")
+    return MEMBERS[member_id]
+
+
+AskedBook = Annotated[Book, Depends(get_book)]
+AskedMember = Annotated[StoredMember, Depends(get_member)]
+
+
 @app.get("/")
 def welcome() -> dict[str, str]:
     """Say hello, so that visitors know the library is open."""
@@ -82,11 +100,17 @@ def list_books(
 
 
 @app.get("/books/{book_id}")
-def show_book(book_id: Annotated[int, Path(ge=1)]) -> Book:
+def show_book(book: AskedBook) -> Book:
     """Show one book."""
-    if book_id not in BOOKS:
-        raise HTTPException(status_code=404, detail="Book not found")
-    return BOOKS[book_id]
+    return book
+
+
+@app.put("/books/{book_id}")
+def replace_book(book: AskedBook, new_facts: NewBook) -> Book:
+    """Replace all the facts of one book. Its number stays the same."""
+    changed = Book(id=book.id, **new_facts.model_dump())
+    BOOKS[book.id] = changed
+    return changed
 
 
 @app.post("/books", status_code=201)
@@ -108,8 +132,6 @@ def join(new_member: NewMember) -> StoredMember:
 
 
 @app.get("/members/{member_id}", response_model=PublicMember)
-def show_member(member_id: Annotated[int, Path(ge=1)]) -> StoredMember:
+def show_member(member: AskedMember) -> StoredMember:
     """Show a member's public facts."""
-    if member_id not in MEMBERS:
-        raise HTTPException(status_code=404, detail="Member not found")
-    return MEMBERS[member_id]
+    return member
