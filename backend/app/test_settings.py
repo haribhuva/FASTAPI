@@ -31,3 +31,14 @@ def test_a_silly_setting_stops_the_app(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LIBRARY_MAX_BOOKS_PER_PAGE", "0")
     with pytest.raises(ValidationError):
         Settings()
+
+
+def test_the_password_is_joined_but_never_printed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    address = "postgresql+psycopg://library@127.0.0.1:5433/library"
+    monkeypatch.setenv("LIBRARY_DATABASE_URL", address)
+    monkeypatch.setenv("LIBRARY_DATABASE_PASSWORD", "p@ss/word")
+    settings = Settings()
+    assert settings.database_address().password == "p@ss/word"
+    assert "p@ss" not in f"{settings} {settings.database_address()}"

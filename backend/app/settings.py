@@ -3,8 +3,9 @@
 from functools import lru_cache
 from typing import Annotated
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL, make_url
 
 
 class Settings(BaseSettings):
@@ -13,13 +14,21 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="LIBRARY_",
         env_file=".env",
-        # Ready for our first secret: errors will not print the values.
+        # The password is a secret, so errors must not print the values.
         hide_input_in_errors=True,
     )
 
     # At least 10, because /books shows 10 books when nobody asks for a limit.
     max_books_per_page: Annotated[int, Field(ge=10, le=1_000)] = 100
     database_url: str = "sqlite:///library.db"
+    database_password: SecretStr = SecretStr("")
+
+    def database_address(self) -> URL:
+        """Join the address and the password. A SQLite file has no password."""
+        address = make_url(self.database_url)
+        if address.host is None:
+            return address
+        return address.set(password=self.database_password.get_secret_value())
 
 
 @lru_cache

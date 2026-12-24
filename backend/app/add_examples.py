@@ -3,7 +3,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.database import Base, make_engine
+from app.database import make_engine
 from app.models import Book
 from app.settings import get_settings
 
@@ -23,8 +23,7 @@ def add_examples(session: Session) -> int:
 
 
 if __name__ == "__main__":
-    engine = make_engine(get_settings().database_url)
-    Base.metadata.create_all(engine)
+    engine = make_engine(get_settings().database_address())
     with Session(engine) as session:
         print("books added:", add_examples(session))
     engine.dispose()

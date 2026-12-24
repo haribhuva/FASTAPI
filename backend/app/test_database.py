@@ -8,7 +8,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.add_examples import add_examples
+from app.database import make_engine
 from app.main import app
+from app.migrate import upgrade
 from app.models import Book
 from app.settings import get_settings
 
@@ -18,6 +20,9 @@ def test_books_are_still_there_after_a_restart(
 ) -> None:
     monkeypatch.setenv("LIBRARY_DATABASE_URL", f"sqlite:///{tmp_path}/real.db")
     get_settings.cache_clear()
+    engine = make_engine(get_settings().database_address())
+    upgrade(engine)
+    engine.dispose()
     try:
         book = {"title": "Kim", "author": "Rudyard Kipling", "pages": 368}
         with TestClient(app) as first:

@@ -1,0 +1,25 @@
+# The course database. Start it:  docker compose up --detach --wait
+# Lesson 36 explains each line.
+name: smart-library
+
+services:
+  database:
+    image: postgres:16.16
+    environment:
+      POSTGRES_USER: library
+      # The password comes from .env, and Compose stops if it is missing.
+      POSTGRES_PASSWORD: ${LIBRARY_DATABASE_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_DB: library
+    ports:
+      # Only this computer may connect. 5433 outside, 5432 inside.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - library-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --host 127.0.0.1 --username library --dbname library"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  library-data:

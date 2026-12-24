@@ -86,10 +86,10 @@ output models, clear errors, and tests. Start with the
 | ✅ | 33 | N+1 queries and loading strategies | Turn hundreds of queries into a few | 32 | core |
 | ✅ | 34 | Bulk changes and stale objects | Choose a `synchronize_session` mode | 30 | core |
 | ✅ | 35 | AsyncSession | Prevent `MissingGreenlet`; use one session per task | 13, 33 | core |
-| ⬜ | 36 | Moving to PostgreSQL in Docker | Run a real database server locally | 31, 35 | core |
-| ⬜ | 37 | Alembic migrations | Change tables with a history | 36 | core |
-| ⬜ | 38 | ACID and isolation levels | Explain what users see during a transaction | 36 | core |
-| ⬜ | 39 | Two members, one last copy | Stop race conditions with either locking style | 38 | core |
+| ✅ | 36 | Moving to PostgreSQL in Docker | Run a real database server locally | 31, 35 | core |
+| ✅ | 37 | Alembic migrations | Change tables with a history | 36 | core |
+| ✅ | 38 | ACID and isolation levels | Explain what users see during a transaction | 36 | core |
+| ✅ | 39 | Two members, one last copy | Stop race conditions with either locking style | 38 | core |
 | ⬜ | 40 | Deadlocks and idempotency | Retry safely without double-borrowing | 39 | core |
 | ⬜ | 41 | Indexes and EXPLAIN ANALYZE | Find and fix a slow query | 36 | core |
 | ⬜ | 42 | Partial and covering indexes, and when indexes hurt | Avoid useless indexes | 41 | core |

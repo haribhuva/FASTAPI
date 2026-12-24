@@ -4,6 +4,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 
 | Word | Plain meaning | First used |
 |---|---|---|
+| .gitignore | A list of file names that Git should ignore. | Lesson 2 |
+| ACID | The four promises of a database: all or nothing, the rules hold, no disturbance, and it survives. | Lesson 38 |
+| Alembic | The program that runs migrations, and remembers how far each database has come. | Lesson 37 |
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | API key | A password that one program uses with another program's service. | Lesson 12 |
@@ -13,12 +16,12 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | AsyncSession | A Session for `async def` code. Everything that asks the database needs `await`. | Lesson 35 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | Autoflush | The Session sends your changes by itself before it asks a question. | Lesson 30 |
+| Autogenerate | Alembic compares the models with the tables, and suggests a migration. | Lesson 37 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
 | Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
 | Body | The main data inside a request or a response. | Lesson 6 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
-| Branch | A separate line of saved work in Git. Changes on one branch do not alter another. | Setup |
 | Bug | A mistake in a program. | Lesson 1 |
 | Bulk change | One command that changes many rows, without loading them as objects. | Lesson 34 |
 | Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
@@ -29,13 +32,13 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Class | A description of what every object of one kind has. The blank form. | Lesson 4 |
 | Client | The side that asks. | Lesson 6 |
 | Column | One kind of fact in a table, such as the title. | Lesson 25 |
-| Command | A typed instruction that tells the computer to do one thing. | Setup |
-| Commit | A saved snapshot of the project in Git, with a short message. | Setup |
 | Commit (database) | "This is final, keep it." Without it, a change is lost. | Lesson 25 |
+| Compose | The part of Docker that reads a file with a description, and starts the containers in it. | Lesson 36 |
 | `conftest.py` | A file that pytest reads by itself. Its fixtures work in the whole folder. | Lesson 24 |
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Connection pool | Open connections that are lent out, and used again and again. | Lesson 27 |
 | Constraint | A rule inside a table, such as `NOT NULL` or `UNIQUE`. It holds for every program. | Lesson 25 |
+| Container | A running box, made from an image. | Lesson 36 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
@@ -56,10 +59,10 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Development | Your own computer, where you write the app. | Lesson 12 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
+| Docker | A tool that runs a program in a closed box, with everything that it needs. | Lesson 36 |
 | Driver | The package that talks to one kind of database. | Lesson 27 |
 | Eager loading | Fetching linked things in advance, with the first question. | Lesson 33 |
 | Engine | SQLAlchemy's entrance to a database. It knows the address, and owns the pool. | Lesson 27 |
-| .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
 | Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
@@ -75,9 +78,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Future | A receipt for an answer that comes later. | Lesson 20 |
 | Generator | A function that hands over values one at a time with `yield`. | Lesson 5 |
 | GIL | A rule inside normal Python: only one thread of a program runs Python code at a time. | Lesson 20 |
-| Git | A tool that keeps the history of your files. | Setup |
 | GitHub | A website that stores Git repositories. | Lesson 2 |
-| .gitignore | A list of file names that Git should ignore. | Lesson 2 |
 | Greenlet | A small helper with which SQLAlchemy can stop in the middle of normal code and wait. | Lesson 35 |
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
 | Header | A labelled fact about a request or a response. | Lesson 6 |
@@ -86,9 +87,11 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
 | Identity map | The Session's list of its objects. One row is always one object. | Lesson 29 |
+| Image | The packed box of Docker, as you download it. It never changes. | Lesson 36 |
 | `IntegrityError` | SQLAlchemy's error when a rule of a table says no. | Lesson 31 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
+| Isolation level | How much a transaction sees of the work of others. | Lesson 38 |
 | Job queue | A list of written jobs that wait for a worker. | Lesson 23 |
 | Join | Putting rows of several tables together, for one question. | Lesson 26 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
@@ -102,6 +105,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Lock | Lets only one thread at a time into a piece of code. | Lesson 20 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
 | Log | A written record of what a program did. | Lesson 9 |
+| Lost update | Two programs read the same value, and the second save overwrites the first. | Lesson 38 |
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
 | Mass assignment | An attack: a visitor sends extra fields, and the app saves them. | Lesson 11 |
 | Megabyte (MB) | About one million bytes. A byte is the space for one simple letter. | Lesson 5 |
@@ -111,6 +115,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Method (HTTP) | The word that says what to do with a resource, such as `GET` or `POST`. | Lesson 7 |
 | Method (of a class) | A function that belongs to an object. | Lesson 4 |
 | Microsecond | One millionth of a second. | Lesson 3 |
+| Migration | One numbered step that changes the tables of a database. | Lesson 37 |
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Model | A class that describes what good data looks like. | Lesson 10 |
 | Model (SQLAlchemy) | A class that describes a table. | Lesson 28 |
@@ -119,20 +124,23 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Mutation testing | Damaging the code on purpose, to see whether a test notices. | Lesson 24 |
 | N+1 problem | One question for a list, and then one more for each of its entries. | Lesson 33 |
+| Naming convention | A pattern that gives every rule and index a name that we know. | Lesson 37 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Normalisation | Planning tables so that each fact stands in only one place. | Lesson 26 |
 | `NULL` | SQL's word for "no value". | Lesson 25 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
+| Optimistic locking | Look without a lock, and save only if nothing has changed since. | Lesson 39 |
 | ORM | Object-relational mapper. It turns rows into objects, and changes of objects into SQL. | Lesson 28 |
 | Orphan | A child that was taken out of its parent's list. | Lesson 32 |
-| Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Persistent object | An object that is in a Session, and also has a row in the table. | Lesson 29 |
+| Pessimistic locking | Lock the row first, and then look. Others wait. | Lesson 39 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
+| PostgreSQL | A database server for many users at once. | Lesson 36 |
 | Primary key | The column that names each row. It is different for each row, and never changes. | Lesson 25 |
 | Process | A running program with its own memory. | Lesson 20 |
 | Production | The place where real people use the app. | Lesson 12 |
@@ -157,7 +165,6 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Router (`APIRouter`) | A group of routes that an app can include. | Lesson 18 |
 | Row | One thing in a table, such as one book. | Lesson 25 |
 | `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
-| Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Server-sent events (SSE) | News from the server over one open HTTP answer. Only the server speaks. | Lesson 22 |
@@ -166,7 +173,6 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
 | Soft delete | Marking a row as removed, and not deleting it. | Lesson 32 |
-| Source code | The text that programmers write to make a program. | Setup |
 | SQL | The language for speaking to a relational database. You say what you want, not how to get it. | Lesson 25 |
 | SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
 | SQLAlchemy | The best-known database package for Python. | Lesson 27 |
@@ -179,7 +185,6 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |
 | Table | Rows and columns that hold facts about one kind of thing. | Lesson 25 |
 | Task | A job that has been handed to the event loop. | Lesson 13 |
-| Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |
 | TestClient | A tool that sends requests to your app inside a test, without a server. | Lesson 8 |
 | Thread | One line of work inside a program. | Lesson 20 |
@@ -192,12 +197,13 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Unit of work | The Session collects changes, and writes them together in the right order. | Lesson 29 |
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
 | `UploadFile` | FastAPI's type for a file that a visitor sends. | Lesson 21 |
-| uv | The tool we use to install packages and run Python for this project. | Setup |
 | Uvicorn | The server program that listens on a port and passes requests to FastAPI. | Lesson 8 |
 | Validation | Checking that data follows the rules before using it. | Lesson 10 |
 | Variable | A name for a value. | Lesson 3 |
 | Version | A number that names one edition of a package. | Lesson 1 |
 | Virtual environment | A private set of packages for one project. Ours is in the `.venv` folder. | Lesson 1 |
+| Volume | A store outside the container. What is in it survives. | Lesson 36 |
 | WebSocket | An open connection on which both sides can speak at any time. | Lesson 22 |
 | Worker | A program that takes jobs from a queue and does them. | Lesson 23 |
 | Wrapper | A new function placed around an old one. | Lesson 4 |
+| Write skew | Two transactions decide with the same facts, change different rows, and break a rule together. | Lesson 38 |

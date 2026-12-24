@@ -3,13 +3,14 @@
 This is the real project. It improves after each lesson. Start it from `backend`:
 
 ```bash
+uv run alembic upgrade head         # make or change the tables
 uv run python -m app.add_examples   # three books, only on empty shelves
 uv run uvicorn app.main:app --reload
 ```
 
-The books are kept in the file `library.db`. To start again with empty shelves, stop the app and delete it.
+The address in your `.env` file decides where the books are kept. From lesson 36 on, that is PostgreSQL in Docker, so start it first: `docker compose up --detach --wait`. Without an address, the app uses the file `library.db`.
 
-Then open http://127.0.0.1:8000/docs. Run its tests with `uv run pytest app`.
+Then open http://127.0.0.1:8000/docs. Run its tests with `uv run pytest app`, and with `TEST_ON=postgres` in front to use PostgreSQL.
 
 By the end it will manage books, members, loans and reviews. It will also search
 books by meaning and answer questions through "Ask the Librarian".
@@ -26,6 +27,8 @@ books by meaning and answer questions through "Ask the Librarian".
 | [errors.py](errors.py) | The errors and their answers |
 | [settings.py](settings.py) | The settings |
 | [add_examples.py](add_examples.py) | Puts three books on empty shelves |
+| [migrate.py](migrate.py) | Runs the migrations from Python, for tests and lessons |
+| [practice_database.py](practice_database.py) | Empty PostgreSQL databases for lessons and tests |
 | [conftest.py](conftest.py) | Gives each test its own database |
 
 Lessons 8 to 17 talk about code in `main.py`. In lesson 18 we moved it into these files.

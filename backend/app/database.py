@@ -4,17 +4,28 @@ from collections.abc import Iterator
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import URL, Engine, MetaData, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.settings import get_settings
+
+# Every rule gets a name that we know. A migration can only change what it can name.
+NAMES = {
+    "pk": "pk_%(table_name)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s",
+    "ix": "ix_%(table_name)s_%(column_0_name)s",
+}
 
 
 class Base(DeclarativeBase):
     """All tables of the library belong to this class."""
 
+    metadata = MetaData(naming_convention=NAMES)
 
-def make_engine(url: str) -> Engine:
+
+def make_engine(url: str | URL) -> Engine:
     engine = create_engine(url)
     if engine.dialect.name == "sqlite":
 
@@ -28,8 +39,7 @@ def make_engine(url: str) -> Engine:
 
 def open_database() -> Iterator[sessionmaker[Session]]:
     """Open the database when the app starts, and close it when the app stops."""
-    engine = make_engine(get_settings().database_url)
-    Base.metadata.create_all(engine)
+    engine = make_engine(get_settings().database_address())
     # The answer is built after the commit, so the objects must stay readable.
     yield sessionmaker(engine, expire_on_commit=False)
     engine.dispose()
