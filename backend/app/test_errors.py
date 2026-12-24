@@ -3,8 +3,12 @@
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
+from app.database import get_session
 from app.errors import add_error_handlers
+from app.main import app as library_app
 
 
 @pytest.mark.parametrize(
@@ -43,3 +47,33 @@ def test_a_surprise_shows_a_number_and_no_details(
     assert response.status_code == 500
     assert "password" not in response.text
     assert response.json()["error_id"] in caplog.text
+
+
+def test_a_full_pool_is_a_503_and_not_a_mistake(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def nobody_is_free() -> None:
+        raise PoolTimeoutError("QueuePool limit reached")
+
+    monkeypatch.setitem(library_app.dependency_overrides, get_session, nobody_is_free)
+    response = client.get("/books")
+    assert (response.status_code, response.json()["code"]) == (503, "library_busy")
+    assert response.headers["retry-after"] == "5"
+
+
+@pytest.mark.parametrize(("sqlstate", "status"), [("55P03", 503), ("57014", 500)])
+def test_only_a_busy_lock_is_a_503(sqlstate: str, status: int) -> None:
+    class DriverError(Exception):
+        pass
+
+    small = FastAPI()
+    add_error_handlers(small)
+
+    @small.get("/")
+    def fail() -> None:
+        problem = DriverError()
+        problem.sqlstate = sqlstate
+        raise OperationalError("UPDATE books", {}, problem)
+
+    client = TestClient(small, raise_server_exceptions=False)
+    assert client.get("/").status_code == status

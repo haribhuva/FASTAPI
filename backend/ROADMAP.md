@@ -96,9 +96,9 @@ output models, clear errors, and tests. Start with the
 | ✅ | 43 | Safe changes on a large live table | Migrate without freezing users | 37, 39, 42 | core |
 | ✅ | 44 | Offset vs keyset pagination | Keep page 5,000 fast | 41 | core |
 | ✅ | 45 | Bulk operations and large results | Handle 100,000+ rows with little memory | 34, 36 | core |
-| ⬜ | 46 | Pool sizing, exhaustion, timeouts | Stop the app running out of connections | 20, 36 | core |
-| ⬜ | 47 | Slow query logs and read replicas | Find slow queries and spread out reads | 41, 46 | optional |
-| ⬜ | 48 | Partitioning | Decide if a huge table should be split | 42 | optional |
+| ✅ | 46 | Pool sizing, exhaustion, timeouts | Stop the app running out of connections | 20, 36 | core |
+| ✅ | 47 | Slow query logs and read replicas | Find slow queries and spread out reads | 41, 46 | optional |
+| ✅ | 48 | Partitioning | Decide if a huge table should be split | 42 | optional |
 
 ### ⬜ Checkpoint C
 
@@ -111,7 +111,8 @@ output models, clear errors, and tests. Start with the
 
 **Build it yourself:** a "reserve this book" feature with its own migration. A member
 cannot hold two active reservations for one book, even if two requests arrive at the
-same moment. Prove it with a test.
+same moment. Prove it with a test. Start with the
+[instructions](lessons/checkpoint_c/README.md).
 
 ## Part D: Middleware and security
 

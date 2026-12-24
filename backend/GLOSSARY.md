@@ -75,6 +75,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Expand and contract | Add the new thing first, move the data and the code, and remove the old thing last. | Lesson 43 |
 | Expired object | An object whose values are marked as old. They are read again when you use them. | Lesson 30 |
 | EXPLAIN ANALYZE | Runs a question, and shows how the database found the answer. | Lesson 41 |
+| Extension (PostgreSQL) | An extra part of PostgreSQL that you switch on for each database. | Lesson 47 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
@@ -96,6 +97,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Idempotency key | A name for one wish. With the same key, the wish is fulfilled only once. | Lesson 40 |
 | Idempotent | You can repeat it, and nothing more happens. | Lesson 40 |
 | Identity map | The Session's list of its objects. One row is always one object. | Lesson 29 |
+| idle_in_transaction_session_timeout | How long an open transaction may do nothing, before PostgreSQL ends it. | Lesson 46 |
 | Image | The packed box of Docker, as you download it. It never changes. | Lesson 36 |
 | Index | A sorted list of values with the places of their rows, like a card catalogue. | Lesson 41 |
 | `IntegrityError` | SQLAlchemy's error when a rule of a table says no. | Lesson 31 |
@@ -120,6 +122,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Lost update | Two programs read the same value, and the second save overwrites the first. | Lesson 38 |
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
 | Mass assignment | An attack: a visitor sends extra fields, and the app saves them. | Lesson 11 |
+| max_connections | The most connections that a PostgreSQL server allows, for all programs together. | Lesson 46 |
 | Megabyte (MB) | About one million bytes. A byte is the space for one simple letter. | Lesson 5 |
 | Memory | The fast, limited space where a running program keeps its values. | Lesson 5 |
 | Merge | Joining the work of two branches. | Lesson 2 |
@@ -150,16 +153,21 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
 | Partial index | An index that holds only the rows that fit a condition. | Lesson 42 |
+| Partition | One of the smaller tables that a large table is made of. | Lesson 48 |
+| Partitioning | Splitting one large table into many smaller ones, by a rule. | Lesson 48 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Persistent object | An object that is in a Session, and also has a row in the table. | Lesson 29 |
 | Pessimistic locking | Lock the row first, and then look. Others wait. | Lesson 39 |
+| pg_stat_statements | An extension that counts each kind of question, and adds up its time. | Lesson 47 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
 | PostgreSQL | A database server for many users at once. | Lesson 36 |
+| Pre-ping | A small check before a connection from the pool is used. | Lesson 46 |
 | Primary key | The column that names each row. It is different for each row, and never changes. | Lesson 25 |
 | Process | A running program with its own memory. | Lesson 20 |
 | Production | The place where real people use the app. | Lesson 12 |
 | Protocol | An agreement about how two sides talk. | Lesson 6 |
+| Pruning | Leaving out the parts that cannot contain an answer. | Lesson 48 |
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
 | Pydantic | The tool that compares data with a model. | Lesson 10 |
 | pytest | The tool we use to run tests. | Lesson 3 |
@@ -167,6 +175,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Query | The part of an address after `?`, used to narrow down a list. | Lesson 9 |
 | Race condition | A mistake where the result depends on who comes first. | Lesson 20 |
 | Raise | To stop with an exception. | Lesson 3 |
+| Read replica | A second database that repeats all changes, a little later. It is only for reading. | Lesson 47 |
+| Read your own writes | Whoever has changed something must see the change. | Lesson 47 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
 | Refresh | Reading an object's row again right now. | Lesson 30 |
 | Relationship | How things in two tables belong together: one to many, or many to many. | Lesson 26 |
@@ -188,6 +198,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `sessionmaker` | A factory that makes a fresh Session for each job. | Lesson 28 |
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
+| Slow query log | A list of the questions that needed more than a certain time. | Lesson 47 |
 | Soft delete | Marking a row as removed, and not deleting it. | Lesson 32 |
 | SQL | The language for speaking to a relational database. You say what you want, not how to get it. | Lesson 25 |
 | SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
@@ -197,6 +208,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Stale object | An object whose values are older than those in the table. | Lesson 34 |
 | Starlette | The toolkit under FastAPI. It finds the function for each path. | Lesson 14 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
+| statement_timeout | How long one command may run, before PostgreSQL stops it. | Lesson 46 |
 | Statistics | What the database knows about the values in a table. It uses this to choose a way. | Lesson 41 |
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |

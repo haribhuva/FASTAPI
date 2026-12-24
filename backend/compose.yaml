@@ -5,6 +5,8 @@ name: smart-library
 services:
   database:
     image: postgres:16.16
+    # Count each kind of question, and add up its time (lesson 47).
+    command: postgres -c shared_preload_libraries=pg_stat_statements
     environment:
       POSTGRES_USER: library
       # The password comes from .env, and Compose stops if it is missing.

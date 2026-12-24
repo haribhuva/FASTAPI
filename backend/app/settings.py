@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///library.db"
     database_password: SecretStr = SecretStr("")
 
+    # One copy of the app never opens more connections than this. All copies together
+    # must stay below the limit of the server, which is 100 by default (lesson 46).
+    database_pool_size: Annotated[int, Field(ge=1, le=50)] = 5
+
     def database_address(self) -> URL:
         """Join the address and the password. A SQLite file has no password."""
         address = make_url(self.database_url)

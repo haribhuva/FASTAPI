@@ -6,8 +6,13 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
+from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
 logger = logging.getLogger("library")
+
+# PostgreSQL's number for "I waited for a lock, and gave up".
+LOCK_NOT_AVAILABLE = "55P03"
 
 
 class LibraryError(Exception):
@@ -85,6 +90,24 @@ def answer_bad_input(request: Request, error: RequestValidationError) -> JSONRes
     )
 
 
+def answer_busy(request: Request, error: SQLAlchemyError) -> JSONResponse:
+    """No free connection, or no lock. The visitor may try again in a moment."""
+    name = type(error).__name__
+    logger.warning("busy: %s in %s %s", name, request.method, request.url.path)
+    return JSONResponse(
+        status_code=503,
+        content={"code": "library_busy", "detail": "Please try again in a moment"},
+        headers={"Retry-After": "5"},
+    )
+
+
+def answer_database_error(request: Request, error: OperationalError) -> JSONResponse:
+    """Somebody else held a lock too long: busy. Everything else is a surprise."""
+    if getattr(error.orig, "sqlstate", None) == LOCK_NOT_AVAILABLE:
+        return answer_busy(request, error)
+    raise error
+
+
 def answer_surprise(request: Request, error: Exception) -> JSONResponse:
     """Give the visitor a number, and keep the details in our own log."""
     error_id = uuid.uuid4().hex[:8]
@@ -103,4 +126,6 @@ def add_error_handlers(app: FastAPI) -> None:
     """Tell the app which function answers which error."""
     app.add_exception_handler(LibraryError, answer_library_error)
     app.add_exception_handler(RequestValidationError, answer_bad_input)
+    app.add_exception_handler(PoolTimeoutError, answer_busy)
+    app.add_exception_handler(OperationalError, answer_database_error)
     app.add_exception_handler(Exception, answer_surprise)

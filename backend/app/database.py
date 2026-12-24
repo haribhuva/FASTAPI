@@ -1,13 +1,14 @@
 """The one engine of the app, and a session for each request."""
 
 from collections.abc import Iterator
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends
 from sqlalchemy import URL, Engine, MetaData, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.settings import get_settings
+from app.slow_questions import report_slow
 
 # Every rule gets a name that we know. A migration can only change what it can name.
 NAMES = {
@@ -25,8 +26,31 @@ class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMES)
 
 
-def make_engine(url: str | URL) -> Engine:
-    engine = create_engine(url)
+# No question runs for ever, and nobody blocks the others for ever (lesson 46).
+LIMITS = {
+    "statement_timeout": "10s",
+    "lock_timeout": "5s",
+    "idle_in_transaction_session_timeout": "30s",
+}
+
+
+def pool_options(url: URL, pool_size: int) -> dict[str, Any]:
+    """Options for the engine of the app. A SQLite file does not need them."""
+    if url.get_backend_name() != "postgresql":
+        return {}
+    options = " ".join(f"-c {name}={value}" for name, value in LIMITS.items())
+    return {
+        "pool_size": pool_size,
+        "max_overflow": 0,
+        "pool_timeout": 5,
+        "pool_pre_ping": True,
+        "connect_args": {"options": options, "connect_timeout": 5},
+    }
+
+
+def make_engine(url: str | URL, **options: Any) -> Engine:  # noqa: ANN401
+    # Error texts must not show the values. They may be private.
+    engine = create_engine(url, hide_parameters=True, **options)
     if engine.dialect.name == "sqlite":
 
         @event.listens_for(engine, "connect")
@@ -39,7 +63,10 @@ def make_engine(url: str | URL) -> Engine:
 
 def open_database() -> Iterator[sessionmaker[Session]]:
     """Open the database when the app starts, and close it when the app stops."""
-    engine = make_engine(get_settings().database_address())
+    settings = get_settings()
+    url = settings.database_address()
+    engine = make_engine(url, **pool_options(url, settings.database_pool_size))
+    report_slow(engine)
     # The answer is built after the commit, so the objects must stay readable.
     yield sessionmaker(engine, expire_on_commit=False)
     engine.dispose()
