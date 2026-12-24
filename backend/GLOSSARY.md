@@ -11,6 +11,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | `async def` | Makes a function that can pause while it waits. | Lesson 13 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
+| Autoflush | The Session sends your changes by itself before it asks a question. | Lesson 30 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
 | Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
@@ -58,9 +59,11 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | Exception handler | A function that turns an exception into an answer for the visitor. | Lesson 17 |
+| Expired object | An object whose values are marked as old. They are read again when you use them. | Lesson 30 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
+| Flush | The Session sends its changes to the database. They are not final yet. | Lesson 30 |
 | Foreign key | A column that holds the primary key of a row in another table. | Lesson 26 |
 | Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
@@ -132,6 +135,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Race condition | A mistake where the result depends on who comes first. | Lesson 20 |
 | Raise | To stop with an exception. | Lesson 3 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
+| Refresh | Reading an object's row again right now. | Lesson 30 |
 | Relationship | How things in two tables belong together: one to many, or many to many. | Lesson 26 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |

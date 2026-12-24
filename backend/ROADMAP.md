@@ -80,7 +80,7 @@ output models, clear errors, and tests. Start with the
 | ✅ | 27 | Engine, connection, pool, transaction | Explain how Python talks to a database | 5, 26 | core |
 | ✅ | 28 | Core vs ORM, and the Session | Choose the right tool for a query | 27 | core |
 | ✅ | 29 | Identity map, object states, unit of work | Predict what the Session remembers | 28 | core |
-| ⬜ | 30 | Autoflush, flush, commit, refresh, expiry | Know when data is sent, saved or reloaded | 29 | core |
+| ✅ | 30 | Autoflush, flush, commit, refresh, expiry | Know when data is sent, saved or reloaded | 29 | core |
 | ⬜ | 31 | Database inside FastAPI | Use one session per request | 16, 30 | core |
 | ⬜ | 32 | Relationships and cascades | Link objects and delete them safely | 30 | core |
 | ⬜ | 33 | N+1 queries and loading strategies | Turn hundreds of queries into a few | 32 | core |
