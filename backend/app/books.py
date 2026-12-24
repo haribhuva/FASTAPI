@@ -57,8 +57,11 @@ def list_books(
     limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
 ) -> list[Book]:
     """Show books whose title contains a word, up to the highest limit."""
+    # A copy, because another visitor may add a book while we look.
+    with books_lock:
+        books = list(BOOKS.values())
     found = []
-    for book in BOOKS.values():
+    for book in books:
         if word.lower() in book.title.lower():
             found.append(book)
     return found[:limit]

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi.testclient import TestClient
 
-from app.books import BOOKS, NewBook, add_book
+from app.books import BOOKS, NewBook, add_book, list_books
 from app.main import app
 from app.members import MEMBERS
 
@@ -129,3 +129,18 @@ def test_many_books_at_once_all_get_their_own_number() -> None:
     finally:
         sys.setswitchinterval(before)
     assert len({book.id for book in books}) == 400
+
+
+def test_books_can_be_listed_while_others_are_added() -> None:
+    before = sys.getswitchinterval()
+    sys.setswitchinterval(1e-6)
+    try:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            adding = pool.map(add_book, [NewBook(**PERSUASION)] * 1_000)
+            readers = [pool.submit(list_books, "", 10) for _ in range(1_000)]
+            assert all(len(reader.result()) == 10 for reader in readers[-10:])
+            for reader in readers:
+                reader.result()  # raises the error of the request, if there was one
+            assert len(list(adding)) == 1_000
+    finally:
+        sys.setswitchinterval(before)

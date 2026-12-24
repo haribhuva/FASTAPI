@@ -27,7 +27,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
+| Core | A part of the processor that can do one job at a time. | Lesson 20 |
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
+| CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
@@ -48,7 +50,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
+| Future | A receipt for an answer that comes later. | Lesson 20 |
 | Generator | A function that hands over values one at a time with `yield`. | Lesson 5 |
+| GIL | A rule inside normal Python: only one thread of a program runs Python code at a time. | Lesson 20 |
 | Git | A tool that keeps the history of your files. | Setup |
 | GitHub | A website that stores Git repositories. | Lesson 2 |
 | .gitignore | A list of file names that Git should ignore. | Lesson 2 |
@@ -57,6 +61,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Helper thread | A second line of work beside the event loop. FastAPI runs normal `def` functions there. | Lesson 14 |
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
+| I/O | Input and output: waiting for a network, a disk or a database. | Lesson 20 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
@@ -66,6 +71,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | List | Several values in order. | Lesson 3 |
 | `Literal` | A type hint that allows only the exact values you list. | Lesson 12 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
+| Lock | Lets only one thread at a time into a piece of code. | Lesson 20 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
 | Log | A written record of what a program did. | Lesson 9 |
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
@@ -80,6 +86,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Model | A class that describes what good data looks like. | Lesson 10 |
 | Module | A Python file that has been imported. | Lesson 18 |
+| Multipart form data | The format in which a browser sends files. | Lesson 21 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
@@ -87,7 +94,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
+| Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
+| Process | A running program with its own memory. | Lesson 20 |
 | Production | The place where real people use the app. | Lesson 12 |
 | Protocol | An agreement about how two sides talk. | Lesson 6 |
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
@@ -95,6 +104,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | pytest | The tool we use to run tests. | Lesson 3 |
 | Python | A language for giving a computer instructions, and the program that carries them out. | Lesson 1 |
 | Query | The part of an address after `?`, used to narrow down a list. | Lesson 9 |
+| Race condition | A mistake where the result depends on who comes first. | Lesson 20 |
 | Raise | To stop with an exception. | Lesson 3 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
@@ -119,11 +129,14 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |
 | TestClient | A tool that sends requests to your app inside a test, without a server. | Lesson 8 |
+| Thread | One line of work inside a program. | Lesson 20 |
+| Thread pool | A small group of threads that are used again and again. | Lesson 20 |
 | Time limit (timeout) | The longest time that we are willing to wait. | Lesson 13 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
+| `UploadFile` | FastAPI's type for a file that a visitor sends. | Lesson 21 |
 | uv | The tool we use to install packages and run Python for this project. | Setup |
 | Uvicorn | The server program that listens on a port and passes requests to FastAPI. | Lesson 8 |
 | Validation | Checking that data follows the rules before using it. | Lesson 10 |
