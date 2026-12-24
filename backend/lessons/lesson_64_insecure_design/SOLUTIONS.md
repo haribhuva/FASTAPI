@@ -86,6 +86,7 @@ And there is a second question for the plan: should somebody be able to extend w
 | An old SMS is found later | A code ends after 10 minutes |
 | A code is seen by somebody else after its use | It works once |
 | Somebody lets us send 10,000 SMS, and we pay | 3 codes in an hour for each member. And a limit for all together |
+| Somebody asks for three codes in Asha's name, so she gets none herself | Not solved here. A limit for each address helps (lesson 65) |
 | The answer betrays who is a member | "If this number is known, a code is on its way" |
 
 `my_code.py`:

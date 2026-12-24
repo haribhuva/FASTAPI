@@ -74,7 +74,7 @@ First on paper. We ask for **each step** of lending: who could misuse it?
 | One member takes everything | At most 5 books for each member | `test_one_member_cannot_empty_the_shelf` |
 | One member takes the same book many times | One copy for each member | `test_nobody_gets_the_same_book_twice` |
 | Ten requests at the same moment slip past the limit | Lock the member while counting | `test_the_limit_holds_when_all_requests_come_at_once` |
-| Somebody opens 8 accounts with 5 books each | Not solved in code. A librarian looks at the identity card when the first book is picked up | (none) |
+| Somebody opens 40 accounts, and takes one exam book with each | Not solved in code. A librarian looks at the identity card when the first book is picked up | (none) |
 
 The last line is important too. **Write down what you do not solve**, and who has decided that. Otherwise everybody believes that somebody else takes care of it.
 

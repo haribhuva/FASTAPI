@@ -10,6 +10,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | 429 Too Many Requests | The status for a visitor who sends too much. `Retry-After` says how long to wait. | Lesson 52 |
 | Access token | A short-lived token for every request. | Lesson 55 |
 | ACID | The four promises of a database: all or nothing, the rules hold, no disturbance, and it survives. | Lesson 38 |
+| Alarm | A message to a person when an event comes too often. | Lesson 67 |
 | Alembic | The program that runs migrations, and remembers how far each database has come. | Lesson 37 |
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
 | Allow-list | A list of what is allowed. Everything else is refused. | Lesson 63 |
@@ -76,6 +77,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Dependency injection | A function says what it needs, and somebody else hands it over. | Lesson 15 |
 | `dependency_overrides` | A dictionary that replaces a dependency, for example in a test. | Lesson 15 |
 | `Depends` | Tells FastAPI to call a function first, and to hand over its answer. | Lesson 15 |
+| Deque | A list that is quick at both ends. | Lesson 67 |
 | Detached object | An object whose Session is closed. Its changes are not saved. | Lesson 29 |
 | Development | Your own computer, where you write the app. | Lesson 12 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
@@ -93,6 +95,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Expired object | An object whose values are marked as old. They are read again when you use them. | Lesson 30 |
 | EXPLAIN ANALYZE | Runs a question, and shows how the database found the answer. | Lesson 41 |
 | Extension (PostgreSQL) | An extra part of PostgreSQL that you switch on for each database. | Lesson 47 |
+| Fail closed | If a check cannot be made, the answer is no. | Lesson 68 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
 | Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
@@ -109,6 +112,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
 | Header | A labelled fact about a request or a response. | Lesson 6 |
 | Helper thread | A second line of work beside the event loop. FastAPI runs normal `def` functions there. | Lesson 14 |
+| HMAC | A signature made with one common secret key. Only who has the key can make or check it. | Lesson 66 |
 | Host header | The name of the server that a visitor wants to reach. A visitor can forge it. | Lesson 51 |
 | HSTS | A header that tells the browser: use only HTTPS with us. | Lesson 60 |
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
@@ -121,7 +125,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Image | The packed box of Docker, as you download it. It never changes. | Lesson 36 |
 | Index | A sorted list of values with the places of their rows, like a card catalogue. | Lesson 41 |
 | Injection | Data from outside becomes a command, because both share one text. | Lesson 63 |
+| Integrity | The data is still the same as when the right person made it. | Lesson 66 |
 | `IntegrityError` | SQLAlchemy's error when a rule of a table says no. | Lesson 31 |
+| Inventory | A written list of all routes and versions of an API. | Lesson 69 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
 | Isolation level | How much a transaction sees of the work of others. | Lesson 38 |
@@ -142,6 +148,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | lock_timeout | How long a command waits for a lock, before it gives up. | Lesson 43 |
 | Log | A written record of what a program did. | Lesson 9 |
 | Log injection | A visitor sends text that looks like a line of our log. | Lesson 50 |
+| Log level | How important a log line is: INFO, WARNING, ERROR or CRITICAL. | Lesson 67 |
 | Logging filter | A small object that sees each log line before it is written. | Lesson 50 |
 | Lost update | Two programs read the same value, and the second save overwrites the first. | Lesson 38 |
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
@@ -189,6 +196,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Persistent object | An object that is in a Session, and also has a row in the table. | Lesson 29 |
 | Pessimistic locking | Lock the row first, and then look. Others wait. | Lesson 39 |
 | pg_stat_statements | An extension that counts each kind of question, and adds up its time. | Lesson 47 |
+| Pickle | Python's way to save objects. Opening one can run code, so never open one from a stranger. | Lesson 66 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
 | PostgreSQL | A database server for many users at once. | Lesson 36 |
 | Pre-ping | A small check before a connection from the pool is used. | Lesson 46 |
@@ -213,6 +221,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Refresh | Reading an object's row again right now. | Lesson 30 |
 | Refresh token | A long-lived token that is only used to get a new access token. | Lesson 55 |
 | Relationship | How things in two tables belong together: one to many, or many to many. | Lesson 26 |
+| Replay | An old, real message is sent a second time. | Lesson 66 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
 | Request ID | A number for one request, in every log line and in the answer. | Lesson 50 |

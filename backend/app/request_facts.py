@@ -56,8 +56,25 @@ class AddNumber(logging.Filter):
         return True
 
 
+# PostgreSQL explains an error with the values of the row, such as an email address.
+DETAIL = re.compile(r"DETAIL:.*?(?=\n\[SQL|\n\(Background|\n\nThe above|\Z)", re.DOTALL)
+
+
+class HideDetail(logging.Filter):
+    """Take the values out of the long error texts that Uvicorn writes (lesson 67)."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if record.exc_info and not record.exc_text:
+            text = logging.Formatter().formatException(record.exc_info)
+            record.exc_text = DETAIL.sub("DETAIL: (hidden)", text)
+        return True
+
+
 def set_up_logs() -> None:
     """Show all lines of the library in the terminal, with their request number."""
+    crashes = logging.getLogger("uvicorn.error")
+    if not any(isinstance(rule, HideDetail) for rule in crashes.filters):
+        crashes.addFilter(HideDetail())
     library = logging.getLogger("library")
     library.setLevel(logging.INFO)
     if not library.handlers:

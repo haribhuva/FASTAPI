@@ -18,9 +18,10 @@ from app.errors import (
     TooManyTriesError,
     WrongLoginError,
 )
-from app.limits import LoginGuard
+from app.limits import LoginGuard, one_visitor
 from app.models import LoginSession, Member
 from app.passwords import HashingSeat, check_password, hash_password, is_too_easy
+from app.security_log import security_log
 from app.settings import get_settings
 
 COOKIE = "library_session"
@@ -108,6 +109,7 @@ CurrentMember = Annotated[Member, Depends(get_current_member)]
 def get_librarian(member: CurrentMember) -> Member:
     """Only librarians get past this point. All others get 403."""
     if not member.is_librarian:
+        security_log.note("not_allowed", member.id)
         raise NotAllowedError
     return member
 
@@ -117,11 +119,12 @@ Librarian = Annotated[Member, Depends(get_librarian)]
 
 def get_password_check(request: Request, seat: HashingSeat) -> CheckPassword:
     """Check a password, but only if this visitor has not guessed too often."""
-    address = request.client.host if request.client else "unknown"
+    address = one_visitor(request.client.host) if request.client else "unknown"
 
     def check(password: str, stored: str | None, email: str) -> tuple[bool, str | None]:
         wait = guard.wait_for(address, email)
         if wait > 0:
+            security_log.note("login_blocked")
             raise TooManyTriesError(wait)
         right, new_hash = check_password(password, stored)
         if right:
@@ -181,11 +184,13 @@ def log_in(
     db.rollback()  # Give the connection back. Others need it during the slow check.
     right, new_hash = check(login.password, stored, login.email)
     if member_id is None or not right:
+        security_log.note("login_failed", member_id)
         raise WrongLoginError
     member = get_unchanged(db, member_id, stored)
     if new_hash is not None:
         member.password_hash = new_hash
     start_session(db, response, member, now)
+    security_log.note("login_ok", member_id)
     return member
 
 
@@ -228,6 +233,7 @@ def change_password(
     db.rollback()  # Give the connection back during the slow work.
     right, _ = check(change.old_password, stored, me_email)
     if not right:
+        security_log.note("login_failed", my_id)
         raise WrongLoginError
     if is_too_easy(change.new_password, me_email):
         raise PasswordTooEasyError
@@ -236,3 +242,4 @@ def change_password(
     me.password_hash = new_hash
     db.execute(delete(LoginSession).where(LoginSession.member_id == me.id))
     start_session(db, response, me, now)
+    security_log.note("password_changed", my_id)

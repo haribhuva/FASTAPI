@@ -23,6 +23,7 @@ from app.errors import (
 from app.login import CurrentMember, Librarian
 from app.members import PublicMember
 from app.models import LARGEST_ID, Book, LendingKey, Loan, Member
+from app.security_log import security_log
 from app.settings import get_settings
 
 LOAN_TIME = timedelta(days=28)
@@ -129,6 +130,7 @@ def lend(
     Librarians lend to everybody. Members borrow only for themselves.
     """
     if not me.is_librarian and new_loan.member_id != me.id:
+        security_log.note("not_allowed", me.id)
         raise NotAllowedError
     lending_key = None
     if idempotency_key is not None:

@@ -206,6 +206,22 @@ def test_after_an_error_the_key_is_free(client: TestClient) -> None:
     assert lend_with_key(client, "asha-wants-dune", book_id=1)[0] == 201
 
 
+def test_a_crash_in_the_middle_of_lending_changes_nothing(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The copy is taken already when the program fails (lesson 68)."""
+
+    def fail(loan: object) -> None:
+        raise RuntimeError("the power is gone")
+
+    monkeypatch.setattr("app.loans.PublicLoan.model_validate", fail)
+    with pytest.raises(RuntimeError):
+        lend(client, 1, 1)
+    monkeypatch.undo()
+    assert copies(client, 1) == 1
+    assert client.get("/loans").json() == []
+
+
 def test_a_return_locks_the_book_before_the_loan(
     client: TestClient, new_session: sessionmaker[Session]
 ) -> None:

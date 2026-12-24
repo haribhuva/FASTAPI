@@ -37,7 +37,8 @@ KNOWN = {"correct horse battery staple", "correcthorsebatterystaple"}
 def is_too_easy(password: str, email: str) -> bool:
     """What is left if we take away what everybody would guess? (lesson 65)"""
     rest = password.casefold()
-    if rest in KNOWN or len(set(rest)) < 5:
+    repeats = rest in (rest + rest)[1:-1]  # such as sunshinesunshine
+    if rest in KNOWN or repeats or len(set(rest)) < 5:
         return True
     for word in (*EASY_WORDS, email.split("@")[0]):
         if len(word) >= 3:

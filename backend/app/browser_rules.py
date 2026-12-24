@@ -6,6 +6,8 @@ from fastapi.responses import JSONResponse
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.security_log import security_log
+
 SAFE_HEADERS = {
     # Do not guess the kind of a file. Believe the Content-Type.
     "X-Content-Type-Options": "nosniff",
@@ -64,6 +66,7 @@ class OnlyOurPages:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         changing = scope["type"] == "http" and scope["method"] not in ONLY_READING
         if changing and not self.is_ours(Headers(scope=scope)):
+            security_log.note("foreign_page")
             await JSONResponse(FORGED, status_code=403)(scope, receive, send)
             return
         await self.app(scope, receive, send)

@@ -1,5 +1,6 @@
 """Limits against greedy visitors (lesson 52), and against guessing (lesson 65)."""
 
+import ipaddress
 import math
 import time
 from collections.abc import Callable
@@ -60,6 +61,17 @@ class Buckets:
             self.buckets.pop(visitor, None)
 
 
+def one_visitor(address: str) -> str:
+    """With IPv6, one home has billions of addresses. Count the whole home as one."""
+    try:
+        number = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if number.version == 4:
+        return address
+    return str(ipaddress.ip_network((address, 64), strict=False))
+
+
 class LoginGuard:
     """Slow down who guesses passwords, without closing the account of the owner."""
 
@@ -90,7 +102,8 @@ class RateLimit:
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http":
-            visitor = scope["client"][0] if scope.get("client") else "unknown"
+            client = scope.get("client")
+            visitor = one_visitor(client[0]) if client else "unknown"
             wait = self.buckets.wait_for(visitor)
             if wait > 0:
                 answer = JSONResponse(

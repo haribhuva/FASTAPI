@@ -3,7 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.limits import Buckets
+from app.limits import Buckets, one_visitor
 from app.main import MOST_BYTES, buckets
 
 FRONTEND = "http://localhost:5173"
@@ -32,6 +32,13 @@ def test_a_large_body_is_refused(client: TestClient) -> None:
     headers = {"Content-Type": "application/json"}
     answer = client.post("/books", content=huge, headers=headers)
     assert answer.status_code == 413
+
+
+def test_a_home_with_many_addresses_is_one_visitor() -> None:
+    assert one_visitor("10.0.0.1") == "10.0.0.1"
+    assert one_visitor("2001:db8:1:2:a::1") == one_visitor("2001:db8:1:2:b::2")
+    assert one_visitor("2001:db8:1:2::1") != one_visitor("2001:db8:1:3::1")
+    assert one_visitor("testclient") == "testclient"
 
 
 def test_a_greedy_visitor_must_wait(

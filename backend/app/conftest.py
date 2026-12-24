@@ -18,6 +18,7 @@ from app.login import get_current_member, guard
 from app.main import app, buckets
 from app.models import Member
 from app.practice_database import practice_database
+from app.security_log import security_log
 
 # Not in the database, so that the first member of a test still gets the number 1.
 LIBRARIAN = Member(id=1_000, name="Libby", email="libby@example.com", is_librarian=True)
@@ -58,6 +59,7 @@ def visitor(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     app.dependency_overrides[open_database] = lambda: new_session
     buckets.forget()
     guard.forget()
+    security_log.forget()
     # https, because the login cookie travels only over HTTPS.
     with TestClient(app, base_url="https://localhost") as test_client:
         yield test_client

@@ -63,6 +63,7 @@ def test_an_honest_mistake_is_forgiven(log_in: LogIn) -> None:
         ("Asha-Library-2026", True),
         ("aaaaaaaaaaaaaaaaaaaa", True),
         ("abcabcabcabcabcabc", True),
+        ("sunshinesunshine", True),
         ("a quiet reading room", False),
         ("seven otters read novels", False),
     ],

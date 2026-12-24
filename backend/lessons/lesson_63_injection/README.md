@@ -68,6 +68,8 @@ The `'` ends the text. `UNION` adds the rows of a second question to the first o
 ORDER BY CASE WHEN (the first digit of the code is '4') THEN pages ELSE -pages END
 ```
 
+`CASE WHEN a THEN b ELSE c END` is the `if` of SQL. And `substr(door_code, 1, 1)` cuts one letter out of the code, beginning at the first. That is how the program asks for a single digit.
+
 If the guess is right, the short books come first. If not, the long ones. So **the order is the answer** to a yes-or-no question. The attacker asks digit by digit.
 
 ```bash

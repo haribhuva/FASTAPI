@@ -135,10 +135,10 @@ same moment. Prove it with a test. Start with the
 | ✅ | 63 | A05 Injection | Prove and block SQL injection | 28 | core |
 | ✅ | 64 | A06 Insecure Design | Think like an attacker before coding | 40, 58 | core |
 | ✅ | 65 | A07 Authentication Failures | Defend the login against guessing | 52, 55 | core |
-| ⬜ | 66 | A08 Software or Data Integrity Failures | Detect tampered data | 61, 62 | core |
-| ⬜ | 67 | A09 Security Logging and Alerting Failures | Notice an attack without logging secrets | 50 | core |
-| ⬜ | 68 | A10 Mishandling of Exceptional Conditions | Fail safely | 17, 38 | core |
-| ⬜ | 69 | API Security Top 10 check | Cover the API risks still left | 59–68 | core |
+| ✅ | 66 | A08 Software or Data Integrity Failures | Detect tampered data | 61, 62 | core |
+| ✅ | 67 | A09 Security Logging and Alerting Failures | Notice an attack without logging secrets | 50 | core |
+| ✅ | 68 | A10 Mishandling of Exceptional Conditions | Fail safely | 17, 38 | core |
+| ✅ | 69 | API Security Top 10 check | Cover the API risks still left | 59–68 | core |
 
 ### ⬜ Checkpoint D
 
@@ -151,6 +151,7 @@ same moment. Prove it with a test. Start with the
 
 **Build it yourself:** private notes on books. Only the member who wrote a note may
 read, change or delete it. Write the attacker's tests first and watch them fail.
+See the [instructions](lessons/checkpoint_d/README.md).
 
 ## Part E: Production and optimisation
 

@@ -15,6 +15,8 @@ With IPv6, the newer kind of internet addresses, a home has not one number, but 
 
 In `my_house.py`, write `house(address: str) -> str`. For IPv4, it returns the address itself. For IPv6, it returns the block, which is the first 64 bits, such as `2001:db8:1:2::/64`. If the text is no address (the test client is called `testclient`), return it unchanged.
 
+Our app does this already, in `app/limits.py`. Try it yourself before you look.
+
 Hint: `ipaddress.ip_network((address, 64), strict=False)`. Then prove with `Guard` from step 3 that 100 addresses of one house together get only 5 tries.
 
 ```bash
@@ -27,7 +29,7 @@ A big attack comes from thousands of addresses. We would like to close Asha's ac
 
 Idea: after a good login, her browser gets a **stamp** for this account, which stays for months. It is no login. It only says: "this device has been here before."
 
-In `my_stamp.py`, write `make_stamp(email) -> str` and `is_known(email, stamp) -> bool`, with `hmac` (lesson 56). Then write `StampGuard`, which has the same rules as `Guard`, and one more: for each account, all **strangers** together get 50 tries, and then one in 10 seconds. Who has a good stamp is not touched by this rule.
+In `my_stamp.py`, write `make_stamp(email) -> str` and `is_known(email, stamp) -> bool`, with `hmac` (lesson 56). Then write `StampGuard`, which has the same rules as `Guard`, and one more: for each account, all **strangers** together get 50 tries, and then one in 10 seconds. Who has a good stamp is not touched by this rule. Only tries that pass the other two limits count here. (Why?)
 
 Test: 1,000 addresses attack Ben. Without a stamp, Ben waits at a new address. With the stamp, he gets in. What can an attacker still do who has stolen a stamp?
 

@@ -187,7 +187,8 @@ def test_a_good_login_forgives_the_mistakes(asha: TestClient) -> None:
 
 
 @pytest.mark.parametrize(
-    "password", ["passwordpassword", "asha-library-2026", "abcabcabcabcabcabc"]
+    "password",
+    ["passwordpassword", "sunshinesunshine", "asha-library-2026", "abcabcabcabcabcabc"],
 )
 def test_an_easy_password_is_refused(asha: TestClient, password: str) -> None:
     joining = ASHA | {"password": password}

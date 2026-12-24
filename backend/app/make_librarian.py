@@ -7,20 +7,27 @@ from sqlalchemy.orm import Session
 
 from app.database import make_engine
 from app.models import Member
+from app.request_facts import set_up_logs
+from app.security_log import security_log
 from app.settings import get_settings
 
 
 def make_librarian(session: Session, email: str) -> bool:
     """Return False if nobody has this email address."""
-    promote = update(Member).where(Member.email == email).values(is_librarian=True)
+    promote = (
+        update(Member).where(Member.email == email.lower()).values(is_librarian=True)
+    )
     found = session.execute(promote).rowcount == 1
     session.commit()
+    if found:
+        security_log.note("became_librarian")
     return found
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("Give me the email address of one member.")
+    set_up_logs()
     engine = make_engine(get_settings().database_address())
     with Session(engine) as session:
         found = make_librarian(session, sys.argv[1])

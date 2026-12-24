@@ -32,7 +32,8 @@ EASY_WORDS = ("password", "library", "qwerty", "letmein", "iloveyou", "admin", "
 def is_too_easy(password: str, email: str) -> bool:
     """What is left if we take away what everybody would guess?"""
     rest = password.casefold()
-    if rest in COMMON or len(set(rest)) < 5:
+    repeats = rest in (rest + rest)[1:-1]
+    if rest in COMMON or repeats or len(set(rest)) < 5:
         return True
     for word in (*EASY_WORDS, email.split("@")[0].casefold()):
         if len(word) >= 3:

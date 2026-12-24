@@ -25,7 +25,7 @@ A login is a question that everybody may ask. So an attacker can ask often. Ther
 Two defences work together:
 
 1. **Bad passwords do not get in.** Then a list does not help.
-2. **Trying costs time.** Then even a long list takes years.
+2. **Trying costs time.** Then a list of 10,000 passwords takes a week, instead of 17 minutes. That buys time. Only a good password really stops it.
 
 And there is a trap. Every punishment for "too many wrong tries" can be **used by the attacker** against the owner. So ask of each rule: whom does it hit, if somebody triggers it on purpose?
 
@@ -108,7 +108,7 @@ for word in (*EASY_WORDS, email.split("@")[0].casefold()):
 return len(rest) < 8
 ```
 
-`asha-library-2026` becomes `--2026`. That is too little.
+`asha-library-2026` becomes `--2026`. That is too little. A password that only repeats one part, such as `sunshinesunshine`, is refused too. The line for it is a small trick: if you write such a text twice, you find it again in the middle.
 
 ```bash
 uv run python -m lessons.lesson_65_login_guessing.step3_better
@@ -125,16 +125,20 @@ Tries in one day, with 10 requests each second: 864000
 Tries in one day, for one address and account:  1445
 ```
 
+Our small attacker gives up when it hears "please wait". A patient one tries again, and finds Asha's `passwordpassword` two minutes later. So the limit alone is not enough. We need the second defence too.
+
 ### What is not solved
 
 - An attacker with 10,000 computers has 10,000 full buckets. That is why the first defence matters: with a good password, even that is far too little. And we must **notice** it, which is lesson 67.
+- With IPv6, a home has billions of addresses. So our app counts such a home as **one** visitor (`one_visitor` in `app/limits.py`). You build this in the medium exercise.
+- Our list of easy words is short. A large library compares with a list of millions of known passwords.
 - Against stolen passwords from other websites, only a **second proof** really helps: a code from an app, or a **passkey** in the telephone (MFA, multi-factor authentication). At least for librarians, a real library should have it.
 - `POST /members` says "a member with this email address exists already". So it betrays who is a member. The usual solution: always answer "we have sent you an email", and write the truth only in the mail. Our app does not send mail yet. So this stays open, and we write it down.
 - People in one school share one address. If one of them guesses, the others wait as well.
 
 ## 6. Make it fast
 
-This limit makes the login **faster** for everybody else. A refused try needs no Argon2, and so no 64 MB and none of the four seats (lesson 53).
+This limit makes the login **faster** for everybody else. A refused try needs no Argon2, and so no 64 MB of memory (lesson 53). It still waits for one of the four seats, but it gives the seat back at once.
 
 The last two lines above are a calculation, not a measurement: with only the general limit of lesson 52, one address could try 864,000 passwords in a day. Now it is 1,445 for each account.
 

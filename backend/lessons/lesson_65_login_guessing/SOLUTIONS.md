@@ -64,6 +64,7 @@ import hmac
 import secrets
 
 from app.limits import Buckets
+from lessons.lesson_65_login_guessing.library import is_right
 from lessons.lesson_65_login_guessing.step3_better import Guard
 
 KEY = secrets.token_bytes(32)
@@ -86,9 +87,19 @@ class StampGuard(Guard):
         self, email: str, password: str, address: str, now: float, stamp: str = ""
     ) -> str:
         self.now = now
-        if not is_known(email, stamp) and self.strangers.wait_for(email) > 0:
+        pair = f"{address} {email}"
+        # The strangers come last. Else, one single address could use up all their tries.
+        if (
+            self.pairs.wait_for(pair) > 0
+            or self.addresses.wait_for(address) > 0
+            or (not is_known(email, stamp) and self.strangers.wait_for(email) > 0)
+        ):
             return "please wait"
-        return super().log_in(email, password, address, now)
+        if not is_right(email, password):
+            return "wrong"
+        self.pairs.refill(pair)
+        self.addresses.give_back(address)
+        return "welcome"
 ```
 
 `test_my_stamp.py`:
@@ -106,6 +117,14 @@ def test_only_the_owner_with_a_stamp_gets_in_during_an_attack() -> None:
     right = (BEN, "a quiet reading room", "10.0.0.1", 0)
     assert guard.log_in(*right) == "please wait"
     assert guard.log_in(*right, stamp=make_stamp(BEN)) == "welcome"
+
+
+def test_one_address_alone_does_not_use_up_the_tries_of_all_strangers() -> None:
+    guard = StampGuard()
+    for _ in range(600):
+        guard.log_in(BEN, "wrong", "6.6.6.6", 0)
+    answer = guard.log_in(BEN, "a quiet reading room", "10.0.0.1", 0)
+    assert answer == "welcome"
 
 
 def test_a_stamp_is_for_one_account() -> None:
