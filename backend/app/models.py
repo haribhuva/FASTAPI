@@ -1,8 +1,9 @@
 """The tables of the library, as Python classes."""
 
-from datetime import date
+from datetime import date, datetime
+from typing import Any
 
-from sqlalchemy import CheckConstraint, ForeignKey, String
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -62,8 +63,9 @@ class Loan(Base):
     __table_args__ = NEVER_REUSE_NUMBERS
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    book_id: Mapped[int] = mapped_column(ForeignKey("books.id"))
-    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"))
+    # PostgreSQL makes no index for a foreign key by itself (lesson 41).
+    book_id: Mapped[int] = mapped_column(ForeignKey("books.id"), index=True)
+    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"), index=True)
     due_on: Mapped[date]
 
     book: Mapped[Book] = relationship(back_populates="loans", lazy="raise")
@@ -81,8 +83,28 @@ class Review(Base):
     book_id: Mapped[int] = mapped_column(
         ForeignKey("books.id", ondelete="CASCADE"), primary_key=True
     )
-    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"), primary_key=True)
+    # The primary key helps only questions that begin with the book.
+    member_id: Mapped[int] = mapped_column(
+        ForeignKey("members.id"), primary_key=True, index=True
+    )
     stars: Mapped[int]
     comment: Mapped[str] = mapped_column(String(2_000))
 
     book: Mapped[Book] = relationship(back_populates="reviews", lazy="raise")
+
+
+class LendingKey(Base):
+    """The answer to a request with an Idempotency-Key, so that it can be repeated.
+
+    The loan may be gone when the visitor asks again. So the answer is kept here.
+    """
+
+    __tablename__ = "lending_keys"
+
+    key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    book_id: Mapped[int]
+    member_id: Mapped[int]
+    answer: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

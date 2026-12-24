@@ -18,6 +18,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Autoflush | The Session sends your changes by itself before it asks a question. | Lesson 30 |
 | Autogenerate | Alembic compares the models with the tables, and suggests a migration. | Lesson 37 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
+| Backfill | Filling a new column for the old rows, in small batches. | Lesson 43 |
 | Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
 | Body | The main data inside a request or a response. | Lesson 6 |
@@ -44,7 +45,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
 | Core (SQLAlchemy) | The lower layer of SQLAlchemy. It builds SQL, and gives rows. | Lesson 28 |
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
+| Covering index | An index that holds the whole answer, so the table is not needed. | Lesson 42 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
+| Cursor | A bookmark in a long list. It says where to go on. | Lesson 44 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Deadlock | Two or more wait for each other in a circle, so nobody can go on. | Lesson 40 |
@@ -68,6 +71,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Event loop | The part of Python that gives each waiting job its turn. | Lesson 13 |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | Exception handler | A function that turns an exception into an answer for the visitor. | Lesson 17 |
+| Expand and contract | Add the new thing first, move the data and the code, and remove the old thing last. | Lesson 43 |
 | Expired object | An object whose values are marked as old. They are read again when you use them. | Lesson 30 |
 | EXPLAIN ANALYZE | Runs a question, and shows how the database found the answer. | Lesson 41 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
@@ -101,6 +105,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Join | Putting rows of several tables together, for one question. | Lesson 26 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
+| Keyset pagination | Asking for the rows after the last one that you have seen. | Lesson 44 |
 | Lazy loading | Fetching a linked thing only when somebody touches it. | Lesson 33 |
 | Leak | Something is taken and never given back, or private facts get out. | Lesson 16 |
 | Lifespan | The time from the start of an app to its stop. | Lesson 18 |
@@ -109,6 +114,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
 | Lock | Lets only one thread at a time into a piece of code. | Lesson 20 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
+| lock_timeout | How long a command waits for a lock, before it gives up. | Lesson 43 |
 | Log | A written record of what a program did. | Lesson 9 |
 | Lost update | Two programs read the same value, and the second save overwrites the first. | Lesson 38 |
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
@@ -134,12 +140,15 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Normalisation | Planning tables so that each fact stands in only one place. | Lesson 26 |
 | `NULL` | SQL's word for "no value". | Lesson 25 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
+| Offset | How many rows to skip, before the first one is shown. | Lesson 44 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
 | Optimistic locking | Look without a lock, and save only if nothing has changed since. | Lesson 39 |
 | ORM | Object-relational mapper. It turns rows into objects, and changes of objects into SQL. | Lesson 28 |
 | Orphan | A child that was taken out of its parent's list. | Lesson 32 |
+| Pagination | Showing a long list in pieces. | Lesson 44 |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
+| Partial index | An index that holds only the rows that fit a condition. | Lesson 42 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Persistent object | An object that is in a Session, and also has a row in the table. | Lesson 29 |
@@ -191,6 +200,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Streaming | Sending an answer piece by piece, before all of it is ready. | Lesson 22 |
 | Table | Rows and columns that hold facts about one kind of thing. | Lesson 25 |
+| Table lock | A lock on a whole table. Some commands take a strong one, and stop everybody. | Lesson 43 |
 | Task | A job that has been handed to the event loop. | Lesson 13 |
 | Test | A function that checks another function. | Lesson 3 |
 | TestClient | A tool that sends requests to your app inside a test, without a server. | Lesson 8 |

@@ -31,3 +31,15 @@ def test_there_is_a_way_back(engine: Engine) -> None:
     downgrade(engine, "base")
     assert inspect(engine).get_table_names() == ["alembic_version"]
     upgrade(engine)
+
+
+def test_every_foreign_key_has_an_index(engine: Engine) -> None:
+    upgrade(engine)
+    look = inspect(engine)
+    for table in Base.metadata.sorted_tables:
+        first_columns = {
+            index["column_names"][0] for index in look.get_indexes(table.name)
+        }
+        first_columns.add(look.get_pk_constraint(table.name)["constrained_columns"][0])
+        for link in look.get_foreign_keys(table.name):
+            assert link["constrained_columns"][0] in first_columns

@@ -38,6 +38,10 @@ extend-exclude = ["reference"]
 # ANN: missing type hints
 select = ["E", "F", "I", "UP", "B", "ANN"]
 
+[tool.ruff.lint.per-file-ignores]
+# Alembic writes "import sqlalchemy as sa" into every migration, used or not.
+"migrations/versions/*" = ["F401"]
+
 [dependency-groups]
 dev = [
     "httpx2==2.18.2",
