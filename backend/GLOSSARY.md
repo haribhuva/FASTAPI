@@ -4,6 +4,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 
 | Word | Plain meaning | First used |
 |---|---|---|
+| API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | Body | The main data inside a request or a response. | Lesson 6 |
@@ -35,6 +36,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
+| JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | List | Several values in order. | Lesson 3 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
@@ -43,7 +45,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Memory | The fast, limited space where a running program keeps its values. | Lesson 5 |
 | Merge conflict | Two branches changed the same lines, so Git asks you to choose. | Lesson 2 |
 | Merge | Joining the work of two branches. | Lesson 2 |
-| Method | A function that belongs to an object. | Lesson 4 |
+| Method (HTTP) | The word that says what to do with a resource, such as `GET` or `POST`. | Lesson 7 |
+| Method (of a class) | A function that belongs to an object. | Lesson 4 |
 | Microsecond | One millionth of a second. | Lesson 3 |
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
@@ -60,7 +63,9 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Raise | To stop with an exception. | Lesson 3 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
+| Resource | A thing that an address names, such as one book. | Lesson 7 |
 | Response | The answer sent by a server. | Lesson 6 |
+| REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Source code | The text that programmers write to make a program. | Setup |

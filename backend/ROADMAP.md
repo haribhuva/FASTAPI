@@ -20,7 +20,7 @@
 | ✅ | 4 | Classes and decorators | Explain what `@something` does | 3 | core |
 | ✅ | 5 | Context managers and generators | Clean up safely and handle data piece by piece | 4 | core |
 | ✅ | 6 | How the internet works | Follow a request from client to server and back | 3 | core |
-| ⬜ | 7 | JSON, status codes and REST | Design clear web addresses and replies | 6 | core |
+| ✅ | 7 | JSON, status codes and REST | Design clear web addresses and replies | 6 | core |
 
 ### ⬜ Checkpoint A
 
@@ -32,8 +32,8 @@
 5. Who is at fault with a 404 status code, and who with a 500?
 
 **Build it yourself:** a small program that reads a JSON list of loans and prints the
-overdue ones. A broken file must give a clear message, not a crash. Write at least
-three tests.
+overdue ones. Broken data must give a clear message. Write at least three tests. Start
+with the [instructions and sample data](lessons/checkpoint_a/README.md).
 
 ## Part B: FastAPI core
 
