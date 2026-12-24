@@ -2,7 +2,7 @@
 
 103 lessons in 7 parts, with a checkpoint after each part.
 
-**Status:** ⬜ not finished, ✅ finished
+**Status:** ⬜ not written yet, ✅ lesson written, tested and reviewed
 
 **Type:**
 - **core**: do these in order.
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | ✅ | 1 | Your toolbox: uv, packages, error messages | Run a project and find the cause of an error | – | core |
 | ✅ | 2 | Git basics | Save, compare and undo work safely | 1 | core |
-| ⬜ | 3 | Functions, type hints, exceptions, first test | Write a small function and prove it works | 1 | core |
+| ✅ | 3 | Functions, type hints, exceptions, first test | Write a small function and prove it works | 1 | core |
 | ⬜ | 4 | Classes and decorators | Explain what `@something` does | 3 | core |
 | ⬜ | 5 | Context managers and generators | Clean up safely and handle data piece by piece | 4 | core |
 | ⬜ | 6 | How the internet works | Follow a request from client to server and back | 3 | core |

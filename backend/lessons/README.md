@@ -1,7 +1,7 @@
 # Lessons
 
 Each lesson gets its own folder here, such as `lesson_01_topic_name`.
-No lessons have been written yet. The full list is in the [roadmap](../ROADMAP.md).
+The full list is in the [roadmap](../ROADMAP.md). A ✅ there means the lesson is ready.
 
 Inside a lesson, read `README.md` first. Then run the step files in order, try
 `EXERCISES.md`, and only then open `SOLUTIONS.md`.
