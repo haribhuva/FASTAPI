@@ -1,11 +1,15 @@
 """Tests for the Smart Library API."""
 
+import sys
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import BOOKS, MEMBERS, app
+from app.books import BOOKS, NewBook, add_book
+from app.main import app
+from app.members import MEMBERS
 
 client = TestClient(app)
 
@@ -113,3 +117,15 @@ def test_replacing_follows_the_same_rules_as_showing_and_adding() -> None:
     assert client.put("/books/999999", json=PERSUASION).status_code == 404
     assert client.put("/books/0", json=PERSUASION).status_code == 422
     assert client.put("/books/1", json=PERSUASION | {"pages": 0}).status_code == 422
+
+
+def test_many_books_at_once_all_get_their_own_number() -> None:
+    # A thread switch is very rare here, so we ask Python to switch often.
+    before = sys.getswitchinterval()
+    sys.setswitchinterval(1e-6)
+    try:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            books = list(pool.map(add_book, [NewBook(**PERSUASION)] * 400))
+    finally:
+        sys.setswitchinterval(before)
+    assert len({book.id for book in books}) == 400

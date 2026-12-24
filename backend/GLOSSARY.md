@@ -12,12 +12,14 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `async def` | Makes a function that can pause while it waits. | Lesson 13 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
+| Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
 | Body | The main data inside a request or a response. | Lesson 6 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
 | Branch | A separate line of saved work in Git. Changes on one branch do not alter another. | Setup |
 | Bug | A mistake in a program. | Lesson 1 |
 | Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
 | Call | Using a function. | Lesson 3 |
+| Circular import | Two files need each other, so Python cannot finish reading either of them. | Lesson 18 |
 | Class | A description of what every object of one kind has. The blank form. | Lesson 4 |
 | Client | The side that asks. | Lesson 6 |
 | Command | A typed instruction that tells the computer to do one thing. | Setup |
@@ -60,6 +62,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | Leak | Something is taken and never given back, or private facts get out. | Lesson 16 |
+| Lifespan | The time from the start of an app to its stop. | Lesson 18 |
 | List | Several values in order. | Lesson 3 |
 | `Literal` | A type hint that allows only the exact values you list. | Lesson 12 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
@@ -76,6 +79,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Microsecond | One millionth of a second. | Lesson 3 |
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Model | A class that describes what good data looks like. | Lesson 10 |
+| Module | A Python file that has been imported. | Lesson 18 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
@@ -92,13 +96,15 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Python | A language for giving a computer instructions, and the program that carries them out. | Lesson 1 |
 | Query | The part of an address after `?`, used to narrow down a list. | Lesson 9 |
 | Raise | To stop with an exception. | Lesson 3 |
+| Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
 | Resource | A thing that an address names, such as one book. | Lesson 7 |
 | Response | The answer sent by a server. | Lesson 6 |
 | `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |
 | REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
-| `scope` (of a dependency) | How long a dependency is kept: for the function, or for the whole request. | Lesson 16 |
+| Router (`APIRouter`) | A group of routes that an app can include. | Lesson 18 |
+| `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |

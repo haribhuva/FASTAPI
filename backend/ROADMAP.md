@@ -49,8 +49,8 @@ with the [instructions and sample data](lessons/checkpoint_a/README.md).
 | ✅ | 15 | Dependency injection | Share logic without copying it | 9 | core |
 | ✅ | 16 | Dependencies with `yield` | Guarantee cleanup, even after an error | 5, 15 | core |
 | ✅ | 17 | Error handling | Return helpful, safe errors | 11 | core |
-| ⬜ | 18 | Routers, structure and lifespan | Organise a growing app | 12, 16 | core |
-| ⬜ | 19 | How one blocking call freezes everyone | Measure and fix a blocked event loop | 13, 14 | core |
+| ✅ | 18 | Routers, structure and lifespan | Organise a growing app | 12, 16 | core |
+| ✅ | 19 | How one blocking call freezes everyone | Measure and fix a blocked event loop | 13, 14 | core |
 | ⬜ | 20 | Threads and the full thread pool | Choose `def` or `async def`; separate CPU from I/O work | 19 | core |
 | ⬜ | 21 | File uploads | Accept files without filling memory | 9, 20 | optional |
 | ⬜ | 22 | Streaming and WebSockets | Send live or large data | 5, 19 | core |
