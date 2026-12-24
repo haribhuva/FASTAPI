@@ -28,6 +28,11 @@ ALARMS: dict[Event, int] = {
 }
 SECONDS = 300
 
+# A patient attacker stays below that. So we also count for each member, for a day.
+FAILED_IN_A_DAY = 50
+DAY = 86_400
+MOST_MEMBERS = 1_000
+
 
 class SecurityLog:
     def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
@@ -41,6 +46,7 @@ class SecurityLog:
             event: deque(maxlen=count) for event, count in ALARMS.items()
         }
         self.quiet_until: dict[Event, float] = {}
+        self.members: dict[int, deque[float]] = {}
 
     def note(self, event: Event, member_id: int | None = None) -> None:
         """One line for one event. It has our number of the member, and no more.
@@ -54,6 +60,25 @@ class SecurityLog:
             minutes = SECONDS // 60
             facts = (ALARMS[event], event, minutes)
             logger.critical("ALARM: %d times %s within %d minutes", *facts)
+
+        if event == "login_failed" and member_id and self.is_long_attack(member_id):
+            facts = (FAILED_IN_A_DAY, member_id)
+            logger.critical(
+                "ALARM: %d times login_failed for member=%s in a day", *facts
+            )
+
+    def is_long_attack(self, member_id: int) -> bool:
+        now = self.clock()
+        with self.lock:
+            times = self.members.pop(member_id, None) or deque(maxlen=FAILED_IN_A_DAY)
+            times.append(now)
+            if len(times) == FAILED_IN_A_DAY and times[0] > now - DAY:
+                return True  # and begin to count again
+            # Put back at the end, so the first one has been quiet for longest.
+            self.members[member_id] = times
+            if len(self.members) > MOST_MEMBERS:
+                self.members.pop(next(iter(self.members)))
+            return False
 
     def is_too_much(self, event: Event) -> bool:
         now = self.clock()

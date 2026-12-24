@@ -3,7 +3,6 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import books, loans, login, members, reviews
 from app.conftest import act_as
 from app.main import app
 from app.models import Member
@@ -49,8 +48,16 @@ def test_nobody_forgot_to_think_about_a_route() -> None:
 
 
 def test_no_route_is_hidden_from_this_list() -> None:
-    for part in (books, loans, login, members, reviews):
-        assert all(route.include_in_schema for route in part.router.routes)
+    own_pages = {"/openapi.json", "/docs", "/docs/oauth2-redirect", "/redoc"}
+    waiting, seen = list(app.routes), 0
+    while waiting:
+        route = waiting.pop()
+        if hasattr(route, "original_router"):  # what include_router has added
+            waiting += route.original_router.routes
+        elif route.path not in own_pages:
+            seen += 1
+            assert route.include_in_schema, route.path
+    assert seen == len(EVERYBODY | MEMBERS | LIBRARIANS)
 
 
 def names_in(schema: object, parts: dict[str, dict]) -> set[str]:
@@ -69,9 +76,12 @@ def test_no_answer_has_a_secret_field() -> None:
     """If somebody adds a column to a model, it must not leave the app (lesson 69)."""
     facts = app.openapi()
     parts = facts["components"]["schemas"]
-    for methods in facts["paths"].values():
+    for path, methods in facts["paths"].items():
         for route in methods.values():
-            names = names_in(route["responses"], parts)
+            good = [route["responses"].get(code, {}) for code in ("200", "201")]
+            names = names_in(good, parts)
+            # An answer without a model could contain anything.
+            assert names or "204" in route["responses"] or path == "/", path
             assert not names & {"password", "password_hash", "fingerprint", "key"}
 
 

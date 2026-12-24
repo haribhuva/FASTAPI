@@ -15,13 +15,17 @@ from app.settings import get_settings
 def make_librarian(session: Session, email: str) -> bool:
     """Return False if nobody has this email address."""
     promote = (
-        update(Member).where(Member.email == email.lower()).values(is_librarian=True)
+        update(Member)
+        .where(Member.email == email.lower())
+        .values(is_librarian=True)
+        .returning(Member.id)
     )
-    found = session.execute(promote).rowcount == 1
+    member_id = session.scalar(promote)
     session.commit()
-    if found:
-        security_log.note("became_librarian")
-    return found
+    if member_id is None:
+        return False
+    security_log.note("became_librarian", member_id)
+    return True
 
 
 if __name__ == "__main__":

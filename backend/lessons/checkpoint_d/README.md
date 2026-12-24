@@ -10,8 +10,8 @@ Members want to write private notes on books: "Page 112 is wonderful." **Only th
 
 | Request | What it does | Good answer | If it fails |
 |---|---|---|---|
-| `POST /notes` with `book_id` and `text` | Write a note | 201 and the note | 404 if the book is missing |
-| `GET /notes` | My notes, the newest first, with a limit | 200 and a list | |
+| `POST /notes` with `book_id` and `text` | Write a note | 201 and the note | 404 if the book is missing, 409 `too_many_notes` if I have 500 already |
+| `GET /notes` | My notes, the newest first, with `limit` and `before`, as in `GET /loans` | 200 and a list | |
 | `GET /notes/{note_id}` | One note | 200 | 404 |
 | `PUT /notes/{note_id}` with `text` | Change the text | 200 and the note | 404 |
 | `DELETE /notes/{note_id}` | Delete it | 204 | 404 |
@@ -21,7 +21,7 @@ The rules:
 - Without a login, all five answer 401.
 - The note of another member looks **exactly** like a note that does not exist: the same status, and the same body.
 - The owner comes from the session. A body with `member_id` is refused.
-- A text has 1 to 2,000 letters.
+- A text has 1 to 2,000 letters. Spaces at both ends are cut off first, so only spaces are an empty text.
 - One member has at most 500 notes. Otherwise somebody fills our database.
 - The text of a note never appears in our log.
 
@@ -31,8 +31,9 @@ This time, begin with the tests. Write `app/test_notes.py` **before** `app/notes
 
 1. Draw a small threat model, as in lesson 64: a table with at least five lines "What can go wrong? | What do we do? | Test". Put it at the top of the test file as a comment.
 2. Write a test for each line. `act_as(ASHA)` and `act_as(BEN)` from `app/test_permissions.py` show how to change the member. The members must also exist in the database, as in the fixture `two_members` there.
-3. Build a **careless** version of the routes, which finds a note only by its number. See the attacker's tests fail. If one of them is green, it finds nothing. Repair the test.
+3. Build a **careless** version of the routes, which finds a note only by its number. See the tests with Ben and the librarian fail.
 4. Now write the rule, and see them pass.
+5. Then break the other rules, one at a time: allow unknown fields, take away the length, take away the limit, write the text into the log. Each time, one test must turn red. If all stay green, that test finds nothing. Repair it.
 
 Test at least:
 
@@ -50,7 +51,7 @@ Write one or two sentences for each, as a comment in your code:
 
 1. In how many places does your code decide whose note it is? Can it be **one**? (lesson 58)
 2. Two requests write the 500th and the 501st note at the same moment. Do you need a lock here, as for the loans? Decide, and give a reason. There is more than one good answer. (lesson 64)
-3. What happens to the notes when a book is deleted? And if a member leaves the library?
+3. What happens to the notes when a book is deleted? Try it as a librarian: which answer do you see, and is it true? And if a member leaves the library?
 4. The administrator of the database can read all notes. Is that acceptable? What would encryption cost here, and what would it not solve? (lesson 62)
 
 ## Where to look again

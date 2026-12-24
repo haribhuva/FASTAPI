@@ -69,6 +69,8 @@ def one_visitor(address: str) -> str:
         return address
     if number.version == 4:
         return address
+    if number.ipv4_mapped:  # an IPv4 visitor, written in the IPv6 way
+        return str(number.ipv4_mapped)
     return str(ipaddress.ip_network((address, 64), strict=False))
 
 

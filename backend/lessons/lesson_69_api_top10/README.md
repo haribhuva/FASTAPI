@@ -106,7 +106,7 @@ def test_we_know_all_our_routes() -> None:
     assert routes == INVENTORY
 ```
 
-Whoever adds or forgets a route sees a red test. For old versions of an API, also write down **when** they end, and tell the people who use them. There is a header for that, `Sunset`.
+Whoever adds or forgets a route sees a red test. (A route with `include_in_schema=False` is not in this list. The real app has one more test for that.) For old versions of an API, also write down **when** they end, and tell the people who use them. There is a header for that, `Sunset`.
 
 **A partner is a visitor too.** We check the answer as if a stranger had typed it:
 
@@ -133,7 +133,7 @@ an evil book: {'detail': 'The book service gave no useful answer'}
 
 ## 6. Make it fast
 
-Fewer fields also mean smaller answers. We measured the size of answers in lesson 49, and do not repeat it here.
+Fewer fields also mean smaller answers. We did not measure it here.
 
 And the list itself saves time: ten questions, again before each larger release. The tests among them cost seconds.
 
@@ -149,7 +149,7 @@ We went through all ten lines with the real app. Three tests are new in [app/tes
 
 - No route is hidden from `/docs`, and so from our list.
 - All routes are in the list of permissions (since lesson 57).
-- No answer has a field named `password`, `password_hash`, `fingerprint` or `key`, also not deep inside.
+- No answer has a field named `password`, `password_hash`, `fingerprint` or `key`, also not deep inside. An answer without a model makes this test red as well, because it could contain anything.
 
 The app asks no other service yet. This changes in part F, when it talks to an AI model. Then remember line 10.
 

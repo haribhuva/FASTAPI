@@ -5,8 +5,10 @@ This is the real project. It improves after each lesson. Start it from `backend`
 ```bash
 uv run alembic upgrade head         # make or change the tables
 uv run python -m app.add_examples   # three books, only on empty shelves
-uv run uvicorn app.main:app --reload --no-proxy-headers
+uv run uvicorn app.main:app --reload --no-proxy-headers --no-access-log
 ```
+
+`--no-access-log`: we write our own line for each visit. Uvicorn's line would also show what visitors search for (lesson 67).
 
 This folder shows the **newest** state of the project. Older lessons describe how it looked at their time.
 So a command from lesson 20 may now ask for a login. `git log --oneline -- app` shows which lessons changed it.

@@ -5,11 +5,13 @@ import logging
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.conftest import act_as
+from app.make_librarian import make_librarian
 from app.models import Member
 from app.request_facts import HideDetail
-from app.security_log import ALARMS, SecurityLog
+from app.security_log import ALARMS, FAILED_IN_A_DAY, SecurityLog
 
 SECRET = "a quiet reading room"
 ASHA = {"name": "Asha", "email": "asha@example.com", "password": SECRET}
@@ -63,6 +65,29 @@ def test_the_alarm_rings_once(caplog: pytest.LogCaptureFixture) -> None:
     assert sum(line.startswith("ALARM") for line in lines(caplog)) == 1
     log.note("login_failed")
     assert sum(line.startswith("ALARM") for line in lines(caplog)) == 2
+
+
+def test_a_patient_attacker_is_noticed_too(caplog: pytest.LogCaptureFixture) -> None:
+    """One try every 20 minutes, or many computers together: never 30 in 5 minutes."""
+    now = 0.0
+    log = SecurityLog(clock=lambda: now)
+    for _ in range(FAILED_IN_A_DAY):
+        now += 1_200
+        log.note("login_failed", member_id=2)
+        log.note("login_failed", member_id=3 if now % 7_200 else 4)
+    alarms = [line for line in lines(caplog) if line.startswith("ALARM")]
+    assert alarms == ["ALARM: 50 times login_failed for member=2 in a day"]
+
+
+def test_a_new_librarian_is_written_down_with_a_number(
+    visitor: TestClient,
+    new_session: sessionmaker[Session],
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    visitor.post("/members", json=ASHA)
+    with new_session() as session:
+        make_librarian(session, "asha@example.com")
+    assert lines(caplog) == ["became_librarian member=1"]
 
 
 def test_the_database_does_not_tell_values_to_the_log() -> None:

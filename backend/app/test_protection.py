@@ -38,6 +38,7 @@ def test_a_home_with_many_addresses_is_one_visitor() -> None:
     assert one_visitor("10.0.0.1") == "10.0.0.1"
     assert one_visitor("2001:db8:1:2:a::1") == one_visitor("2001:db8:1:2:b::2")
     assert one_visitor("2001:db8:1:2::1") != one_visitor("2001:db8:1:3::1")
+    assert one_visitor("::ffff:10.0.0.1") == "10.0.0.1"
     assert one_visitor("testclient") == "testclient"
 
 

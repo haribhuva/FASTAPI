@@ -147,12 +147,13 @@ One line for each login is nothing compared with Argon2. We did not measure it. 
 
 ## What changed in the Smart Library
 
-- [app/security_log.py](../../app/security_log.py) writes `login_ok`, `login_failed`, `login_blocked`, `password_changed`, `not_allowed`, `foreign_page` and `became_librarian`, always with the number of the member only. For four of them, there is an alarm.
+- [app/security_log.py](../../app/security_log.py) writes `login_ok`, `login_failed`, `login_blocked`, `password_changed`, `not_allowed`, `foreign_page` and `became_librarian`, with the number of the member, if we know it, and nothing more. For four of them, there is an alarm.
+- [app/README.md](../../app/README.md) starts Uvicorn with `--no-access-log`. Uvicorn's own line shows the whole address, with everything after the `?`, such as `?word=divorce`. Our line from lesson 50 shows only the path.
 - Each line has the number of the request in it (lesson 50). So you find everything that belongs together.
 - [app/request_facts.py](../../app/request_facts.py) hides the `DETAIL` of PostgreSQL. We tried it with a real server and a real double email address: the address was not in the log.
 - [app/test_security_log.py](../../app/test_security_log.py) looks for the password and the email address in the whole log.
 
-This finally answers the open question from lesson 65: many computers against one account. The limit does not see them. The bell does.
+This answers the open question from lesson 65: many computers against one account. The limit does not see them. The bell does, if 30 logins fail within five minutes. And a **patient** attacker, who stays below that? For them, there is a second count: 50 failed logins for **one** member in one day. Somebody with one try each hour is still not seen. A bell has always such a border.
 
 Each process counts for itself, as with the buckets.
 
