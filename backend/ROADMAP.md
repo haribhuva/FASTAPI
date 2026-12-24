@@ -55,7 +55,7 @@ with the [instructions and sample data](lessons/checkpoint_a/README.md).
 | ✅ | 21 | File uploads | Accept files without filling memory | 9, 20 | optional |
 | ✅ | 22 | Streaming and WebSockets | Send live or large data | 5, 19 | core |
 | ✅ | 23 | Background tasks vs a job queue | Know which work may be lost in a crash | 20 | core |
-| ⬜ | 24 | Testing properly | Use fixtures, overrides and async tests | 15, 18 | core |
+| ✅ | 24 | Testing properly | Use fixtures, overrides and async tests | 15, 18 | core |
 
 ### ⬜ Checkpoint B
 
@@ -68,7 +68,8 @@ with the [instructions and sample data](lessons/checkpoint_a/README.md).
 
 **Build it yourself:** a "reading list" API without a database. A visitor can add a
 book, list books and mark one as finished. Include validation, separate input and
-output models, clear errors, and tests.
+output models, clear errors, and tests. Start with the
+[instructions](lessons/checkpoint_b/README.md).
 
 ## Part C: Database and SQLAlchemy
 

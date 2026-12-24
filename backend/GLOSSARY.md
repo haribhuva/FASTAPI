@@ -25,6 +25,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Client | The side that asks. | Lesson 6 |
 | Command | A typed instruction that tells the computer to do one thing. | Setup |
 | Commit | A saved snapshot of the project in Git, with a short message. | Setup |
+| `conftest.py` | A file that pytest reads by itself. Its fixtures work in the whole folder. | Lesson 24 |
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
@@ -49,6 +50,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Exception handler | A function that turns an exception into an answer for the visitor. | Lesson 17 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
+| Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
 | Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
 | Future | A receipt for an answer that comes later. | Lesson 20 |
@@ -90,11 +92,13 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Module | A Python file that has been imported. | Lesson 18 |
 | Multipart form data | The format in which a browser sends files. | Lesson 21 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
+| Mutation testing | Damaging the code on purpose, to see whether a test notices. | Lesson 24 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
 | Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
+| Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |

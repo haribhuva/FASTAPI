@@ -1,13 +1,12 @@
 """Tests for the Smart Library API."""
 
 import sys
-from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.books import BOOKS, NewBook, add_book, list_books
+from app.books import NewBook, add_book, list_books
 from app.main import app
 from app.members import MEMBERS
 
@@ -15,16 +14,6 @@ client = TestClient(app)
 
 PERSUASION = {"title": "Persuasion", "author": "Jane Austen", "pages": 249}
 ASHA = {"name": "Asha", "email": "asha@example.com"}
-
-
-@pytest.fixture(autouse=True)
-def keep_the_shelves_tidy() -> Iterator[None]:
-    """Put the books back after each test, so that tests cannot disturb each other."""
-    before = dict(BOOKS)
-    yield
-    MEMBERS.clear()
-    BOOKS.clear()
-    BOOKS.update(before)
 
 
 def test_the_library_is_open() -> None:

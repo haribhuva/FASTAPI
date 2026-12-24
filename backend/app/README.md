@@ -18,5 +18,6 @@ books by meaning and answer questions through "Ask the Librarian".
 | [members.py](members.py) | Everything about members |
 | [errors.py](errors.py) | The errors and their answers |
 | [settings.py](settings.py) | The settings |
+| [conftest.py](conftest.py) | Tidies up after each test |
 
 Lessons 8 to 17 talk about code in `main.py`. In lesson 18 we moved it into these files.
