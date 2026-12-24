@@ -6,17 +6,22 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 |---|---|---|
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
+| Body | The main data inside a request or a response. | Lesson 6 |
 | Branch | A separate line of saved work in Git. Changes on one branch do not alter another. | Setup |
 | Bug | A mistake in a program. | Lesson 1 |
+| Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
 | Call | Using a function. | Lesson 3 |
 | Class | A description of what every object of one kind has. The blank form. | Lesson 4 |
+| Client | The side that asks. | Lesson 6 |
 | Command | A typed instruction that tells the computer to do one thing. | Setup |
 | Commit | A saved snapshot of the project in Git, with a short message. | Setup |
+| Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
 | Dependency | A package that your project, or another package, needs in order to work. | Lesson 1 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
+| DNS | The system that turns a name into an IP address. | Lesson 6 |
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
@@ -25,9 +30,14 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | GitHub | A website that stores Git repositories. | Lesson 2 |
 | .gitignore | A list of file names that Git should ignore. | Lesson 2 |
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
+| Header | A labelled fact about a request or a response. | Lesson 6 |
+| HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
+| HTTPS | HTTP that others on the way cannot read. | Lesson 6 |
+| IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
 | List | Several values in order. | Lesson 3 |
+| Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
 | Megabyte (MB) | About one million bytes. A byte is the space for one simple letter. | Lesson 5 |
 | Memory | The fast, limited space where a running program keeps its values. | Lesson 5 |
@@ -35,20 +45,31 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Merge | Joining the work of two branches. | Lesson 2 |
 | Method | A function that belongs to an object. | Lesson 4 |
 | Microsecond | One millionth of a second. | Lesson 3 |
+| Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
+| Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
+| Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
+| Port | A number that says which program on a computer you want. | Lesson 6 |
+| Protocol | An agreement about how two sides talk. | Lesson 6 |
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
 | pytest | The tool we use to run tests. | Lesson 3 |
 | Python | A language for giving a computer instructions, and the program that carries them out. | Lesson 1 |
 | Raise | To stop with an exception. | Lesson 3 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
+| Request | A question sent by a client. | Lesson 6 |
+| Response | The answer sent by a server. | Lesson 6 |
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
+| Server | The side that waits for questions and answers them. | Lesson 6 |
 | Source code | The text that programmers write to make a program. | Setup |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
+| Stateless | Does not remember earlier requests. | Lesson 6 |
+| Status code | A number in a response that says how it went. | Lesson 6 |
 | Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |
+| Timeout | The longest time you are willing to wait. | Lesson 6 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
