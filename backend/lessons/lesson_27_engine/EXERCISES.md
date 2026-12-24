@@ -29,7 +29,7 @@ def engine(tmp_path: Path) -> Iterator[Engine]:
 
 `Engine` comes from `sqlalchemy`. `make_engine`, `fill`, `copies` and `number_of_loans` come from `lessons.lesson_27_engine.library`. `Iterator` comes from `collections.abc`, and `Path` from `pathlib`.
 
-Lend a book with `lend` from step 3. Use any name except Ravi, because `lend` crashes for him on purpose. In a fresh database, the first loan has the number 1.
+Lend a book with `lend` from step 3. Use any name except Ravi, because `lend` crashes for that name on purpose. In a fresh database, the first loan has the number 1.
 
 ```bash
 uv run pytest lessons/lesson_27_engine/test_my_returns.py

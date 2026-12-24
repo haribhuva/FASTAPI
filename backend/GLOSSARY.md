@@ -34,6 +34,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
 | Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
 | Core | A part of the processor that can do one job at a time. | Lesson 20 |
+| Core (SQLAlchemy) | The lower layer of SQLAlchemy. It builds SQL, and gives rows. | Lesson 28 |
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
@@ -99,6 +100,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Microsecond | One millionth of a second. | Lesson 3 |
 | Millisecond (ms) | One thousandth of a second. | Lesson 6 |
 | Model | A class that describes what good data looks like. | Lesson 10 |
+| Model (SQLAlchemy) | A class that describes a table. | Lesson 28 |
 | Module | A Python file that has been imported. | Lesson 18 |
 | Multipart form data | The format in which a browser sends files. | Lesson 21 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
@@ -108,6 +110,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `NULL` | SQL's word for "no value". | Lesson 25 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
+| ORM | Object-relational mapper. It turns rows into objects, and changes of objects into SQL. | Lesson 28 |
 | Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
@@ -141,6 +144,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Server-sent events (SSE) | News from the server over one open HTTP answer. Only the server speaks. | Lesson 22 |
+| Session | The ORM's desk. It holds a transaction, and the objects that you work with. | Lesson 28 |
+| `sessionmaker` | A factory that makes a fresh Session for each job. | Lesson 28 |
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
 | Source code | The text that programmers write to make a program. | Setup |
