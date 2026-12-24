@@ -38,7 +38,9 @@ The colleague's cipher, in [step1_works.py](step1_works.py), changes each letter
 ```python
 def mix(data: bytes, key: bytes) -> bytes:
     """Change each letter with one letter of the key. Doing it twice undoes it."""
-    return bytes(letter ^ other for letter, other in zip(data, cycle(key), strict=False))
+    return bytes(
+        letter ^ other for letter, other in zip(data, cycle(key), strict=False)
+    )
 ```
 
 `^` is a calculation with two numbers (called XOR). One thing is important: if you do it twice with the same number, you get the first number back. `cycle` repeats the key for ever.
@@ -89,11 +91,14 @@ Do not invent. Take a recipe that experts have put together. [step3_better.py](s
 ```python
 box = MultiFernet([Fernet(NEW_KEY), Fernet(OLD_KEY)])
 
+
 def protect(text: str) -> str:
     return box.encrypt(text.encode()).decode()
 
+
 def reveal(hidden: str) -> str:
     return box.decrypt(hidden).decode()
+
 
 def make_code() -> str:
     return f"{secrets.randbelow(10**6):06}"
@@ -115,7 +120,7 @@ after the change of keys: +91 11111 22222
 
 - **Hidden:** Fernet uses AES, a method that the whole world has tested.
 - **Never equal:** each text gets its own random beginning, like the salt in lesson 53. So nobody sees that two members have the same number.
-- **Sealed:** if one letter is changed, `decrypt` raises `InvalidToken`. It never returns something half right.
+- **Sealed:** if the content was changed, `decrypt` raises `InvalidToken`. It never returns something half right. (The very last letter before `==` has some unused bits. Another letter there can mean the same content.)
 - **Two keys:** `MultiFernet` locks with the first key, and opens with all. So you can change the key without closing the library. `rotate` opens an old text, and locks it with the newest key.
 - **`secrets`** instead of `random` for everything that nobody may guess.
 
@@ -131,7 +136,7 @@ This is now the most important question. If the key is in the same database, the
 
 ### Data on its way
 
-Between the browser and us, HTTPS does this work. It hides the text, seals it, and proves that the server is really ours. We set it up in lesson 79. The connection from the app to PostgreSQL needs encryption too, if it leaves the computer. For that, the address of the database gets `?sslmode=verify-full`, and the server needs a certificate.
+Between the browser and us, HTTPS does this work. It hides the text, seals it, and proves that the server is really ours. We set it up in lesson 79. The connection from the app to PostgreSQL needs encryption too, if it leaves the computer. For that, the address of the database gets `?sslmode=verify-full`, the server needs a certificate, and the app needs the certificate of the authority that signed it (`sslrootcert`).
 
 ## 6. Make it fast
 

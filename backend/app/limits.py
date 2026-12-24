@@ -1,4 +1,4 @@
-"""Limits against greedy visitors: requests each second (lesson 52)."""
+"""Limits against greedy visitors (lesson 52), and against guessing (lesson 65)."""
 
 import math
 import time
@@ -46,6 +46,41 @@ class Buckets:
             if len(self.buckets) > self.most_visitors:
                 self.buckets.pop(next(iter(self.buckets)))
             return 0.0 if allowed else (1 - tokens) / self.each_second
+
+    def give_back(self, visitor: str) -> None:
+        """Put one token back. The visitor did nothing wrong."""
+        with self.lock:
+            if visitor in self.buckets:
+                tokens, since = self.buckets[visitor]
+                self.buckets[visitor] = (min(self.size, tokens + 1), since)
+
+    def refill(self, visitor: str) -> None:
+        """A full bucket again. Nobody we remember has a full one."""
+        with self.lock:
+            self.buckets.pop(visitor, None)
+
+
+class LoginGuard:
+    """Slow down who guesses passwords, without closing the account of the owner."""
+
+    def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
+        # One address against one account: 5 tries, and then one each minute.
+        self.pairs = Buckets(5, 1 / 60, clock)
+        # One address against all accounts: 20 tries, and then one in 10 seconds.
+        self.addresses = Buckets(20, 1 / 10, clock)
+
+    def wait_for(self, address: str, email: str) -> float:
+        """Call this before the check, so that many requests at once do not slip by."""
+        wait = self.pairs.wait_for(f"{address} {email}")
+        return wait or self.addresses.wait_for(address)
+
+    def was_right(self, address: str, email: str) -> None:
+        self.pairs.refill(f"{address} {email}")
+        self.addresses.give_back(address)
+
+    def forget(self) -> None:
+        self.pairs.forget()
+        self.addresses.forget()
 
 
 class RateLimit:

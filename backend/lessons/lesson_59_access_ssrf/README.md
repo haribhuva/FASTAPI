@@ -83,7 +83,7 @@ TRY=step2_breaks uv run pytest lessons/lesson_59_access_ssrf
 ```
 
 ```text
-2 failed, 16 passed
+2 failed, 17 passed
 ```
 
 Good: the tests really find the holes. Write such a test **before** you repair something. Otherwise you do not know whether it can find anything.
@@ -99,7 +99,7 @@ From [step3_better.py](step3_better.py):
 office = APIRouter(prefix="/members", dependencies=[Depends(get_librarian)])
 ```
 
-Whoever adds a route to `office` gets the lock for free. Nobody can forget it.
+Whoever adds a route to `office` gets the lock for free. They cannot forget it. (They could still write a route outside of `office`. The test of all routes finds that.)
 
 ### Known places only
 
@@ -115,9 +115,9 @@ if not found or not all(place.is_global for place in found):
 ```
 
 - `urlsplit` takes the address apart. We compare the **whole** name of the host. `https://covers.example@evil.example/` looks good, but everything before the `@` is only a user name.
-- `find` asks the **DNS**, the telephone book of the internet: which number belongs to this name? Even a known name must not lead to an inner number. `is_global` is true only for numbers of the public internet.
+- `find` asks the **DNS**, the telephone book of the internet: which number belongs to this name? Even a known name must not lead to an inner number. `is_global` is false for the numbers of inner networks and of this computer itself.
 - `follow_redirects=False`. An allowed website could answer: "the picture is now at `http://127.0.0.1`". We do not follow.
-- `timeout=5` and `MOST_BYTES`: the other server decides neither how long we wait, nor how much we read.
+- `timeout=5`, `LONGEST_VISIT` and `MOST_BYTES`: the other server decides neither how long we wait, nor how much we read. `timeout=5` counts only each **silence**. A server that sends one letter every second could keep us for weeks. So we also look at the clock ourselves.
 
 ```bash
 uv run python -m lessons.lesson_59_access_ssrf.step3_better
@@ -129,7 +129,7 @@ export without a login: 401
 a 'picture' for Asha:  422 {"detail":"We cannot use this address"}
 a real picture: b'(a picture)'
 ...
-18 passed
+19 passed
 ```
 
 **One gap is left.** We ask the telephone book, and a moment later the client asks it **again**. In between, the owner of the name can change the number. Because we only allow hosts that we trust, this is a small risk. If you must allow **every** host, a check like ours is not enough. Then the server that fetches needs a network from which it cannot reach the inside at all.

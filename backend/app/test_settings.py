@@ -62,9 +62,13 @@ def test_safe_settings_may_go_on_the_internet() -> None:
     [
         {"database_password": EXAMPLE_PASSWORD},
         {"database_password": "short"},
+        {"database_password": "a" * 15},
         {"secure_cookies": False},
         {"allowed_hosts": ["*"]},
         {"allowed_hosts": []},
+        {"allowed_hosts": [""]},
+        {"allowed_hosts": ["*.example"]},
+        {"allowed_origins": ["https://"]},
         {"allowed_origins": ["http://library.example"]},
         {"allowed_origins": ["*"]},
     ],

@@ -18,16 +18,16 @@ def chosen() -> set[str]:
 
 
 def locked() -> dict[str, dict]:
-    """All packages that are really installed, without our own project."""
+    """All packages in the lock file, without our own project."""
     return {
         package["name"]: package
         for package in read("uv.lock")["package"]
-        if "registry" in package["source"]
+        if package["name"] != "smart-library"
     }
 
 
 if __name__ == "__main__":
     packages = locked()
     print("chosen by us:", len(chosen()))
-    print("installed:   ", len(packages))
+    print("in the lock: ", len(packages))
     print("came along:  ", ", ".join(sorted(set(packages) - chosen())))

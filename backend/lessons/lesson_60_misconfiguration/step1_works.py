@@ -12,7 +12,7 @@ def make_app(settings: Settings, openapi_url: str | None = "/openapi.json") -> F
     @app.get("/books/{number}")
     def show_book(number: int) -> str:
         titles = ["Dune", "Emma"]
-        database_password = "tomato-7-lamp"  # noqa: F841, S105
+        database_password = "tomato-7-lamp"  # noqa: F841
         return titles[number]
 
     @app.post("/admin")

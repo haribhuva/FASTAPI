@@ -1,12 +1,14 @@
 """The Smart Library API. This file joins the parts."""
 
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 from app import books, loans, login, members, reviews
-from app.browser_rules import OnlyOurPages, SafeHeaders
+from app.browser_rules import OnlyOurPages, SafeHeaders, safe_headers
 from app.errors import add_error_handlers
 from app.limits import Buckets, RateLimit
 from app.request_facts import RequestFacts, set_up_logs
@@ -14,11 +16,13 @@ from app.settings import get_settings
 
 MOST_BYTES = 1_000_000  # for the body of a request
 
+logger = logging.getLogger("library")
 set_up_logs()
 settings = get_settings()
 buckets = Buckets(settings.burst_of_requests, settings.requests_per_second)
 
 on_the_internet = settings.environment == "production"
+logger.info("environment: %s", settings.environment)
 
 app = FastAPI(
     title="Smart Library",
@@ -40,7 +44,7 @@ app.add_middleware(
     expose_headers=["X-Request-ID", "Retry-After"],
 )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
-app.add_middleware(SafeHeaders, only_https=on_the_internet)
+app.add_middleware(SafeHeaders, headers=safe_headers(settings.environment))
 app.add_middleware(RequestFacts)
 app.include_router(login.router)
 app.include_router(books.router)

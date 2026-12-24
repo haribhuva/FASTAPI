@@ -32,16 +32,16 @@ def use(shop: Path, name: str, lock: Path) -> dict:
     return runpy.run_path(str(file))
 
 
-def problems() -> list[str]:
-    """Look at our own project: is everything exact, and has everything a hash?"""
-    project = read("pyproject.toml")
+def problems(project: dict, packages: dict[str, dict]) -> list[str]:
+    """Look at a project: is everything exact, and has everything a hash?"""
     lines = project["project"]["dependencies"] + project["dependency-groups"]["dev"]
-    found = [f"not exact: {line}" for line in lines if "==" not in line]
-    for name, package in locked().items():
+    found = [f"not exact: {line}" for line in lines if "==" not in line or "*" in line]
+    for name, package in packages.items():
         files = [*package.get("wheels", []), package.get("sdist")]
-        if not all(file["hash"].startswith("sha256:") for file in files if file):
+        hashes = [file["hash"] for file in files if file]
+        if not hashes or not all(one.startswith("sha256:") for one in hashes):
             found.append(f"no hash: {name}")
-        if package["source"]["registry"] != "https://pypi.org/simple":
+        if package["source"].get("registry") != "https://pypi.org/simple":
             found.append(f"strange shop: {name}")
     return found
 
@@ -57,4 +57,5 @@ if __name__ == "__main__":
                 use(shop, name, lock)
             except RefusedPackageError as error:
                 print("refused:", error)
-    print("problems in our own project:", problems())
+    ours = problems(read("pyproject.toml"), locked())
+    print("problems in our own project:", ours)

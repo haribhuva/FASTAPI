@@ -132,9 +132,9 @@ same moment. Prove it with a test. Start with the
 | ✅ | 60 | A02 Security Misconfiguration | Check settings before release | 12, 51 | core |
 | ✅ | 61 | A03 Software Supply Chain Failures | Check and lock packages | 1 | core |
 | ✅ | 62 | A04 Cryptographic Failures | Protect stored and moving data | 53 | core |
-| ⬜ | 63 | A05 Injection | Prove and block SQL injection | 28 | core |
-| ⬜ | 64 | A06 Insecure Design | Think like an attacker before coding | 40, 58 | core |
-| ⬜ | 65 | A07 Authentication Failures | Defend the login against guessing | 52, 55 | core |
+| ✅ | 63 | A05 Injection | Prove and block SQL injection | 28 | core |
+| ✅ | 64 | A06 Insecure Design | Think like an attacker before coding | 40, 58 | core |
+| ✅ | 65 | A07 Authentication Failures | Defend the login against guessing | 52, 55 | core |
 | ⬜ | 66 | A08 Software or Data Integrity Failures | Detect tampered data | 61, 62 | core |
 | ⬜ | 67 | A09 Security Logging and Alerting Failures | Notice an attack without logging secrets | 50 | core |
 | ⬜ | 68 | A10 Mishandling of Exceptional Conditions | Fail safely | 17, 38 | core |

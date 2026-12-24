@@ -25,6 +25,26 @@ HashingSeat = Annotated[
 ]
 
 
+# The parts that attackers try first. A password needs more than these.
+EASY_WORDS = (
+    *("password", "library", "librarian", "welcome", "qwertyuiop", "qwerty"),
+    *("asdfgh", "letmein", "iloveyou", "monkey", "dragon", "admin"),
+    *("1234567890", "123456", "123"),
+)
+KNOWN = {"correct horse battery staple", "correcthorsebatterystaple"}
+
+
+def is_too_easy(password: str, email: str) -> bool:
+    """What is left if we take away what everybody would guess? (lesson 65)"""
+    rest = password.casefold()
+    if rest in KNOWN or len(set(rest)) < 5:
+        return True
+    for word in (*EASY_WORDS, email.split("@")[0]):
+        if len(word) >= 3:
+            rest = rest.replace(word, "")
+    return len(rest) < 8
+
+
 def hash_password(password: str) -> str:
     return hasher.hash(password)
 

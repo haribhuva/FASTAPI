@@ -7,10 +7,10 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy.exc import IntegrityError
 
 from app.database import Db
-from app.errors import EmailTakenError, MemberNotFoundError
+from app.errors import EmailTakenError, MemberNotFoundError, PasswordTooEasyError
 from app.login import Email, Librarian, Password
 from app.models import LARGEST_ID, Member
-from app.passwords import HashingSeat, hash_password
+from app.passwords import HashingSeat, hash_password, is_too_easy
 
 router = APIRouter(prefix="/members", tags=["members"])
 
@@ -51,6 +51,8 @@ AskedMember = Annotated[Member, Depends(get_member)]
 @router.post("", status_code=201, response_model=PublicMember)
 def join(new_member: NewMember, db: Db, seat: HashingSeat) -> Member:
     """Join the library. Only a hash of the password is kept."""
+    if is_too_easy(new_member.password, new_member.email):
+        raise PasswordTooEasyError
     facts = new_member.model_dump(exclude={"password"})
     member = Member(**facts, password_hash=hash_password(new_member.password))
     db.add(member)

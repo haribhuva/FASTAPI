@@ -20,7 +20,7 @@ Your **supply chain** is everything that comes to you from others: packages, the
 2. **The right package, changed**: somebody has taken over the account of its author.
 3. **The right package, with a known hole** that you never repaired.
 
-Against the first two helps a **hash** (lesson 53). We write down the fingerprint of the content that we have seen. If one letter changes, the fingerprint is another one.
+Against a part of the second helps a **hash** (lesson 53). We write down the fingerprint of the content that we have seen. If somebody changes the file **later**, the fingerprint is another one. Against a wrong name, or an evil new version that we choose ourselves, only a careful look helps.
 
 **In the library:** new books come in closed boxes. We ordered from a list, and each box has a seal with a number. We compare the number with the letter that came with the order. A box with another number is not opened.
 
@@ -36,11 +36,11 @@ uv run python -m lessons.lesson_61_supply_chain.step1_works
 
 ```text
 chosen by us: 17
-installed:    45
+in the lock:  45
 came along:   annotated-doc, annotated-types, anyio, argon2-cffi, ...
 ```
 
-We chose 17. The others **came along**, because our packages need them. (The numbers grow with later lessons.)
+We chose 17. The others **came along**, because our packages need them. (The numbers grow with later lessons. A few are only for other systems, such as Windows, so they are in the list, but not on your computer.)
 
 Look at one entry in `uv.lock`:
 
@@ -78,12 +78,12 @@ TRY=step2_breaks uv run pytest lessons/lesson_61_supply_chain
 ```
 
 ```text
-2 failed, 2 passed
+2 failed, 3 passed
 ```
 
 ## 5. Make it right
 
-[step3_better.py](step3_better.py) compares **before** anything runs:
+[step3_better.py](step3_better.py) compares **before** anything runs. (`runpy.run_path` runs a Python file, and returns the names in it.)
 
 ```python
 if name not in known:

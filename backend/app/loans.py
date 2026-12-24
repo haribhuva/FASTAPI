@@ -5,18 +5,20 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
 from app.database import Db
 from app.errors import (
     BookNotFoundError,
+    HasBookAlreadyError,
     KeyUsedDifferentlyError,
     LoanNotFoundError,
     MemberNotFoundError,
     NoCopyLeftError,
     NotAllowedError,
+    TooManyLoansError,
 )
 from app.login import CurrentMember, Librarian
 from app.members import PublicMember
@@ -105,6 +107,15 @@ def reserve_key(db: Db, key: str, new_loan: NewLoan) -> LendingKey | PublicLoan:
     return PublicLoan.model_validate(earlier.answer)
 
 
+def check_fair_share(db: Db, book: Book, member: Member) -> None:
+    """One member must not empty the shelves (lesson 64)."""
+    mine = select(func.count()).select_from(Loan).where(Loan.member_id == member.id)
+    if db.scalar(mine.where(Loan.book_id == book.id)):
+        raise HasBookAlreadyError
+    if db.scalar(mine) >= settings.max_loans_per_member:
+        raise TooManyLoansError
+
+
 @router.post("", status_code=201, response_model=PublicLoan)
 def lend(
     new_loan: NewLoan,
@@ -128,9 +139,11 @@ def lend(
     book = db.get(Book, new_loan.book_id)
     if book is None:
         raise BookNotFoundError
-    member = db.get(Member, new_loan.member_id)
+    # Lock the member. Otherwise two requests could both count one loan too few.
+    member = db.get(Member, new_loan.member_id, with_for_update=True)
     if member is None:
         raise MemberNotFoundError
+    check_fair_share(db, book, member)
     # Look and subtract in one step, so that nobody can come in between (lesson 39).
     take_one = (
         update(Book)

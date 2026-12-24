@@ -1,5 +1,6 @@
 """Many members at the same moment. These tests are worth most with PostgreSQL."""
 
+import os
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -87,4 +88,23 @@ def test_the_same_key_at_the_same_moment(new_session: sessionmaker[Session]) -> 
 
     assert all_at_once(new_session, visit) == ["ok"] * VISITORS
     assert loan_ids == [1] * VISITORS
+    assert shelf(new_session) == (VISITORS - 1, 1)
+
+
+@pytest.mark.usefixtures("members")
+@pytest.mark.skipif(
+    os.environ.get("TEST_ON") != "postgres", reason="SQLite cannot lock one row"
+)
+def test_a_member_gets_a_book_once_even_when_in_a_hurry(
+    new_session: sessionmaker[Session],
+) -> None:
+    with new_session() as session:
+        session.get_one(Book, 1).copies = VISITORS
+        session.commit()
+
+    def visit(session: Session, number: int) -> None:
+        lend(NewLoan(book_id=1, member_id=1), session, date(2026, 3, 1), LIBRARIAN)
+
+    answers = all_at_once(new_session, visit)
+    assert sorted(answers) == ["has_book_already"] * (VISITORS - 1) + ["ok"]
     assert shelf(new_session) == (VISITORS - 1, 1)

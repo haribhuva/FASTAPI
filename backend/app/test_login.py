@@ -157,3 +157,43 @@ def test_a_librarian_is_made_on_the_server(
         assert make_librarian(session, "asha@example.com")
         assert not make_librarian(session, "nobody@example.com")
     assert asha.post("/books", json=book).status_code == 201
+
+
+def test_guessing_ends_soon_but_the_owner_can_log_in(asha: TestClient) -> None:
+    wrong = LOGIN | {"password": "wrong"}
+    answers = [asha.post("/login", json=wrong) for _ in range(6)]
+    assert [answer.status_code for answer in answers] == [401] * 5 + [429]
+    assert answers[-1].json()["code"] == "too_many_tries"
+    assert 0 < int(answers[-1].headers["retry-after"]) <= 60
+    # Even the right password must wait here, or the guesser would learn something.
+    assert asha.post("/login", json=LOGIN).status_code == 429
+    home = ("10.0.0.1", 5000)
+    with TestClient(app, base_url="https://localhost", client=home) as owner:
+        assert owner.post("/login", json=LOGIN).status_code == 200
+
+
+def test_unknown_members_are_guarded_in_the_same_way(visitor: TestClient) -> None:
+    nobody = {"email": "nobody@example.com", "password": "wrong"}
+    answers = [visitor.post("/login", json=nobody).status_code for _ in range(6)]
+    assert answers == [401] * 5 + [429]
+
+
+def test_a_good_login_forgives_the_mistakes(asha: TestClient) -> None:
+    for _ in range(3):
+        for _ in range(4):
+            wrong = LOGIN | {"password": "wrong"}
+            assert asha.post("/login", json=wrong).status_code == 401
+        assert asha.post("/login", json=LOGIN).status_code == 200
+
+
+@pytest.mark.parametrize(
+    "password", ["passwordpassword", "asha-library-2026", "abcabcabcabcabcabc"]
+)
+def test_an_easy_password_is_refused(asha: TestClient, password: str) -> None:
+    joining = ASHA | {"password": password}
+    change = {"old_password": SECRET, "new_password": password}
+    for answer in (
+        asha.post("/members", json=joining),
+        asha.put("/me/password", json=change),
+    ):
+        assert (answer.status_code, answer.json()["code"]) == (422, "password_too_easy")

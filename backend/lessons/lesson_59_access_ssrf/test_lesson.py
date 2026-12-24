@@ -7,6 +7,7 @@ import httpx2
 import pytest
 from fastapi.testclient import TestClient
 
+from lessons.lesson_59_access_ssrf import step3_better
 from lessons.lesson_59_access_ssrf.library import inner_server
 from lessons.lesson_59_access_ssrf.step1_works import picture_shop
 from lessons.lesson_59_access_ssrf.step3_better import (
@@ -69,9 +70,23 @@ def answers(response: httpx2.Response) -> httpx2.MockTransport:
     return httpx2.MockTransport(lambda request: response)
 
 
-def test_only_a_normal_picture_comes_back() -> None:
+def test_an_unreadable_address_is_no_crash(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(step3_better, "check_address", lambda address, find: address)
+    answer = TestClient(step3_better.app).post(
+        "/covers",
+        params={"address": "https://covers.example/\0"},
+        headers={"X-Name": "asha"},
+    )
+    assert answer.status_code == 422
+
+
+def test_only_a_normal_picture_comes_back(monkeypatch: pytest.MonkeyPatch) -> None:
     find = lambda host: ["1.1.1.1"]  # noqa: E731
     assert fetch_picture(GOOD, httpx2.MockTransport(picture_shop), find)
+    monkeypatch.setattr(step3_better, "LONGEST_VISIT", -1)  # a very slow shop
+    with pytest.raises(ForbiddenAddressError):
+        fetch_picture(GOOD, httpx2.MockTransport(picture_shop), find)
+    monkeypatch.undo()
     moved = httpx2.Response(302, headers={"Location": "http://127.0.0.1/"})
     huge = httpx2.Response(200, content=b"a" * (MOST_BYTES + 1))
     for response in (moved, huge):

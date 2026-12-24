@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from lessons.lesson_61_supply_chain.library import EVIL, open_shop, write_lock
-from lessons.lesson_61_supply_chain.step1_works import chosen, locked
+from lessons.lesson_61_supply_chain.step1_works import chosen, locked, read
 from lessons.lesson_61_supply_chain.step3_better import problems
 
 step = os.environ.get("TRY", "step3_better")
@@ -42,5 +42,18 @@ def test_a_changed_package_never_runs(shop: Path, lock: Path) -> None:
 
 
 def test_our_own_project_is_exact_and_locked() -> None:
-    assert problems() == []
+    assert problems(read("pyproject.toml"), locked()) == []
     assert chosen() <= set(locked())
+
+
+def test_strange_entries_are_found() -> None:
+    project = {
+        "project": {"dependencies": ["fastapi==1.*"]},
+        "dependency-groups": {"dev": []},
+    }
+    from_git = {"source": {"git": "https://example.com/x"}}
+    assert problems(project, {"x": from_git}) == [
+        "not exact: fastapi==1.*",
+        "no hash: x",
+        "strange shop: x",
+    ]

@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app import passwords
 from app.add_examples import add_examples
 from app.database import Base, make_engine, open_database
-from app.login import get_current_member
+from app.login import get_current_member, guard
 from app.main import app, buckets
 from app.models import Member
 from app.practice_database import practice_database
@@ -57,6 +57,7 @@ def visitor(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     """Start the app with the test's own database, and never with the real one."""
     app.dependency_overrides[open_database] = lambda: new_session
     buckets.forget()
+    guard.forget()
     # https, because the login cookie travels only over HTTPS.
     with TestClient(app, base_url="https://localhost") as test_client:
         yield test_client

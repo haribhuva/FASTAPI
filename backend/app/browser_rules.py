@@ -20,10 +20,14 @@ SAFE_HEADERS = {
 ONLY_HTTPS = {"Strict-Transport-Security": "max-age=31536000"}
 
 
+def safe_headers(environment: str) -> dict[str, str]:
+    return SAFE_HEADERS | (ONLY_HTTPS if environment == "production" else {})
+
+
 class SafeHeaders:
-    def __init__(self, app: ASGIApp, only_https: bool = False) -> None:
+    def __init__(self, app: ASGIApp, headers: dict[str, str]) -> None:
         self.app = app
-        self.headers = SAFE_HEADERS | (ONLY_HTTPS if only_https else {})
+        self.headers = headers
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         async def send_safely(message: Message) -> None:

@@ -1,13 +1,15 @@
 """Tests for the errors that visitors see."""
 
+from types import SimpleNamespace
+
 import pytest
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
 from app.database import get_session
-from app.errors import add_error_handlers
+from app.errors import add_error_handlers, answer_surprise
 from app.main import app as library_app
 
 
@@ -77,3 +79,14 @@ def test_only_a_busy_lock_is_a_503(sqlstate: str, status: int) -> None:
 
     client = TestClient(small, raise_server_exceptions=False)
     assert client.get("/").status_code == status
+
+
+def test_a_surprise_on_the_internet_insists_on_https(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """This answer is made outside of our middleware, so it needs the header too."""
+    request = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
+    production = SimpleNamespace(environment="production")
+    monkeypatch.setattr("app.errors.get_settings", lambda: production)
+    answer = answer_surprise(request, RuntimeError())
+    assert "strict-transport-security" in answer.headers

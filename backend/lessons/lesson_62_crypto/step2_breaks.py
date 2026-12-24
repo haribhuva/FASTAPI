@@ -23,7 +23,7 @@ def find_key(hidden: str, beginning: str) -> bytes:
 
 def make_code(seed: int) -> str:
     """The mistake: random is made for games. Its values can be calculated."""
-    return str(random.Random(seed).randrange(10**6))  # noqa: S311
+    return str(random.Random(seed).randrange(10**6))
 
 
 def guess_code(second: int) -> set[str]:

@@ -13,7 +13,7 @@
 `my_redirect.py`:
 
 ```python
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 import httpx2
 
@@ -21,7 +21,10 @@ from lessons.lesson_59_access_ssrf.step3_better import ForbiddenAddressError
 
 
 def check(address: str, hosts: set[str]) -> None:
-    parts = urlsplit(address)
+    try:
+        parts = urlsplit(address)
+    except ValueError as error:
+        raise ForbiddenAddressError(address) from error
     if parts.scheme != "https" or parts.netloc not in hosts:
         raise ForbiddenAddressError(address)
 
@@ -37,11 +40,11 @@ def fetch_with_one_hop(
                 return response.content
             if "Location" not in response.headers:
                 break
-            address = urljoin(address, response.headers["Location"])
+            address = response.headers["Location"]
     raise ForbiddenAddressError(address)
 ```
 
-`netloc` is the whole part between `//` and `/`. So a user name or a port is refused too, because then it is not equal to a name in `hosts`. `urljoin` also understands a short `Location` such as `/new.png`.
+`netloc` is the whole part between `//` and `/`. So a user name or a port is refused too, because then it is not equal to a name in `hosts`. A short `Location` such as `/new.png` is refused as well. That is strict, but safe.
 
 `test_my_redirect.py`:
 
@@ -70,7 +73,7 @@ def test_one_good_hop() -> None:
     assert fetch_with_one_hop(START, HOSTS, transport) == b"(a picture)"
 
 
-@pytest.mark.parametrize("goal", ["http://127.0.0.1/", "https://evil.example/", START])
+@pytest.mark.parametrize("goal", ["http://127.0.0.1/", "https://[broken", START])
 def test_a_bad_hop_or_too_many(goal: str) -> None:
     with pytest.raises(ForbiddenAddressError):
         fetch_with_one_hop(START, HOSTS, shop(goal))

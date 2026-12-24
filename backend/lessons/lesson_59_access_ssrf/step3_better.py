@@ -2,6 +2,7 @@
 
 import ipaddress
 import socket
+import time
 from collections.abc import Callable
 from typing import Annotated
 from urllib.parse import urlsplit
@@ -15,6 +16,8 @@ from lessons.lesson_59_access_ssrf.step1_works import picture_shop
 
 PICTURE_HOSTS = {"covers.example"}
 MOST_BYTES = 2_000_000
+LONGEST_VISIT = 10  # seconds
+PROBLEMS = (OSError, httpx2.HTTPError, httpx2.InvalidURL)
 FindAddresses = Callable[[str], list[str]]
 
 
@@ -54,9 +57,10 @@ def fetch_picture(
         if response.status_code != 200:
             raise ForbiddenAddressError(address)
         content = bytearray()
+        end = time.monotonic() + LONGEST_VISIT
         for piece in response.iter_bytes():
             content += piece
-            if len(content) > MOST_BYTES:
+            if len(content) > MOST_BYTES or time.monotonic() > end:
                 raise ForbiddenAddressError(address)
         return bytes(content)
 
@@ -83,7 +87,7 @@ app.include_router(office)
 def add_cover(address: str, name: Annotated[str, Depends(get_name)]) -> str:
     try:
         return fetch_picture(address).decode(errors="replace")
-    except (ForbiddenAddressError, OSError, httpx2.HTTPError) as error:
+    except (ForbiddenAddressError, *PROBLEMS) as error:
         raise HTTPException(422, "We cannot use this address") from error
 
 

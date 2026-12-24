@@ -2,17 +2,25 @@
 
 import hashlib
 import secrets
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, Response
+from fastapi import APIRouter, Cookie, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import delete, select
 
 from app.database import Db
-from app.errors import NotAllowedError, NotLoggedInError, WrongLoginError
+from app.errors import (
+    NotAllowedError,
+    NotLoggedInError,
+    PasswordTooEasyError,
+    TooManyTriesError,
+    WrongLoginError,
+)
+from app.limits import LoginGuard
 from app.models import LoginSession, Member
-from app.passwords import HashingSeat, check_password, hash_password
+from app.passwords import HashingSeat, check_password, hash_password, is_too_easy
 from app.settings import get_settings
 
 COOKIE = "library_session"
@@ -20,6 +28,10 @@ SESSION_TIME = timedelta(hours=12)
 
 settings = get_settings()
 router = APIRouter(tags=["login"])
+guard = LoginGuard()
+
+# The password, the kept hash and the email address go in.
+CheckPassword = Callable[[str, str | None, str], tuple[bool, str | None]]
 
 # Asha@Example.com and asha@example.com are the same person.
 Email = Annotated[
@@ -103,6 +115,25 @@ def get_librarian(member: CurrentMember) -> Member:
 Librarian = Annotated[Member, Depends(get_librarian)]
 
 
+def get_password_check(request: Request, seat: HashingSeat) -> CheckPassword:
+    """Check a password, but only if this visitor has not guessed too often."""
+    address = request.client.host if request.client else "unknown"
+
+    def check(password: str, stored: str | None, email: str) -> tuple[bool, str | None]:
+        wait = guard.wait_for(address, email)
+        if wait > 0:
+            raise TooManyTriesError(wait)
+        right, new_hash = check_password(password, stored)
+        if right:
+            guard.was_right(address, email)
+        return right, new_hash
+
+    return check
+
+
+PasswordCheck = Annotated[CheckPassword, Depends(get_password_check)]
+
+
 def start_session(db: Db, response: Response, member: Member, now: datetime) -> None:
     """Save a new session, and give its token to the browser."""
     token = secrets.token_urlsafe(32)
@@ -138,13 +169,17 @@ def get_unchanged(db: Db, member_id: int, stored: str | None) -> Member:
 
 @router.post("/login", response_model=Me)
 def log_in(
-    login: Login, response: Response, db: Db, now: Now, seat: HashingSeat
+    login: Login,
+    response: Response,
+    db: Db,
+    now: Now,
+    check: PasswordCheck,
 ) -> Member:
     """Start a session. The answer never says what exactly was wrong."""
     known = select(Member.id, Member.password_hash).where(Member.email == login.email)
     member_id, stored = db.execute(known).one_or_none() or (None, None)
     db.rollback()  # Give the connection back. Others need it during the slow check.
-    right, new_hash = check_password(login.password, stored)
+    right, new_hash = check(login.password, stored, login.email)
     if member_id is None or not right:
         raise WrongLoginError
     member = get_unchanged(db, member_id, stored)
@@ -180,7 +215,8 @@ def log_out_everywhere(response: Response, me: CurrentMember, db: Db) -> None:
 
 @router.put("/me/password", status_code=204)
 def change_password(
-    seat: HashingSeat,  # first: do not hold a connection while waiting for a seat
+    # First: do not hold a connection while waiting for a seat.
+    check: PasswordCheck,
     change: PasswordChange,
     response: Response,
     me: CurrentMember,
@@ -188,11 +224,13 @@ def change_password(
     now: Now,
 ) -> None:
     """Set a new password, end all sessions, and start a new one for this device."""
-    my_id, stored = me.id, me.password_hash
+    my_id, me_email, stored = me.id, me.email, me.password_hash
     db.rollback()  # Give the connection back during the slow work.
-    right, _ = check_password(change.old_password, stored)
+    right, _ = check(change.old_password, stored, me_email)
     if not right:
         raise WrongLoginError
+    if is_too_easy(change.new_password, me_email):
+        raise PasswordTooEasyError
     new_hash = hash_password(change.new_password)
     me = get_unchanged(db, my_id, stored)
     me.password_hash = new_hash

@@ -31,6 +31,6 @@ Think: why may you throw the old key away only at the very end? What happens if 
 
 1. What is the difference between a hash and encryption?
 2. Why can everybody read Base64?
-3. What does Fernet do if one letter of the hidden text was changed?
+3. What does Fernet do if the content of the hidden text was changed?
 4. Why is `random` wrong for codes and tokens?
 5. The database and the key are on the same stolen disk. Does encryption help?

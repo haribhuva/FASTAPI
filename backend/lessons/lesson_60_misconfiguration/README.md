@@ -115,6 +115,10 @@ But it saves time for people: the error comes in the first second, and not after
 - **Warn only**: the library stays open, and the hole too.
 - **Safe values from the beginning**, and comfort only where you ask for it: the best way. Whoever forgets everything gets the safe version. In our real app, `secure_cookies` is `True` unless you say otherwise.
 
+**One gap is left:** `environment` itself is `local` if nobody sets it, because that is easier for learning. If you forget `LIBRARY_ENVIRONMENT=production` on the server, or misspell its **name**, nothing is checked. So the app writes its environment into the log when it starts. And after each release, look from the outside: `/docs` must answer 404.
+
+The list also finds only the worst mistakes. A password such as `library-library` is long, and still bad.
+
 ## What changed in the Smart Library
 
 - `LIBRARY_ENVIRONMENT` is `local` or `production`. See [.env.example](../../.env.example).

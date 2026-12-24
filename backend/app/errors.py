@@ -1,6 +1,7 @@
 """The Smart Library's own errors, and the one place that turns them into answers."""
 
 import logging
+import math
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -8,8 +9,9 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import DataError, OperationalError, SQLAlchemyError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
-from app.browser_rules import SAFE_HEADERS
+from app.browser_rules import safe_headers
 from app.request_facts import request_id
+from app.settings import get_settings
 
 logger = logging.getLogger("library")
 
@@ -23,6 +25,7 @@ class LibraryError(Exception):
     status_code = 400
     code = "library_error"
     detail = "The library cannot do this"
+    headers: dict[str, str] | None = None
 
 
 class BookNotFoundError(LibraryError):
@@ -61,6 +64,25 @@ class WrongLoginError(LibraryError):
     detail = "The email address or the password is wrong"
 
 
+class TooManyTriesError(LibraryError):
+    """The same answer for known and unknown email addresses."""
+
+    status_code = 429
+    code = "too_many_tries"
+    detail = "Too many wrong logins. Please wait"
+
+    def __init__(self, wait: float) -> None:
+        self.headers = {"Retry-After": str(math.ceil(wait))}
+
+
+class PasswordTooEasyError(LibraryError):
+    status_code = 422
+    code = "password_too_easy"
+    detail = (
+        "This password is easy to guess. Take a few words that do not belong together"
+    )
+
+
 class NotAllowedError(LibraryError):
     status_code = 403
     code = "not_allowed"
@@ -71,6 +93,18 @@ class NoCopyLeftError(LibraryError):
     status_code = 409
     code = "no_copy_left"
     detail = "All copies of this book are lent"
+
+
+class TooManyLoansError(LibraryError):
+    status_code = 409
+    code = "too_many_loans"
+    detail = "This member must bring back a book first"
+
+
+class HasBookAlreadyError(LibraryError):
+    status_code = 409
+    code = "has_book_already"
+    detail = "This member has this book already"
 
 
 class KeyUsedDifferentlyError(LibraryError):
@@ -96,6 +130,7 @@ def answer_library_error(request: Request, error: LibraryError) -> JSONResponse:
     return JSONResponse(
         status_code=error.status_code,
         content={"code": error.code, "detail": error.detail},
+        headers=error.headers,
     )
 
 
@@ -140,6 +175,7 @@ def answer_unusable(request: Request, error: DataError) -> JSONResponse:
 def answer_surprise(request: Request, error: Exception) -> JSONResponse:
     """Give the visitor a number, and keep the details in our own log."""
     # This answer is made outside of our middleware, so the header is added here.
+    headers = safe_headers(get_settings().environment)
     error_id = request_id.get()
     logger.error("error %s in %s %r", error_id, request.method, request.url.path)
     return JSONResponse(
@@ -149,7 +185,7 @@ def answer_surprise(request: Request, error: Exception) -> JSONResponse:
             "detail": "Something went wrong on our side",
             "error_id": error_id,
         },
-        headers={"X-Request-ID": error_id, **SAFE_HEADERS},
+        headers={"X-Request-ID": error_id, **headers},
     )
 
 

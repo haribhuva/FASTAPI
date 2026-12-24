@@ -12,6 +12,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | ACID | The four promises of a database: all or nothing, the rules hold, no disturbance, and it survives. | Lesson 38 |
 | Alembic | The program that runs migrations, and remembers how far each database has come. | Lesson 37 |
 | Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
+| Allow-list | A list of what is allowed. Everything else is refused. | Lesson 63 |
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | API key | A password that one program uses with another program's service. | Lesson 12 |
 | Argon2 | A slow hash that was made for passwords. | Lesson 53 |
@@ -31,6 +32,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Body | The main data inside a request or a response. | Lesson 6 |
 | BOLA | Broken Object Level Authorization: the app forgets to ask whether a thing belongs to the visitor. | Lesson 58 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
+| Bound parameter | A gap in an SQL command. The value travels beside it, and never becomes a command. | Lesson 63 |
 | Bug | A mistake in a program. | Lesson 1 |
 | Bulk change | One command that changes many rows, without loading them as objects. | Lesson 34 |
 | Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
@@ -60,6 +62,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | CORS | The agreement by which a server allows websites from other origins to read its answers in a browser. | Lesson 51 |
 | Covering index | An index that holds the whole answer, so the table is not needed. | Lesson 42 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
+| Credential stuffing | Trying stolen pairs of email and password from another website. | Lesson 65 |
 | CSRF | A foreign website sends a request in the name of a visitor who is logged in. | Lesson 56 |
 | Cursor | A bookmark in a long list. It says where to go on. | Lesson 44 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
@@ -117,6 +120,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | idle_in_transaction_session_timeout | How long an open transaction may do nothing, before PostgreSQL ends it. | Lesson 46 |
 | Image | The packed box of Docker, as you download it. It never changes. | Lesson 36 |
 | Index | A sorted list of values with the places of their rows, like a card catalogue. | Lesson 41 |
+| Injection | Data from outside becomes a command, because both share one text. | Lesson 63 |
 | `IntegrityError` | SQLAlchemy's error when a rule of a table says no. | Lesson 31 |
 | IP address | The number that identifies a computer on a network. | Lesson 6 |
 | ISBN | The number that identifies a book. | Lesson 3 |
@@ -149,6 +153,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Merge conflict | Two branches changed the same lines, so Git asks you to choose. | Lesson 2 |
 | Method (HTTP) | The word that says what to do with a resource, such as `GET` or `POST`. | Lesson 7 |
 | Method (of a class) | A function that belongs to an object. | Lesson 4 |
+| MFA | A second proof at the login, such as a code from an app or a passkey. | Lesson 65 |
 | Microsecond | One millionth of a second. | Lesson 3 |
 | Middleware | Code that wraps the whole app. It sees every request and every answer. | Lesson 49 |
 | Migration | One numbered step that changes the tables of a database. | Lesson 37 |
@@ -178,6 +183,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Partial index | An index that holds only the rows that fit a condition. | Lesson 42 |
 | Partition | One of the smaller tables that a large table is made of. | Lesson 48 |
 | Partitioning | Splitting one large table into many smaller ones, by a rule. | Lesson 48 |
+| Password spraying | Trying one common password with many accounts. | Lesson 65 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
 | Path traversal | An attack: a file name such as `../x` leads out of the folder that you chose. | Lesson 21 |
 | Persistent object | An object that is in a Session, and also has a row in the table. | Lesson 29 |
@@ -258,6 +264,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | TestClient | A tool that sends requests to your app inside a test, without a server. | Lesson 8 |
 | Thread | One line of work inside a program. | Lesson 20 |
 | Thread pool | A small group of threads that are used again and again. | Lesson 20 |
+| Threat model | A written list: what can go wrong, who would misuse it, and what we do about it. | Lesson 64 |
 | Time limit (timeout) | The longest time that we are willing to wait. | Lesson 13 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
 | Token | A text that stands for a login or a permission. | Lesson 54 |

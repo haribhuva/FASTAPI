@@ -84,8 +84,8 @@ def test_the_list_sends_the_same_number_of_questions_for_any_length(
 
     lend(client, 1, 1)
     for_one = questions()
-    for book_id in (2, 2, 3):
-        lend(client, book_id, 2)
+    for book_id, member_id in ((2, 1), (2, 2), (3, 2)):
+        lend(client, book_id, member_id)
     assert questions() == for_one == 1
     titles = [loan["book"]["title"] for loan in client.get("/loans").json()]
     assert titles == ["Kim", "Emma", "Emma", "Dune"]
@@ -179,8 +179,17 @@ def test_a_repeated_request_gets_the_same_answer(client: TestClient) -> None:
 
 def test_another_key_is_another_loan(client: TestClient) -> None:
     lend_with_key(client, "first-visit")
-    lend_with_key(client, "second-visit")
+    lend_with_key(client, "second-visit", member_id=2)
     assert copies(client, 2) == 0
+
+
+def test_one_member_cannot_empty_the_shelves(client: TestClient) -> None:
+    book = {"title": "Statistics", "author": "A. Teacher", "pages": 300, "copies": 40}
+    numbers = [client.post("/books", json=book).json()["id"] for _ in range(6)]
+    answers = [lend(client, number, 1) for number in [numbers[0], *numbers]]
+    assert [status for status, _ in answers] == [201, 409, 201, 201, 201, 201, 409]
+    assert answers[1][1]["code"] == "has_book_already"
+    assert answers[-1][1]["code"] == "too_many_loans"
 
 
 def test_a_key_cannot_be_used_for_something_else(client: TestClient) -> None:
