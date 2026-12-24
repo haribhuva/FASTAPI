@@ -15,3 +15,6 @@ __pycache__/
 # Local database files made by the lessons
 *.db
 *.sqlite3
+
+# Your own experiments from the lessons
+practice/
