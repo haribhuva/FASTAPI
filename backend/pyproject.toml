@@ -33,6 +33,7 @@ select = ["E", "F", "I", "UP", "B", "ANN"]
 
 [dependency-groups]
 dev = [
+    "httpx2==2.18.2",
     "pytest==9.2.0",
     "ruff==0.17.8",
 ]

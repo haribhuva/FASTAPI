@@ -18,13 +18,17 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Commit | A saved snapshot of the project in Git, with a short message. | Setup |
 | Connection | An open line between two programs, used to exchange messages. | Lesson 6 |
 | Context manager | Something used with `with`. It does a clean-up step at the end, even after a crash. | Lesson 5 |
+| Cookie | A small text that a server gives to a browser, which sends it back later. | Lesson 9 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
+| Default value | The value used when none is given. | Lesson 9 |
 | Dependency | A package that your project, or another package, needs in order to work. | Lesson 1 |
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Exception | Python's way of saying "I cannot continue normally". | Lesson 3 |
+| FastAPI | The framework we use to build APIs. | Lesson 8 |
+| Framework | Code that does the common work and calls your functions at the right moment. | Lesson 8 |
 | Function | A named rule. You give it something and it gives back an answer. | Lesson 3 |
 | Generator | A function that hands over values one at a time with `yield`. | Lesson 5 |
 | Git | A tool that keeps the history of your files. | Setup |
@@ -41,6 +45,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | List | Several values in order. | Lesson 3 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
+| Log | A written record of what a program did. | Lesson 9 |
 | Megabyte (MB) | About one million bytes. A byte is the space for one simple letter. | Lesson 5 |
 | Memory | The fast, limited space where a running program keeps its values. | Lesson 5 |
 | Merge conflict | Two branches changed the same lines, so Git asks you to choose. | Lesson 2 |
@@ -52,6 +57,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
+| OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
 | Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Path | The part of a request that says what you want, such as `/books/dune`. | Lesson 6 |
@@ -60,6 +66,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Push | Sending your commits to another place, such as GitHub. | Lesson 2 |
 | pytest | The tool we use to run tests. | Lesson 3 |
 | Python | A language for giving a computer instructions, and the program that carries them out. | Lesson 1 |
+| Query | The part of an address after `?`, used to narrow down a list. | Lesson 9 |
 | Raise | To stop with an exception. | Lesson 3 |
 | Repository (repo) | A project folder whose history is kept by Git. | Lesson 2 |
 | Request | A question sent by a client. | Lesson 6 |
@@ -74,11 +81,13 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Status code | A number in a response that says how it went. | Lesson 6 |
 | Terminal | A window where you type commands instead of clicking buttons. | Setup |
 | Test | A function that checks another function. | Lesson 3 |
+| TestClient | A tool that sends requests to your app inside a test, without a server. | Lesson 8 |
 | Timeout | The longest time you are willing to wait. | Lesson 6 |
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
 | Untracked | A file that Git can see but has never saved. | Lesson 2 |
 | uv | The tool we use to install packages and run Python for this project. | Setup |
+| Uvicorn | The server program that listens on a port and passes requests to FastAPI. | Lesson 8 |
 | Variable | A name for a value. | Lesson 3 |
 | Version | A number that names one edition of a package. | Lesson 1 |
 | Virtual environment | A private set of packages for one project. Ours is in the `.venv` folder. | Lesson 1 |

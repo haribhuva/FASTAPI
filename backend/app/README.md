@@ -1,6 +1,12 @@
 # Smart Library
 
-This is the real project. It starts empty and improves after each lesson.
+This is the real project. It improves after each lesson. Start it from `backend`:
+
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs. Run its tests with `uv run pytest app`.
 
 By the end it will manage books, members, loans and reviews. It will also search
 books by meaning and answer questions through "Ask the Librarian".
