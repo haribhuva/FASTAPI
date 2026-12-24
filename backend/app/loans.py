@@ -30,7 +30,7 @@ router = APIRouter(prefix="/loans", tags=["loans"])
 
 
 class NewLoan(BaseModel):
-    """What a librarian must send to lend a book."""
+    """What somebody must send to lend or borrow a book."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -48,7 +48,7 @@ class LentBook(BaseModel):
 
 
 class PublicLoan(BaseModel):
-    """What everybody may see about a loan."""
+    """What its member and the librarians may see about a loan."""
 
     model_config = ConfigDict(from_attributes=True)
 

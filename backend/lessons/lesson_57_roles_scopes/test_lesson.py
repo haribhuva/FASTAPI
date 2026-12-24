@@ -50,6 +50,8 @@ def test_a_lost_role_counts_at_once(client: TestClient) -> None:
     libby = log_in(client, "libby", "books:write")
     client.app.state.roles["libby"] = "member"
     assert client.delete("/books/1", headers=libby).status_code == 403
+    del client.app.state.roles["libby"]
+    assert client.get("/me", headers=libby).status_code == 401
 
 
 def test_without_a_token_it_is_a_401(client: TestClient) -> None:

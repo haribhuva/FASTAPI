@@ -110,7 +110,7 @@ report, delete book: 403
 Libby has left:      403
 ```
 
-The report program gets only `loans:read`. If somebody steals its token, the books are safe.
+The report program gets only `loans:read`. If somebody steals this **token**, the books are safe. But if the program keeps Libby's password, a thief can ask for a stronger token. So a real program gets a login of its own, which may only have `loans:read`.
 
 ### How other websites use it
 
@@ -130,7 +130,7 @@ sequenceDiagram
     S-->>L: a token with the scope "name"
 ```
 
-This is called the *authorization code flow*. Do not build the school's side yourself. In our lesson, the client sends the password directly to `/token`. FastAPI uses this for `/docs`. For the apps of **others**, the current rules forbid this way, because these apps would see the password.
+This is called the *authorization code flow*. Do not build the school's side yourself. In our lesson, the client sends the password directly to `/token`. FastAPI uses this for `/docs`. The current rules for OAuth2 forbid this way, because the app sees the password. We use it here only to practise scopes.
 
 ## 6. Make it fast
 
@@ -153,7 +153,7 @@ FastAPI's own documentation says that scopes are often too much. Begin with a ro
 - `Member` has a column `is_librarian`. Migration 0004 sets it to false for all old members.
 - [app/login.py](../../app/login.py) has two dependencies: `CurrentMember` and `Librarian`. Adding, changing and deleting books, looking at members, and taking books back is only for librarians.
 - How do you become the first librarian? Not through the API. Whoever has access to the server runs: `uv run python -m app.make_librarian asha@example.com`
-- [app/test_permissions.py](../../app/test_permissions.py) has a list of **all** routes, and who may use them. If somebody adds a route and forgets this list, a test fails.
+- [app/test_permissions.py](../../app/test_permissions.py) has a list of **all** routes that `/docs` shows, and who may use them. If somebody adds a route and forgets this list, a test fails.
 
 ## Remember
 

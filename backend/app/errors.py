@@ -5,7 +5,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from sqlalchemy.exc import OperationalError, SQLAlchemyError
+from sqlalchemy.exc import DataError, OperationalError, SQLAlchemyError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
 from app.browser_rules import SAFE_HEADERS
@@ -128,6 +128,15 @@ def answer_database_error(request: Request, error: OperationalError) -> JSONResp
     raise error
 
 
+def answer_unusable(request: Request, error: DataError) -> JSONResponse:
+    """The database cannot keep this value, such as a text with the character NUL."""
+    logger.warning("unusable value in %s %r", request.method, request.url.path)
+    return JSONResponse(
+        status_code=422,
+        content={"code": "unusable_value", "detail": "We cannot save this value"},
+    )
+
+
 def answer_surprise(request: Request, error: Exception) -> JSONResponse:
     """Give the visitor a number, and keep the details in our own log."""
     # This answer is made outside of our middleware, so the header is added here.
@@ -150,4 +159,5 @@ def add_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(RequestValidationError, answer_bad_input)
     app.add_exception_handler(PoolTimeoutError, answer_busy)
     app.add_exception_handler(OperationalError, answer_database_error)
+    app.add_exception_handler(DataError, answer_unusable)
     app.add_exception_handler(Exception, answer_surprise)

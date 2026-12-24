@@ -35,6 +35,7 @@ def test_the_safe_app_listens_only_to_our_page() -> None:
         {"Origin": "null"},
         {"Origin": "https://evil.library.example"},
         {"Origin": "https://library.example.evil.example"},
+        {"Origin": "http://library.example", "Sec-Fetch-Site": "cross-site"},
         {"Sec-Fetch-Site": "cross-site"},
         {"Sec-Fetch-Site": "same-site"},
     ],

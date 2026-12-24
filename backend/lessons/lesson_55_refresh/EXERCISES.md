@@ -24,7 +24,7 @@ uv run pytest lessons/lesson_55_refresh/test_my_devices.py
 
 ## Hard: the same ticket twice, at the same moment
 
-Prove that `refresh` cannot be deceived by speed. In `test_my_race.py`, use the fixture `postgres`, make the tables with `Base.metadata.create_all(postgres)`, and send the same ticket eight times at once, each with its own `Session`. Remember lesson 39: call `session.connection()` before `Barrier.wait()`.
+Prove that one ticket never gives two new tickets, even when all come at once. In `test_my_race.py`, use the fixture `postgres`, make the tables with `Base.metadata.create_all(postgres)`, and send the same ticket eight times at once, each with its own `Session`. Remember lesson 39: call `session.connection()` before `Barrier.wait()`.
 
 1. How many get a new ticket?
 2. Does this new ticket still work afterwards? Why? Is that good?

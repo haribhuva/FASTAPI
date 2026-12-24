@@ -54,8 +54,12 @@ def make_app(grant: GrantRule, still_allowed: CheckRule) -> FastAPI:
         except jwt.InvalidTokenError as error:
             raise HTTPException(401, "Please log in", refused) from error
         name = claims["sub"]
+        role = app.state.roles.get(name)
+        if role is None:  # This person does not exist any more.
+            raise HTTPException(401, "Please log in", refused)
         scopes = set(claims["scope"].split())
-        if not set(needed.scopes) <= still_allowed(app.state.roles[name], scopes):
+        # a <= b between sets asks: is everything from a also in b?
+        if not set(needed.scopes) <= still_allowed(role, scopes):
             raise HTTPException(403, "This token may not do that", refused)
         return name
 

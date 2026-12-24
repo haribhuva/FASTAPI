@@ -2,6 +2,7 @@
 
 import secrets
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from lessons.lesson_55_refresh.library import (
@@ -32,7 +33,12 @@ def log_in(session: Session, member_id: int) -> tuple[str, str]:
 
 def refresh_simply(session: Session, refresh: str) -> str | None:
     """Give a new access token. The refresh token stays the same."""
-    row = session.get(RefreshToken, fingerprint(refresh))
+    question = (
+        select(RefreshToken)
+        .where(RefreshToken.fingerprint == fingerprint(refresh))
+        .where(RefreshToken.ends_at > now())
+    )
+    row = session.scalars(question).one_or_none()
     return make_access_token(row.member_id, now()) if row else None
 
 

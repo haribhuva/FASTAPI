@@ -92,7 +92,7 @@ def test_the_attacker_finds_the_old_mistake() -> None:
     assert answers == {"GET /loans/{loan_id}": 200}
 ```
 
-It does not find: lists that show too much, routes that need a body (they answer 422 before the check), and owners that are written into the body.
+It does not find: lists that show too much, routes that need a body or a query parameter (they answer 422 before the check), and owners that are written into the body.
 
 ## Quiz
 

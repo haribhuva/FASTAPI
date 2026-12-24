@@ -34,6 +34,7 @@ def show_loan(loan_id: int, me: Me, db: Db) -> str:
 
 @app.delete("/loans/{loan_id}", status_code=204)
 def bring_back(loan_id: int, me: Me, db: Db) -> None:
+    # with_only_columns: ask only for the number, and not for the whole loan.
     mine = visible_loans(me).where(Loan.id == loan_id).with_only_columns(Loan.id)
     if db.execute(delete(Loan).where(Loan.id.in_(mine))).rowcount == 0:
         raise HTTPException(404, "Loan not found")

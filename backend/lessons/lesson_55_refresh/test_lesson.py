@@ -1,14 +1,17 @@
 """These tests check the claims of lesson 55."""
 
+import time
 from collections.abc import Iterator
 from datetime import timedelta
+from threading import Thread
 
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import Engine, event, func, select
 from sqlalchemy.orm import Session
 
 from lessons.lesson_55_refresh.library import (
     ACCESS_TIME,
+    Base,
     RefreshToken,
     in_memory,
     make_access_token,
@@ -45,6 +48,28 @@ def test_a_ticket_works_once_and_a_second_use_ends_the_family(
         refresh(session, first)
     with pytest.raises(PleaseLogInError):
         refresh(session, second)
+
+
+def test_a_quick_thief_cannot_save_a_ticket(postgres: Engine) -> None:
+    """The thief refreshes in the same moment in which Asha shows the old ticket."""
+    Base.metadata.create_all(postgres)
+    with Session(postgres) as asha, Session(postgres) as thief:
+        _, first = log_in(asha, 1)
+        _, second = refresh(asha, first)
+        new: list[str] = []
+
+        def finish_later(_: Session) -> None:
+            time.sleep(0.3)
+
+        event.listen(thief, "before_commit", finish_later)
+        worker = Thread(target=lambda: new.append(refresh(thief, second)[1]))
+        worker.start()
+        time.sleep(0.1)
+        with pytest.raises(PleaseLogInError):
+            refresh(asha, first)
+        worker.join()
+        with pytest.raises(PleaseLogInError):
+            refresh(asha, new[0])
 
 
 def test_another_device_is_not_disturbed(session: Session) -> None:

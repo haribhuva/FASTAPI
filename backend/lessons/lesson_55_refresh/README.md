@@ -63,7 +63,7 @@ day 29: Asha gets a paper for 1, the thief for 1
 Did anybody notice? No.
 ```
 
-The ticket works for both, for a whole month.
+The ticket works for both, for a whole month, until its end date.
 
 ## 5. Make it right
 
@@ -86,6 +86,7 @@ if row is None:
 - We look and mark in **one** step, as with the last copy in lesson 39. `returning` gives us columns of the changed row.
 - All tickets from one login belong to one **family**.
 - If a used ticket comes again, there are two people with it. We cannot know who is the honest one. So the whole family ends.
+- `lock_family` (at the top of `refresh`) locks all rows of the family with `FOR UPDATE` (lesson 39). Without it, a thief who is quick enough could get a new ticket in the same moment in which we delete the family.
 
 ```bash
 uv run python -m lessons.lesson_55_refresh.step3_better

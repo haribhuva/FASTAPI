@@ -3,12 +3,12 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy.exc import IntegrityError
 
 from app.database import Db
 from app.errors import EmailTakenError, MemberNotFoundError
-from app.login import Librarian, Password
+from app.login import Email, Librarian, Password
 from app.models import LARGEST_ID, Member
 from app.passwords import HashingSeat, hash_password
 
@@ -18,15 +18,18 @@ router = APIRouter(prefix="/members", tags=["members"])
 class NewMember(BaseModel):
     """What a visitor may send to join."""
 
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(extra="forbid")
 
-    name: Annotated[str, Field(min_length=1, max_length=100)]
-    email: Annotated[str, Field(min_length=3, max_length=254)]
+    # Only these are tidied. Spaces around a password belong to the password.
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+    ]
+    email: Email
     password: Password
 
 
 class PublicMember(BaseModel):
-    """What everybody may see about a member."""
+    """The few facts about a member that the API shows."""
 
     model_config = ConfigDict(from_attributes=True)
 

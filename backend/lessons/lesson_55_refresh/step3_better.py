@@ -3,7 +3,7 @@
 import secrets
 from datetime import datetime
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import ScalarSelect, delete, select, update
 from sqlalchemy.orm import Session
 
 from lessons.lesson_55_refresh.library import (
@@ -25,6 +25,7 @@ class PleaseLogInError(Exception):
 def refresh(session: Session, old: str, at: datetime | None = None) -> tuple[str, str]:
     """Take the old ticket away. Return a new paper and a new ticket."""
     at = at or now()
+    lock_family(session, old)
     # Look and mark in one step, so that two requests cannot both win (lesson 39).
     take = (
         update(RefreshToken)
@@ -50,13 +51,28 @@ def refresh(session: Session, old: str, at: datetime | None = None) -> tuple[str
     return make_access_token(row.member_id, at), ticket
 
 
+def family_of(ticket: str) -> ScalarSelect[str]:
+    return (
+        select(RefreshToken.family)
+        .where(RefreshToken.fingerprint == fingerprint(ticket))
+        .scalar_subquery()
+    )
+
+
+def lock_family(session: Session, ticket: str) -> None:
+    """Only one request at a time may work with this family (lesson 39)."""
+    session.execute(
+        select(RefreshToken.fingerprint)
+        .where(RefreshToken.family == family_of(ticket))
+        .order_by(RefreshToken.fingerprint)
+        .with_for_update()
+    )
+
+
 def end_family_of(session: Session, ticket: str) -> None:
     """Log out this login on every copy, the honest one and the stolen one."""
-    family = select(RefreshToken.family).where(
-        RefreshToken.fingerprint == fingerprint(ticket)
-    )
     session.execute(
-        delete(RefreshToken).where(RefreshToken.family.in_(family)),
+        delete(RefreshToken).where(RefreshToken.family == family_of(ticket)),
         execution_options={"synchronize_session": False},
     )
     session.commit()

@@ -25,7 +25,7 @@ uv run pytest lessons/lesson_53_passwords/test_my_rules.py
 
 ## Hard: old passwords must become safe
 
-A library has kept its passwords as SHA-256 for years. You cannot calculate them back. Asha comes only once a year. How do you protect **her** hash today, without waiting for her?
+A library has kept its passwords as SHA-256 for years: `hashlib.sha256(password.encode()).hexdigest()`, as in step 2. You cannot calculate them back. Asha comes only once a year. How do you protect **her** hash today, without waiting for her?
 
 Hint: you can hash a hash. In `my_rescue.py`, write:
 

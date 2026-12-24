@@ -83,15 +83,17 @@ Three rules together:
 ```python
 def is_ours(self, headers):
     origin = headers.get("origin")
-    if origin is not None:
-        our_own = urlsplit(origin).netloc == headers.get("host")
-        return our_own or origin in self.allowed_origins
-    return headers.get("sec-fetch-site", "none") in {"same-origin", "none"}
+    if origin in self.allowed_origins:
+        return True
+    site = headers.get("sec-fetch-site")
+    if site is not None:
+        return site in {"same-origin", "none"}
+    return origin is None or urlsplit(origin).netloc == headers.get("host")
 ```
 
 - **`Origin`** is the page that asked. A script cannot change this header. The browser writes it.
-- **`Sec-Fetch-Site`** is the browser's own judgement: `same-origin`, `same-site`, `cross-site`, or `none` (the visitor typed the address).
-- `urlsplit(...).netloc` is the part with the host and the port. We compare it **completely**. A test like `"library.example" in origin` would also accept `https://library.example.evil.example`.
+- **`Sec-Fetch-Site`** is the browser's own judgement: `same-origin`, `same-site`, `cross-site`, or `none` (the visitor typed the address). It also notices when `http://` asks `https://`. We believe it first.
+- Older browsers send only `Origin`. Then we compare the host and the port, which is `urlsplit(...).netloc`. We compare the **whole** text. A test like `"library.example" in origin` would also accept `https://library.example.evil.example`.
 - If both headers are missing, it is no modern browser, but a program such as `curl`. It does not have Asha's cookies.
 
 ```bash
@@ -122,7 +124,7 @@ The check compares two short texts. No list and no database are needed. The olde
 | A secret token in each form (CSRF token) | More code in the app and in the frontend | Pages with classic forms, and old browsers |
 | No cookie: a token in the header `Authorization` | The frontend must keep the token somewhere, and scripts can read it | Mobile apps |
 
-If the login does not travel in a cookie, there is no CSRF. The browser adds only cookies by itself.
+If our own script adds the login to each request, there is no CSRF. The danger comes from what the browser adds **by itself**: cookies, and also passwords from its built-in login window (HTTP Basic).
 
 ## What changed in the Smart Library
 

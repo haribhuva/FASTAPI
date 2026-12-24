@@ -3,7 +3,7 @@
 ## Easy
 
 1. No. The browser does not add this header by itself.
-2. Yes. A foreign page can log people out, for example with a picture whose address is `/logout`. It is annoying, though not dangerous.
+2. Yes. With `lax`, a foreign link is enough to log people out. With `none`, even a picture whose address is `/logout` does it. It is annoying, though not dangerous.
 3. This is not CSRF. The page wants to read, and CORS forbids it.
 4. Yes. For the browser, both belong to the same site. Only a look at `Origin` helps.
 
@@ -68,7 +68,8 @@ def make_form_token(session: str) -> str:
 
 
 def is_good(session: str, form_token: str) -> bool:
-    return hmac.compare_digest(make_form_token(session), form_token)
+    # As bytes, because compare_digest refuses texts with letters such as ä.
+    return hmac.compare_digest(make_form_token(session).encode(), form_token.encode())
 ```
 
 `test_my_token.py`:
@@ -81,6 +82,7 @@ def test_a_form_token_belongs_to_one_session() -> None:
     token = make_form_token("session of asha")
     assert is_good("session of asha", token)
     assert not is_good("session of ben", token)
+    assert not is_good("session of asha", "ä")
     assert not is_good("session of asha", "0" * 64)
 ```
 

@@ -17,7 +17,7 @@ First, keep two questions apart:
 | Who are you? | **Identity** (authentication) | "I am Asha, and here is my password" | 401 |
 | May you do this? | **Permission** (authorization) | "Asha is no librarian" | 403 |
 
-Now to the password. To check it, we need not **know** it. We must only **recognize** it. So we keep a fingerprint, a **hash** (lesson 40). From a hash, nobody can calculate back.
+Now to the password. To check it, we need not **know** it. We must only **recognize** it. So we keep a fingerprint, a **hash**. That is a calculation which turns any text into a value of fixed length. The same text always gives the same value, and one changed letter gives a completely different one. From a hash, nobody can calculate back.
 
 But an attacker does not calculate back. They **guess**: hash `dragon123`, and look whether the same value is in the table. A computer guesses very quickly. So a password hash needs two things:
 
@@ -140,7 +140,7 @@ HashingSeat = Annotated[
 ]
 ```
 
-`max_concurrency` lets only so many requests into this dependency at once. The others wait, and they do not occupy a thread while waiting. `scope="function"` gives the seat back as soon as the route has finished.
+`max_concurrency` lets only so many requests into this dependency at once. The others wait, and they do not occupy a thread while waiting. (With two server processes, each has its own limit.) `scope="function"` gives the seat back as soon as the route has finished.
 
 ## 7. Trade-offs
 

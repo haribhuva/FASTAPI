@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Cookie, Depends, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import delete, select
 
 from app.database import Db
@@ -21,13 +21,20 @@ SESSION_TIME = timedelta(hours=12)
 settings = get_settings()
 router = APIRouter(tags=["login"])
 
+# Asha@Example.com and asha@example.com are the same person.
+Email = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True, to_lower=True, min_length=3, max_length=254
+    ),
+]
 Password = Annotated[str, Field(min_length=15, max_length=128)]
 
 
 class Login(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    email: Annotated[str, Field(max_length=254)]
+    email: Email
     # No minimum here: a short password is simply wrong.
     password: Annotated[str, Field(max_length=128)]
 
@@ -117,16 +124,30 @@ def start_session(db: Db, response: Response, member: Member, now: datetime) -> 
     )
 
 
+def get_unchanged(db: Db, member_id: int, stored: str | None) -> Member:
+    """Lock the member, and make sure that the password is still the checked one.
+
+    The check takes long. Meanwhile another request may have changed the password.
+    """
+    question = select(Member).where(Member.id == member_id).with_for_update()
+    member = db.scalars(question).one_or_none()
+    if member is None or member.password_hash != stored:
+        raise WrongLoginError
+    return member
+
+
 @router.post("/login", response_model=Me)
 def log_in(
     login: Login, response: Response, db: Db, now: Now, seat: HashingSeat
 ) -> Member:
     """Start a session. The answer never says what exactly was wrong."""
-    member = db.scalars(select(Member).where(Member.email == login.email)).one_or_none()
-    stored = member.password_hash if member else None
+    known = select(Member.id, Member.password_hash).where(Member.email == login.email)
+    member_id, stored = db.execute(known).one_or_none() or (None, None)
+    db.rollback()  # Give the connection back. Others need it during the slow check.
     right, new_hash = check_password(login.password, stored)
-    if member is None or not right:
+    if member_id is None or not right:
         raise WrongLoginError
+    member = get_unchanged(db, member_id, stored)
     if new_hash is not None:
         member.password_hash = new_hash
     start_session(db, response, member, now)
@@ -159,17 +180,21 @@ def log_out_everywhere(response: Response, me: CurrentMember, db: Db) -> None:
 
 @router.put("/me/password", status_code=204)
 def change_password(
+    seat: HashingSeat,  # first: do not hold a connection while waiting for a seat
     change: PasswordChange,
     response: Response,
     me: CurrentMember,
     db: Db,
     now: Now,
-    seat: HashingSeat,
 ) -> None:
     """Set a new password, end all sessions, and start a new one for this device."""
-    right, _ = check_password(change.old_password, me.password_hash)
+    my_id, stored = me.id, me.password_hash
+    db.rollback()  # Give the connection back during the slow work.
+    right, _ = check_password(change.old_password, stored)
     if not right:
         raise WrongLoginError
-    me.password_hash = hash_password(change.new_password)
+    new_hash = hash_password(change.new_password)
+    me = get_unchanged(db, my_id, stored)
+    me.password_hash = new_hash
     db.execute(delete(LoginSession).where(LoginSession.member_id == me.id))
     start_session(db, response, me, now)

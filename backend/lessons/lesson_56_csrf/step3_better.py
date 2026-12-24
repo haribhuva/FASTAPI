@@ -19,10 +19,12 @@ class OnlyOurPages:
 
     def is_ours(self, headers: Headers) -> bool:
         origin = headers.get("origin")
-        if origin is not None:
-            our_own = urlsplit(origin).netloc == headers.get("host")
-            return our_own or origin in self.allowed_origins
-        return headers.get("sec-fetch-site", "none") in {"same-origin", "none"}
+        if origin in self.allowed_origins:
+            return True
+        site = headers.get("sec-fetch-site")
+        if site is not None:
+            return site in {"same-origin", "none"}
+        return origin is None or urlsplit(origin).netloc == headers.get("host")
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         changing = scope["type"] == "http" and scope["method"] not in ONLY_READING

@@ -94,6 +94,43 @@ def test_a_new_password_ends_all_other_sessions(asha: TestClient) -> None:
     assert asha.post("/login", json=LOGIN).status_code == 401
 
 
+def test_a_login_during_a_change_of_password_is_refused(
+    asha: TestClient,
+    new_session: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The password changes exactly while the slow check is running."""
+
+    def slow_check(password: str, stored: str | None) -> tuple[bool, None]:
+        with new_session() as session:
+            session.get_one(Member, 1).password_hash = "a new hash"
+            session.commit()
+        return True, None
+
+    monkeypatch.setattr("app.login.check_password", slow_check)
+    assert asha.post("/login", json=LOGIN).status_code == 401
+
+
+def test_capitals_do_not_matter_in_an_email_address(asha: TestClient) -> None:
+    loud = " Asha@Example.COM "
+    assert asha.post("/members", json=ASHA | {"email": loud}).status_code == 409
+    assert asha.post("/login", json=LOGIN | {"email": loud}).status_code == 200
+
+
+def test_spaces_belong_to_the_password(visitor: TestClient) -> None:
+    spaces = {"password": f"  {SECRET}  "}
+    assert visitor.post("/members", json=ASHA | spaces).status_code == 201
+    assert visitor.post("/login", json=LOGIN | spaces).status_code == 200
+    assert visitor.post("/login", json=LOGIN).status_code == 401
+
+
+def test_a_text_that_no_database_can_keep(visitor: TestClient) -> None:
+    """PostgreSQL refuses the character NUL. SQLite does not mind."""
+    strange = {"email": "a\0@example.com"}
+    assert visitor.post("/login", json=LOGIN | strange).status_code in {401, 422}
+    assert visitor.post("/members", json=ASHA | strange).status_code in {201, 422}
+
+
 def test_a_member_without_a_password_cannot_log_in(
     visitor: TestClient, new_session: sessionmaker[Session]
 ) -> None:

@@ -96,6 +96,8 @@ def test_a_forgotten_rule_is_found() -> None:
     assert ("DELETE", "/members") in open_doors(app)
 ```
 
+One hole is left: a route with `include_in_schema=False` is not in this list, so nobody checks it.
+
 Our real app reads the cookie with a normal `Cookie` parameter. So FastAPI does not know that this is security, and writes no `"security"`. `app/test_permissions.py` has a list written by hand, and it **tries** each route without a login. That is stronger: it tests what happens, and not what the documentation says.
 
 ## Quiz
