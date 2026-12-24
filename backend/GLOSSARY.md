@@ -43,7 +43,6 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
-| Database driver | The package that does the talking between Python and one kind of database. | Lesson 35 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
