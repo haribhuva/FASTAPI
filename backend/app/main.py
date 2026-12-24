@@ -26,6 +26,28 @@ class Book(NewBook):
     id: int
 
 
+class NewMember(BaseModel):
+    """What a visitor may send to join."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    name: Annotated[str, Field(min_length=1, max_length=100)]
+    email: Annotated[str, Field(min_length=3, max_length=254)]
+
+
+class StoredMember(NewMember):
+    """What the library keeps. Never send this to a visitor."""
+
+    id: int
+
+
+class PublicMember(BaseModel):
+    """What everybody may see about a member."""
+
+    id: int
+    name: str
+
+
 # Books live in memory for now, so changes are lost when the server stops.
 # Part C of the course replaces this dictionary with a database.
 BOOKS: dict[int, Book] = {
@@ -33,6 +55,8 @@ BOOKS: dict[int, Book] = {
     2: Book(id=2, title="Emma", author="Jane Austen", pages=474, copies=2),
     3: Book(id=3, title="Kim", author="Rudyard Kipling", pages=368),
 }
+
+MEMBERS: dict[int, StoredMember] = {}
 
 
 @app.get("/")
@@ -69,3 +93,20 @@ def add_book(new_book: NewBook) -> Book:
     book = Book(id=book_id, **new_book.model_dump())
     BOOKS[book_id] = book
     return book
+
+
+@app.post("/members", status_code=201, response_model=PublicMember)
+def join(new_member: NewMember) -> StoredMember:
+    """Join the library."""
+    member_id = max(MEMBERS, default=0) + 1
+    member = StoredMember(id=member_id, **new_member.model_dump())
+    MEMBERS[member_id] = member
+    return member
+
+
+@app.get("/members/{member_id}", response_model=PublicMember)
+def show_member(member_id: Annotated[int, Path(ge=1)]) -> StoredMember:
+    """Show a member's public facts."""
+    if member_id not in MEMBERS:
+        raise HTTPException(status_code=404, detail="Member not found")
+    return MEMBERS[member_id]

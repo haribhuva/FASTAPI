@@ -5,11 +5,12 @@ from collections.abc import Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import BOOKS, app
+from app.main import BOOKS, MEMBERS, app
 
 client = TestClient(app)
 
 PERSUASION = {"title": "Persuasion", "author": "Jane Austen", "pages": 249}
+ASHA = {"name": "Asha", "email": "asha@example.com"}
 
 
 @pytest.fixture(autouse=True)
@@ -17,6 +18,7 @@ def keep_the_shelves_tidy() -> Iterator[None]:
     """Put the books back after each test, so that tests cannot disturb each other."""
     before = dict(BOOKS)
     yield
+    MEMBERS.clear()
     BOOKS.clear()
     BOOKS.update(before)
 
@@ -78,3 +80,21 @@ def test_a_new_book_can_be_added_and_found() -> None:
 def test_a_bad_book_is_refused_and_not_saved(change: dict[str, object]) -> None:
     assert client.post("/books", json=PERSUASION | change).status_code == 422
     assert len(client.get("/books").json()) == 3
+
+
+def test_a_member_can_join_without_showing_their_email() -> None:
+    response = client.post("/members", json=ASHA)
+    assert response.status_code == 201
+    assert response.json() == {"id": 1, "name": "Asha"}
+    assert client.get("/members/1").json() == {"id": 1, "name": "Asha"}
+    assert MEMBERS[1].email == "asha@example.com"
+
+
+def test_a_visitor_cannot_set_facts_that_are_not_theirs() -> None:
+    response = client.post("/members", json=ASHA | {"is_librarian": True})
+    assert response.status_code == 422
+    assert MEMBERS == {}
+
+
+def test_a_missing_member_gives_404() -> None:
+    assert client.get("/members/1").status_code == 404

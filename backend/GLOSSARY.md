@@ -4,10 +4,12 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 
 | Word | Plain meaning | First used |
 |---|---|---|
+| Allow list | A list of what may pass. Everything else is refused or hidden. | Lesson 11 |
 | API | The set of requests that a program accepts from other programs. | Lesson 7 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | Body | The main data inside a request or a response. | Lesson 6 |
+| `bool` | Python's type for `True` or `False`. | Lesson 11 |
 | Branch | A separate line of saved work in Git. Changes on one branch do not alter another. | Setup |
 | Bug | A mistake in a program. | Lesson 1 |
 | Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
@@ -47,10 +49,11 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
 | Lock file | A list of the exact package versions a project uses. Ours is `uv.lock`. | Lesson 1 |
 | Log | A written record of what a program did. | Lesson 9 |
+| Mass assignment | An attack: a visitor sends extra fields, and the app saves them. | Lesson 11 |
 | Megabyte (MB) | About one million bytes. A byte is the space for one simple letter. | Lesson 5 |
 | Memory | The fast, limited space where a running program keeps its values. | Lesson 5 |
-| Merge conflict | Two branches changed the same lines, so Git asks you to choose. | Lesson 2 |
 | Merge | Joining the work of two branches. | Lesson 2 |
+| Merge conflict | Two branches changed the same lines, so Git asks you to choose. | Lesson 2 |
 | Method (HTTP) | The word that says what to do with a resource, such as `GET` or `POST`. | Lesson 7 |
 | Method (of a class) | A function that belongs to an object. | Lesson 4 |
 | Microsecond | One millionth of a second. | Lesson 3 |
@@ -75,9 +78,12 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Request | A question sent by a client. | Lesson 6 |
 | Resource | A thing that an address names, such as one book. | Lesson 7 |
 | Response | The answer sent by a server. | Lesson 6 |
+| `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |
 | REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
 | Secret | A private value, such as a password, that must never be shared or saved in Git. | Setup |
+| `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
+| Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Source code | The text that programmers write to make a program. | Setup |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Stateless | Does not remember earlier requests. | Lesson 6 |
