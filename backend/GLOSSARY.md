@@ -10,6 +10,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | ASGI | An agreement about how a Python web server and an app talk to each other. | Lesson 14 |
 | Assert | A line in a test that says "this must be true". | Lesson 3 |
 | `async def` | Makes a function that can pause while it waits. | Lesson 13 |
+| AsyncSession | A Session for `async def` code. Everything that asks the database needs `await`. | Lesson 35 |
 | Attribute | One fact that belongs to an object, such as a name. | Lesson 4 |
 | Autoflush | The Session sends your changes by itself before it asks a question. | Lesson 30 |
 | `await` | Wait for this. If it is not ready, others may have a turn. | Lesson 13 |
@@ -42,6 +43,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Coroutine | A job made by calling an `async def` function. It has not started yet. | Lesson 13 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Database | A program that keeps facts safely, finds them, and changes them one by one. | Lesson 25 |
+| Database driver | The package that does the talking between Python and one kind of database. | Lesson 35 |
 | Dataclass | A class where Python writes the starting code for you. | Lesson 4 |
 | Debug mode | A way of running that shows extra private details, to help find mistakes. | Lesson 12 |
 | Decorator | A function that takes another function or class and does something with it. Written with `@`. | Lesson 4 |
@@ -77,6 +79,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Git | A tool that keeps the history of your files. | Setup |
 | GitHub | A website that stores Git repositories. | Lesson 2 |
 | .gitignore | A list of file names that Git should ignore. | Lesson 2 |
+| Greenlet | A small helper with which SQLAlchemy can stop in the middle of normal code and wait. | Lesson 35 |
 | HEAD | Git's name for the commit you are on now. | Lesson 2 |
 | Header | A labelled fact about a request or a response. | Lesson 6 |
 | Helper thread | A second line of work beside the event loop. FastAPI runs normal `def` functions there. | Lesson 14 |

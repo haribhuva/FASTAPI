@@ -272,6 +272,8 @@ real server only for what nothing else can show, such as the crash in lesson 23.
 The tests in `app/` already tidied up after themselves, but only in one file. That fixture now lives in [app/conftest.py](../../app/conftest.py), so it works for **all** test files of the app. It says
 `@pytest.fixture(autouse=True)`: each test uses it, even without naming it.
 
+If you look into that file today, you will find something else. In lesson 31, the app moves to a database. From then on, every test gets a fresh database of its own, and there is nothing left to tidy up.
+
 ## Remember
 
 - Prepare, act, check. Work out the right answer yourself.
