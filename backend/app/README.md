@@ -21,6 +21,8 @@ books by meaning and answer questions through "Ask the Librarian".
 | [models.py](models.py) | The tables |
 | [books.py](books.py) | Everything about books |
 | [members.py](members.py) | Everything about members |
+| [loans.py](loans.py) | Lending books, and bringing them back |
+| [reviews.py](reviews.py) | What members think of books |
 | [errors.py](errors.py) | The errors and their answers |
 | [settings.py](settings.py) | The settings |
 | [add_examples.py](add_examples.py) | Puts three books on empty shelves |

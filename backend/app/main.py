@@ -2,13 +2,15 @@
 
 from fastapi import FastAPI
 
-from app import books, members
+from app import books, loans, members, reviews
 from app.errors import add_error_handlers
 
 app = FastAPI(title="Smart Library")
 add_error_handlers(app)
 app.include_router(books.router)
+app.include_router(reviews.router)
 app.include_router(members.router)
+app.include_router(loans.router)
 
 
 @app.get("/")

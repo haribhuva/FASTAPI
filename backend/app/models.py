@@ -1,12 +1,21 @@
 """The tables of the library, as Python classes."""
 
-from sqlalchemy import CheckConstraint, String
-from sqlalchemy.orm import Mapped, mapped_column
+from datetime import date
+
+from sqlalchemy import CheckConstraint, ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
 # The largest number that fits into a normal INTEGER column of PostgreSQL.
 LARGEST_ID = 2_147_483_647
+
+# Without this, SQLite may give the number of a deleted row to a new one.
+# Then a repeated "bring back loan 1" could end somebody else's loan.
+NEVER_REUSE_NUMBERS = {"sqlite_autoincrement": True}
+
+# lazy="raise": whoever needs a linked thing must load it with the question.
+# So a page can never send hundreds of hidden questions (lesson 33).
 
 
 class Book(Base):
@@ -14,18 +23,66 @@ class Book(Base):
     __table_args__ = (
         CheckConstraint("pages >= 1", name="pages_are_positive"),
         CheckConstraint("copies >= 0", name="copies_are_not_negative"),
+        NEVER_REUSE_NUMBERS,
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(200))
     author: Mapped[str] = mapped_column(String(100))
     pages: Mapped[int]
+    # Copies that stand on the shelf now. Lent copies are not counted.
     copies: Mapped[int]
+
+    # Reviews are useless without their book, so they go with it.
+    reviews: Mapped[list[Review]] = relationship(
+        back_populates="book",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        lazy="raise",
+    )
+    # Somebody has the book at home, so the database refuses to delete it.
+    loans: Mapped[list[Loan]] = relationship(
+        back_populates="book", passive_deletes="all", lazy="raise"
+    )
 
 
 class Member(Base):
     __tablename__ = "members"
+    __table_args__ = NEVER_REUSE_NUMBERS
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(254), unique=True)
+
+
+class Loan(Base):
+    """A book that a member has now. When it comes back, the row is deleted."""
+
+    __tablename__ = "loans"
+    __table_args__ = NEVER_REUSE_NUMBERS
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    book_id: Mapped[int] = mapped_column(ForeignKey("books.id"))
+    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"))
+    due_on: Mapped[date]
+
+    book: Mapped[Book] = relationship(back_populates="loans", lazy="raise")
+    member: Mapped[Member] = relationship(lazy="raise")
+
+
+class Review(Base):
+    """What a member thinks of a book. The pair is the key: one review for each."""
+
+    __tablename__ = "reviews"
+    __table_args__ = (
+        CheckConstraint("stars BETWEEN 1 AND 5", name="stars_from_1_to_5"),
+    )
+
+    book_id: Mapped[int] = mapped_column(
+        ForeignKey("books.id", ondelete="CASCADE"), primary_key=True
+    )
+    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"), primary_key=True)
+    stars: Mapped[int]
+    comment: Mapped[str] = mapped_column(String(2_000))
+
+    book: Mapped[Book] = relationship(back_populates="reviews", lazy="raise")

@@ -5,9 +5,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
 from app.database import Db
-from app.errors import BookNotFoundError
+from app.errors import BookIsLentError, BookNotFoundError
 from app.models import LARGEST_ID, Book
 from app.settings import get_settings
 
@@ -15,8 +16,8 @@ settings = get_settings()
 router = APIRouter(prefix="/books", tags=["books"])
 
 
-class NewBook(BaseModel):
-    """What a librarian must send to add a book."""
+class BookFacts(BaseModel):
+    """What a librarian may correct later. The copies change through loans."""
 
     # A misspelled field is refused, so that it cannot be lost quietly.
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -24,6 +25,11 @@ class NewBook(BaseModel):
     title: Annotated[str, Field(min_length=1, max_length=200)]
     author: Annotated[str, Field(min_length=1, max_length=100)]
     pages: Annotated[int, Field(ge=1, le=20_000)]
+
+
+class NewBook(BookFacts):
+    """What a librarian must send to add a book."""
+
     copies: Annotated[int, Field(ge=1, le=1_000)] = 1
 
 
@@ -71,8 +77,8 @@ def show_book(book: AskedBook) -> Book:
 
 
 @router.put("/{book_id}", response_model=PublicBook)
-def replace_book(book: AskedBook, new_facts: NewBook, db: Db) -> Book:
-    """Replace all the facts of one book. Its number stays the same."""
+def replace_book(book: AskedBook, new_facts: BookFacts, db: Db) -> Book:
+    """Replace all the facts of one book. Its number and its copies stay the same."""
     for name, value in new_facts.model_dump().items():
         setattr(book, name, value)
     db.commit()
@@ -86,3 +92,13 @@ def add_book(new_book: NewBook, db: Db) -> Book:
     db.add(book)
     db.commit()
     return book
+
+
+@router.delete("/{book_id}", status_code=204)
+def remove_book(book: AskedBook, db: Db) -> None:
+    """Delete a book with its reviews, but only if nobody has it."""
+    db.delete(book)
+    try:
+        db.commit()
+    except IntegrityError as error:
+        raise BookIsLentError from error

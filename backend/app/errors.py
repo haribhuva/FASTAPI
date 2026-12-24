@@ -36,6 +36,30 @@ class EmailTakenError(LibraryError):
     detail = "A member with this email address exists already"
 
 
+class LoanNotFoundError(LibraryError):
+    status_code = 404
+    code = "loan_not_found"
+    detail = "Loan not found"
+
+
+class NoCopyLeftError(LibraryError):
+    status_code = 409
+    code = "no_copy_left"
+    detail = "All copies of this book are lent"
+
+
+class BookIsLentError(LibraryError):
+    status_code = 409
+    code = "book_is_lent"
+    detail = "Somebody has this book, so it cannot be deleted"
+
+
+class AlreadyReviewedError(LibraryError):
+    status_code = 409
+    code = "already_reviewed"
+    detail = "This member has reviewed this book already"
+
+
 def answer_library_error(request: Request, error: LibraryError) -> JSONResponse:
     """Answer with the status and the code that the error carries."""
     return JSONResponse(

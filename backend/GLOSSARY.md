@@ -21,6 +21,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Bug | A mistake in a program. | Lesson 1 |
 | Byte | A small number, from 0 to 255. Networks and files carry bytes. | Lesson 6 |
 | Call | Using a function. | Lesson 3 |
+| Cartesian product | Every row of one list next to every row of another. | Lesson 33 |
+| Cascade | Passing an action, such as deleting, on from a parent to its children. | Lesson 32 |
 | Circular import | Two files need each other, so Python cannot finish reading either of them. | Lesson 18 |
 | Class | A description of what every object of one kind has. The blank form. | Lesson 4 |
 | Client | The side that asks. | Lesson 6 |
@@ -53,6 +55,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Dictionary (`dict`) | Values with labels. You use the label to get the value. | Lesson 3 |
 | DNS | The system that turns a name into an IP address. | Lesson 6 |
 | Driver | The package that talks to one kind of database. | Lesson 27 |
+| Eager loading | Fetching linked things in advance, with the first question. | Lesson 33 |
 | Engine | SQLAlchemy's entrance to a database. It knows the address, and owns the pool. | Lesson 27 |
 | .env file | A file that holds private settings, such as passwords. It is never saved in Git. | Setup |
 | Environment variable | A named piece of text that a program receives when it starts. | Lesson 12 |
@@ -87,6 +90,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Join | Putting rows of several tables together, for one question. | Lesson 26 |
 | JSON | A strict way to write data as text, which every language can read. | Lesson 7 |
 | Key | The label you use to find a value in a dictionary. | Lesson 3 |
+| Lazy loading | Fetching a linked thing only when somebody touches it. | Lesson 33 |
 | Leak | Something is taken and never given back, or private facts get out. | Lesson 16 |
 | Lifespan | The time from the start of an app to its stop. | Lesson 18 |
 | List | Several values in order. | Lesson 3 |
@@ -111,12 +115,14 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Multipart form data | The format in which a browser sends files. | Lesson 21 |
 | Mutable | Can be changed after it is made. A list is mutable. | Lesson 4 |
 | Mutation testing | Damaging the code on purpose, to see whether a test notices. | Lesson 24 |
+| N+1 problem | One question for a list, and then one more for each of its entries. | Lesson 33 |
 | Network | A group of connected computers. The internet joins networks all over the world. | Lesson 6 |
 | Normalisation | Planning tables so that each fact stands in only one place. | Lesson 26 |
 | `NULL` | SQL's word for "no value". | Lesson 25 |
 | Object | One real thing made from a class. The filled-in form. | Lesson 4 |
 | OpenAPI | A standard way to describe an API. FastAPI writes it from your code. | Lesson 8 |
 | ORM | Object-relational mapper. It turns rows into objects, and changes of objects into SQL. | Lesson 28 |
+| Orphan | A child that was taken out of its parent's list. | Lesson 32 |
 | Package | Code written by other people that your project can use. | Setup |
 | Parameter | The name a function uses for something it is given. | Lesson 3 |
 | Parametrized test | One test that runs several times, each time with other values. | Lesson 24 |
@@ -156,6 +162,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `sessionmaker` | A factory that makes a fresh Session for each job. | Lesson 28 |
 | Set (`set`) | A group of values with no order and no repeats. | Lesson 11 |
 | Setting | A value that may differ between computers, kept outside the code. | Lesson 12 |
+| Soft delete | Marking a row as removed, and not deleting it. | Lesson 32 |
 | Source code | The text that programmers write to make a program. | Setup |
 | SQL | The language for speaking to a relational database. You say what you want, not how to get it. | Lesson 25 |
 | SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
