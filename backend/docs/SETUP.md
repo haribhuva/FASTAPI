@@ -1,7 +1,8 @@
 # Setup guide
 
 This guide gets your computer ready for the course. On this computer the setup is
-already done, so you only need **Check that it works**. Keep the rest for a new
+already done, so you only need **Open the project** and
+**Check that it works**. Keep the rest for a new
 computer, or for when something breaks.
 
 New words are explained in the [glossary](../GLOSSARY.md).
@@ -11,7 +12,8 @@ New words are explained in the [glossary](../GLOSSARY.md).
 1. Open the `backend` folder in VS Code.
 2. Open the terminal from the menu: **Terminal → New Terminal**.
 3. Type `pwd` and press Enter. It shows the folder you are in. The answer should end
-   with `/backend`.
+   with `/backend`. If it does not, choose **File → Open Folder**, pick `backend`, and open
+   a new terminal.
 
 Every command in this course is typed from this folder.
 
@@ -56,7 +58,7 @@ git clone --depth 1 --branch rel_2_1_10 https://github.com/sqlalchemy/sqlalchemy
 
 `--depth 1` skips the old history, so the download is much smaller.
 
-You do not need Docker or a database server yet. They arrive in lesson 36.
+Ignore Docker and databases for now. They arrive in lesson 36.
 
 ## What each file is for
 
@@ -75,17 +77,18 @@ You do not need Docker or a database server yet. They arrive in lesson 36.
 
 ## Save your work in Git
 
-Our work is on a branch called `course`. Save only files you name:
+Do not type these yet. Lesson 2 explains them. They are here so that you can find them
+later. The file name is only an example.
 
 ```bash
 git status
-git add lessons/lesson_01_example/README.md
+git add lessons/lesson_01_toolbox/README.md
 git diff --cached --stat
 git commit -m "Describe what changed"
 ```
 
 The third command shows exactly what you are about to save. Avoid `git add .` here,
-because it can pick up files you did not mean to save. Lesson 2 explains all of this.
+because it can pick up files you did not mean to save.
 
 ## If something goes wrong
 
@@ -93,5 +96,5 @@ because it can pick up files you did not mean to save. Lesson 2 explains all of 
 |---|---|
 | `uv: command not found` | Install uv, then open a new terminal |
 | `No module named ...` | Start the command with `uv run`. If it still fails, run `uv sync` |
-| `No such file or directory` | Run `pwd` and check that you are in `backend` |
+| `No such file or directory` | Run `pwd`. If you are not in `backend`, open that folder in VS Code and open a new terminal |
 | Something else | Read the **last** line first. It usually names the problem |

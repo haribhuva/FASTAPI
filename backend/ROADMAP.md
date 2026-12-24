@@ -14,7 +14,7 @@
 
 | Status | # | Title | After it, you can | Needs | Type |
 |---|---|---|---|---|---|
-| ⬜ | 1 | Your toolbox: uv, packages, error messages | Run a project and find the cause of an error | – | core |
+| ✅ | 1 | Your toolbox: uv, packages, error messages | Run a project and find the cause of an error | – | core |
 | ⬜ | 2 | Git basics | Save, compare and undo work safely | 1 | core |
 | ⬜ | 3 | Functions, type hints, exceptions, first test | Write a small function and prove it works | 1 | core |
 | ⬜ | 4 | Classes and decorators | Explain what `@something` does | 3 | core |
