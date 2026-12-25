@@ -40,7 +40,7 @@ def fill(engine: Engine, copies: int = 1) -> None:
 
 def all_at_once(engine: Engine, lend: Lend, members: int) -> int:
     """All members want book 1 at the same moment. Return how many heard "yes"."""
-    start = Barrier(members)
+    start = Barrier(members, timeout=30)  # if one visitor fails, nobody waits for ever
 
     def visit(member_id: int) -> bool:
         with Session(engine) as session:
