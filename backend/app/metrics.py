@@ -21,6 +21,15 @@ cache_answers = Counter(
     "library_cache_answers_total", "Was the answer in the cache?", ["result"]
 )
 
+ai_seconds = Histogram(
+    "library_ai_seconds",
+    "How long the model needed for a whole answer",
+    buckets=(0.1, 0.5, 1, 2, 5, 10, 20, 40, 80),
+)
+ai_tokens = Counter("library_ai_tokens_total", "Tokens in and out", ["direction"])
+# If "nothing_found" or "no_source" grows, the answers get worse (lesson 99).
+ai_answers = Counter("library_ai_answers_total", "How questions ended", ["result"])
+
 
 def note_visit(scope: Scope, status: int, seconds: float) -> None:
     """Count one visit. Every label has only a few possible values.

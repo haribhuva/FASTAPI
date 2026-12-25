@@ -3,7 +3,20 @@
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, false, func
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import (
+    DDL,
+    JSON,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    String,
+    Text,
+    UniqueConstraint,
+    event,
+    false,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -14,6 +27,16 @@ LARGEST_ID = 2_147_483_647
 # Without this, SQLite may give the number of a deleted row to a new one.
 # Then a repeated "bring back loan 1" could end somebody else's loan.
 NEVER_REUSE_NUMBERS = {"sqlite_autoincrement": True}
+
+# So many numbers describe one text (lesson 90). SQLite has no vectors, only JSON.
+NUMBERS = 384
+Meaning = Vector(NUMBERS).with_variant(JSON(), "sqlite")
+# The migration does the same. This line is for tests, which make tables without it.
+event.listen(
+    Base.metadata,
+    "before_create",
+    DDL("CREATE EXTENSION IF NOT EXISTS vector").execute_if(dialect="postgresql"),
+)
 
 # lazy="raise": whoever needs a linked thing must load it with the question.
 # So a page can never send hundreds of hidden questions (lesson 33).
@@ -33,6 +56,11 @@ class Book(Base):
     pages: Mapped[int]
     # Copies that stand on the shelf now. Lent copies are not counted.
     copies: Mapped[int]
+    # What the book is about. It may be long, so lists of books do not load it:
+    # whoever needs it must ask for it (undefer).
+    about: Mapped[str] = mapped_column(
+        Text, server_default="", deferred=True, deferred_raiseload=True
+    )
 
     # Reviews are useless without their book, so they go with it.
     reviews: Mapped[list[Review]] = relationship(
@@ -138,3 +166,48 @@ class Job(Base):
     tries: Mapped[int]
     # Not before this time. Also: until then, a worker has borrowed the job.
     run_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class Passage(Base):
+    """A piece of what we know about a book, with numbers for its meaning."""
+
+    __tablename__ = "passages"
+    __table_args__ = (
+        UniqueConstraint("book_id", "made_by", "place"),
+        NEVER_REUSE_NUMBERS,
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    book_id: Mapped[int] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"))
+    # Numbers of two different embedders must never be compared (lesson 90).
+    made_by: Mapped[str] = mapped_column(String(100))
+    place: Mapped[int]
+    text: Mapped[str] = mapped_column(Text)
+    meaning: Mapped[Any] = mapped_column(Meaning)
+
+    book: Mapped[Book] = relationship(lazy="raise")
+
+
+class ReviewSummary(Base):
+    """What readers think, in a few words. An AI wrote it from the reviews."""
+
+    __tablename__ = "review_summaries"
+
+    book_id: Mapped[int] = mapped_column(
+        ForeignKey("books.id", ondelete="CASCADE"), primary_key=True
+    )
+    # How many reviews there were at that time.
+    reviews: Mapped[int]
+    facts: Mapped[dict[str, Any]] = mapped_column(JSON)
+
+
+class AiSpending(Base):
+    """What the AI has cost on one day. The member 0 stands for all together."""
+
+    __tablename__ = "ai_spending"
+
+    day: Mapped[date] = mapped_column(primary_key=True)
+    # No foreign key, because there is no member 0.
+    member_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
+    # In millionths of a dollar. Whole numbers, because money must not be rounded.
+    millionths: Mapped[int]

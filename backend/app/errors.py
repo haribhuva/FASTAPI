@@ -131,6 +131,36 @@ class AlreadyReviewedError(LibraryError):
     detail = "This member has reviewed this book already"
 
 
+class AiNotReadyError(LibraryError):
+    """The text says why. It is for our log, and never for the visitor."""
+
+    status_code = 503
+    code = "ai_not_ready"
+    detail = "The assistant cannot answer at the moment. The library is open as usual"
+    headers = {"Retry-After": "10"}
+
+
+class AiAnswerUnusableError(LibraryError):
+    status_code = 502
+    code = "ai_answer_unusable"
+    detail = "The assistant gave no usable answer. Please ask in other words"
+
+
+class BudgetSpentError(LibraryError):
+    status_code = 429
+    code = "ai_budget_spent"
+    detail = "No more questions to the assistant today. Please come back tomorrow"
+
+    def __init__(self, wait: float) -> None:
+        self.headers = {"Retry-After": str(math.ceil(wait))}
+
+
+class NoSummaryError(LibraryError):
+    status_code = 404
+    code = "no_summary"
+    detail = "There is no summary of the reviews yet"
+
+
 def answer_library_error(request: Request, error: LibraryError) -> JSONResponse:
     """Answer with the status and the code that the error carries."""
     return JSONResponse(

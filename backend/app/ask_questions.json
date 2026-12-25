@@ -1,0 +1,34 @@
+{
+  "books": [
+    {"title": "Moby-Dick", "author": "Herman Melville", "about": "Captain Ahab has lost a leg to a white whale. He sails across the oceans to kill it. The sailor Ishmael tells the story, and he alone survives when the ship sinks. In between, the reader learns how whales were hunted, and how oil was made from them."},
+    {"title": "Treasure Island", "author": "Robert Louis Stevenson", "about": "Young Jim Hawkins finds a map in the chest of an old sailor. A ship sets out to find the gold. The cook, Long John Silver, is secretly the leader of the pirates."},
+    {"title": "The Time Machine", "author": "H. G. Wells", "about": "An inventor travels to the year 802701. There he meets the gentle Eloi and the dark Morlocks, who live under the ground. His machine is stolen, and he must get it back."},
+    {"title": "The War of the Worlds", "author": "H. G. Wells", "about": "Creatures from Mars land near London. Their tall machines burn whole towns with a heat ray. No army can stop them. In the end, small bacteria kill them."},
+    {"title": "The Hound of the Baskervilles", "author": "Arthur Conan Doyle", "about": "Sherlock Holmes and Doctor Watson look into the death of Sir Charles. The family fears a ghostly dog on the moor. The detective finds that a neighbour, Stapleton, is the murderer. He painted a real dog with phosphorus."},
+    {"title": "Dracula", "author": "Bram Stoker", "about": "A young lawyer travels to a castle in Transylvania. His host, the Count, is a vampire who wants to move to England. Professor Van Helsing knows how to fight him: with garlic and a wooden stake."},
+    {"title": "Frankenstein", "author": "Mary Shelley", "about": "The student Victor Frankenstein makes a living creature out of dead bodies. He is horrified and runs away. The lonely creature asks him for a wife, and takes revenge when he refuses."},
+    {"title": "Pride and Prejudice", "author": "Jane Austen", "about": "Elizabeth Bennet has four sisters, and her mother wants to find a husband for each of them. The rich Mr Darcy seems proud and cold. Elizabeth refuses his first proposal, and later changes her mind."},
+    {"title": "The Secret Garden", "author": "Frances Hodgson Burnett", "about": "Mary is an orphan and comes from India to a lonely house in Yorkshire. She finds the key to a locked garden. While she cares for the plants, she and her sick cousin Colin grow strong and happy."},
+    {"title": "The Jungle Book", "author": "Rudyard Kipling", "about": "The boy Mowgli grows up with wolves in India. The bear Baloo teaches him the law of the jungle. The tiger Shere Khan wants to kill him."},
+    {"title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "about": "Alice follows a white rabbit down a hole. She drinks from a bottle and becomes very small. At the end, the Queen of Hearts wants to cut off her head."},
+    {"title": "The Book of Household Management", "author": "Isabella Beeton", "about": "More than 900 recipes for soup, meat, bread and puddings. It also tells how to lead a house with servants, and what to do when a child is ill."}
+  ],
+  "questions": [
+    {"question": "Which captain hunts a white whale?", "book": "Moby-Dick"},
+    {"question": "Is there a story with pirates and gold?", "book": "Treasure Island"},
+    {"question": "Who was the murderer in the story with the dog on the moor?", "book": "The Hound of the Baskervilles"},
+    {"question": "How can one fight a vampire?", "book": "Dracula"},
+    {"question": "What killed the creatures from Mars?", "book": "The War of the Worlds"},
+    {"question": "Who teaches Mowgli the law of the jungle?", "book": "The Jungle Book"},
+    {"question": "What does the orphan find in Yorkshire?", "book": "The Secret Garden"},
+    {"question": "Why does Alice become so small?", "book": "Alice's Adventures in Wonderland"},
+    {"question": "Do you have soup recipes?", "book": "The Book of Household Management"},
+    {"question": "Which family has five daughters who should marry?", "book": "Pride and Prejudice"},
+    {"question": "I would like to read about a journey into the far future.", "book": "The Time Machine"},
+    {"question": "A scientist creates a monster. Which book is it?", "book": "Frankenstein"},
+    {"question": "How do I repair the brakes of my car?", "book": null},
+    {"question": "What is the capital of Peru?", "book": null},
+    {"question": "Which taxes must a company pay?", "book": null},
+    {"question": "Explain the offside rule in football.", "book": null}
+  ]
+}

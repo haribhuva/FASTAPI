@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
-from app import books, health, loans, login, members, reviews
+from app import ask, assistant, books, health, loans, login, members, reviews
 from app.browser_rules import OnlyOurPages, SafeHeaders, safe_headers
 from app.cache import common_memory
 from app.errors import add_error_handlers
@@ -59,6 +59,8 @@ app.include_router(books.router)
 app.include_router(reviews.router)
 app.include_router(members.router)
 app.include_router(loans.router)
+app.include_router(ask.router)
+app.include_router(assistant.router)
 app.include_router(health.router)
 
 

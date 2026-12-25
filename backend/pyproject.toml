@@ -6,9 +6,11 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
     "aiosqlite==0.22.1",
     "alembic==1.20.1",
+    "anthropic==2.25.0",
     "cryptography==51.0.1",
     "fastapi==0.168.4",
     "greenlet==3.5.6",
+    "pgvector==0.5.1",
     "prometheus-client==0.27.0",
     "psycopg[binary]==3.3.11",
     "pwdlib[argon2]==0.4.2",
@@ -48,8 +50,13 @@ select = ["E", "F", "I", "UP", "B", "ANN"]
 "migrations/versions/*" = ["F401"]
 
 [dependency-groups]
+ai = [
+    "fastembed==0.10.0",
+]
 dev = [
     "httpx2==2.18.2",
+    "mcp==2.4.1",
+    "numpy==2.5.5",
     "opentelemetry-sdk==1.46.2",
     "pytest==9.2.0",
     "ruff==0.17.8",

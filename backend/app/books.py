@@ -6,12 +6,16 @@ from fastapi import APIRouter, Depends, Path, Query, Response
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import undefer
 
 from app.cache import AppCache
 from app.database import Db
 from app.errors import BookIsLentError, BookNotFoundError
+from app.jobs import add_job
 from app.login import Librarian
+from app.meaning import AppEmbedder
 from app.models import LARGEST_ID, Book, Review
+from app.passages import nearest
 from app.settings import get_settings
 
 settings = get_settings()
@@ -27,6 +31,8 @@ class BookFacts(BaseModel):
     title: Annotated[str, Field(min_length=1, max_length=200)]
     author: Annotated[str, Field(min_length=1, max_length=100)]
     pages: Annotated[int, Field(ge=1, le=20_000)]
+    # What the book is about. "Ask the Librarian" reads it (lesson 92).
+    about: Annotated[str, Field(max_length=10_000)] = ""
 
 
 class NewBook(BookFacts):
@@ -45,6 +51,12 @@ class PublicBook(BaseModel):
     author: str
     pages: int
     copies: int
+
+
+class BookPage(PublicBook):
+    """One book with everything. In a list, the texts would be too long."""
+
+    about: str
 
 
 class BestBook(BaseModel):
@@ -69,7 +81,7 @@ ENOUGH_REVIEWS = 3
 
 def get_book(book_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db) -> Book:
     """Find the book named in the path, or answer 404."""
-    book = db.get(Book, book_id)
+    book = db.get(Book, book_id, options=[undefer(Book.about)])
     if book is None:
         raise BookNotFoundError
     return book
@@ -124,13 +136,44 @@ def list_best_books(response: Response, db: Db, cache: AppCache) -> list[BestBoo
     return cache.get_or_make(BEST_BOOKS, BEST_BOOKS_SECONDS, BEST_BOOKS_KIND, ask)
 
 
-@router.get("/{book_id}", response_model=PublicBook)
+class SimilarBook(BaseModel):
+    """A book that fits a description. 1 would be exactly the same meaning."""
+
+    id: int
+    title: str
+    author: str
+    similarity: float
+
+
+@router.get("/by-meaning", response_model=list[SimilarBook])
+def find_by_meaning(
+    text: Annotated[str, Query(min_length=3, max_length=300)],
+    db: Db,
+    embedder: AppEmbedder,
+) -> list[SimilarBook]:
+    """Find books about something, even if their titles do not say it (lesson 90)."""
+    # The slow part comes first. Until now, the session has no connection.
+    meaning = embedder.question(text)
+    best: dict[int, SimilarBook] = {}
+    # A book may have several passages. Only its best one counts.
+    for found in nearest(db, embedder, meaning, most=50):
+        book = SimilarBook(
+            id=found.book_id,
+            title=found.title,
+            author=found.author,
+            similarity=round(found.similarity, 3),
+        )
+        best.setdefault(found.book_id, book)
+    return list(best.values())[:10]
+
+
+@router.get("/{book_id}", response_model=BookPage)
 def show_book(book: AskedBook) -> Book:
     """Show one book."""
     return book
 
 
-@router.put("/{book_id}", response_model=PublicBook)
+@router.put("/{book_id}", response_model=BookPage)
 def replace_book(
     librarian: Librarian,
     book: AskedBook,
@@ -141,16 +184,20 @@ def replace_book(
     """Replace all the facts of one book. Its number and its copies stay the same."""
     for name, value in new_facts.model_dump().items():
         setattr(book, name, value)
+    # A worker makes its passages new, so that it is found by its new text.
+    add_job(db, "read_book", {"book_id": book.id})
     db.commit()
     cache.forget(BEST_BOOKS)
     return book
 
 
-@router.post("", status_code=201, response_model=PublicBook)
+@router.post("", status_code=201, response_model=BookPage)
 def add_book(librarian: Librarian, new_book: NewBook, db: Db) -> Book:
     """Add a book. The database chooses its number."""
     book = Book(**new_book.model_dump())
     db.add(book)
+    db.flush()  # now it has its number
+    add_job(db, "read_book", {"book_id": book.id})
     db.commit()
     return book
 

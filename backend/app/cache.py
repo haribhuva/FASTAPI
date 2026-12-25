@@ -75,6 +75,16 @@ class Cache:
             )
             return answer
 
+    def get[T](self, key: str, kind: TypeAdapter[T]) -> T | None:
+        """The remembered answer, or None."""
+        found = self.try_redis(lambda redis: redis.get(self.prefix + key))
+        return None if found is None else kind.validate_json(found)
+
+    def put[T](self, key: str, seconds: int, kind: TypeAdapter[T], answer: T) -> None:
+        """For keys that come from visitors. get_or_make would keep a lock for each."""
+        value = kind.dump_json(answer)
+        self.try_redis(lambda redis: redis.set(self.prefix + key, value, seconds))
+
     def forget(self, key: str) -> None:
         """Call this after the commit. Before it, others would save the old answer.
 

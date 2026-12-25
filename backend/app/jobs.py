@@ -11,6 +11,8 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.models import Job, Member
+from app.passages import read_book
+from app.summaries import sum_up_reviews
 
 logger = logging.getLogger("library.jobs")
 
@@ -63,7 +65,11 @@ def write_loan_letter(db: Session, facts: Facts) -> None:
     logger.info("letter for member=%s, due on %s", member.id, facts["due_on"])
 
 
-KINDS: dict[str, Callable[[Session, Facts], None]] = {"loan_letter": write_loan_letter}
+KINDS: dict[str, Callable[[Session, Facts], None]] = {
+    "loan_letter": write_loan_letter,
+    "read_book": read_book,
+    "sum_up_reviews": sum_up_reviews,
+}
 
 
 def pause_after(tries: int) -> timedelta:

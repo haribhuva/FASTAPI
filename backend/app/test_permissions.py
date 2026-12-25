@@ -18,8 +18,10 @@ EVERYBODY = {
     ("GET", "/health/ready"),
     ("GET", "/books"),
     ("GET", "/books/best"),
+    ("GET", "/books/by-meaning"),
     ("GET", "/books/{book_id}"),
     ("GET", "/books/{book_id}/reviews"),
+    ("GET", "/books/{book_id}/reviews/summary"),
     ("POST", "/members"),
     ("POST", "/login"),
     ("POST", "/logout"),
@@ -31,6 +33,10 @@ MEMBERS = {
     ("POST", "/books/{book_id}/reviews"),
     ("GET", "/loans"),
     ("POST", "/loans"),
+    ("POST", "/ask"),
+    ("POST", "/ask/stream"),
+    ("POST", "/assistant"),
+    ("GET", "/me/ai-budget"),
 }
 LIBRARIANS = {
     ("POST", "/books"),

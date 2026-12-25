@@ -44,6 +44,17 @@ class Settings(BaseSettings):
     metrics_port: Annotated[int, Field(ge=0, le=65_535)] = 0
     metrics_address: str = "127.0.0.1"
 
+    # Who writes the answers of "Ask the Librarian" (lesson 87). "fake" costs nothing
+    # and needs no key. "claude" is real: it needs a key, and every answer costs money.
+    ai_provider: Literal["fake", "claude"] = "fake"
+    ai_model: str = "claude-opus-5-6"
+    ai_key: SecretStr = SecretStr("")
+    # Who turns texts into numbers (lesson 90). "local" is a small real model.
+    ai_meaning: Literal["fake", "local"] = "fake"
+    # What one member, and all together, may spend in a day, in US cents (lesson 96).
+    ai_cents_per_member: Annotated[int, Field(ge=0)] = 50
+    ai_cents_for_all: Annotated[int, Field(ge=0)] = 500
+
     # The name of the website. Only Compose and the proxy need it (lesson 79). It stands
     # here because an unknown name in .env stops the app, to protect us from typos.
     domain: str = "localhost"

@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 15
     services:
       database:
-        image: postgres:16.16
+        image: pgvector/pgvector:1.0.0-pg16-trixie
         env:
           POSTGRES_USER: library
           POSTGRES_PASSWORD: only-for-this-test
@@ -55,6 +55,8 @@ jobs:
       # Is there a change in the models without a migration?
       - run: uv run alembic check
       - run: uv run pytest app
+      # Are the answers of the assistant still good? With the pretend model (lesson 99).
+      - run: uv run python -m app.check_answers
 
   image:
     needs: test

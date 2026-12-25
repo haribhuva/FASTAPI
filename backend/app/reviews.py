@@ -10,10 +10,12 @@ from sqlalchemy.exc import IntegrityError
 from app.books import BEST_BOOKS, AskedBook
 from app.cache import AppCache
 from app.database import Db
-from app.errors import AlreadyReviewedError
+from app.errors import AlreadyReviewedError, NoSummaryError
+from app.jobs import add_job
 from app.login import CurrentMember
-from app.models import Review
+from app.models import Review, ReviewSummary
 from app.settings import get_settings
+from app.summaries import WhatReadersThink
 
 settings = get_settings()
 router = APIRouter(prefix="/books/{book_id}/reviews", tags=["reviews"])
@@ -61,9 +63,26 @@ def add_review(
     # The session says who is writing. A visitor cannot write in another name.
     review = Review(book_id=book.id, member_id=me.id, **new_review.model_dump())
     db.add(review)
+    # The worker decides whether it is time for a new summary (lesson 96).
+    add_job(db, "sum_up_reviews", {"book_id": book.id})
     try:
         db.commit()
     except IntegrityError as error:
         raise AlreadyReviewedError from error
     cache.forget(BEST_BOOKS)
     return review
+
+
+class PublicSummary(WhatReadersThink):
+    """The page should say that an AI wrote this."""
+
+    reviews: int
+
+
+@router.get("/summary", response_model=PublicSummary)
+def show_summary(book: AskedBook, db: Db) -> PublicSummary:
+    """What readers think, in a few words. It is ready, so nobody waits for the AI."""
+    summary = db.get(ReviewSummary, book.id)
+    if summary is None:
+        raise NoSummaryError
+    return PublicSummary(reviews=summary.reviews, **summary.facts)

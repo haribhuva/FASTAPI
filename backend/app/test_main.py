@@ -61,7 +61,7 @@ def test_a_new_book_can_be_added_and_found(client: TestClient) -> None:
     response = client.post("/books", json=PERSUASION)
     assert response.status_code == 201
     book = response.json()
-    assert book == PERSUASION | {"id": 4, "copies": 1}
+    assert book == PERSUASION | {"id": 4, "copies": 1, "about": ""}
     assert client.get("/books/4").json() == book
 
 

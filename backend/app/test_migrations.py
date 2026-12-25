@@ -40,6 +40,9 @@ def test_every_foreign_key_has_an_index(engine: Engine) -> None:
         first_columns = {
             index["column_names"][0] for index in look.get_indexes(table.name)
         }
+        first_columns |= {
+            rule["column_names"][0] for rule in look.get_unique_constraints(table.name)
+        }
         first_columns.add(look.get_pk_constraint(table.name)["constrained_columns"][0])
         for link in look.get_foreign_keys(table.name):
             assert link["constrained_columns"][0] in first_columns

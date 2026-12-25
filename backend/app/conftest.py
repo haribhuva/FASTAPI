@@ -13,10 +13,15 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app import passwords
 from app.add_examples import add_examples
+from app.ask import load_ai
 from app.cache import Cache, open_cache
 from app.database import Base, make_engine, open_database
+from app.fake_llm import FakeModel
+from app.jobs import work_once
+from app.llm import CarefulModel, get_model
 from app.login import get_current_member, guard
 from app.main import app, buckets
+from app.meaning import FakeEmbedder, get_embedder
 from app.models import Member
 from app.practice_database import practice_database
 from app.security_log import security_log
@@ -64,6 +69,10 @@ def visitor(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     app.dependency_overrides[open_database] = lambda: new_session
     # Without a cache. test_cache.py gives the app a real one.
     app.dependency_overrides[open_cache] = lambda: Cache(None)
+    # Never the real ones, whatever the settings say. A test must not cost money.
+    use_model(FakeModel())
+    app.dependency_overrides[get_embedder] = FakeEmbedder
+    app.dependency_overrides[load_ai] = lambda: None
     buckets.forget()
     guard.forget()
     security_log.forget()
@@ -71,6 +80,19 @@ def visitor(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     with TestClient(app, base_url="https://localhost") as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+def use_model(model: FakeModel) -> CarefulModel:
+    """From now on, this model answers."""
+    careful = CarefulModel(model)
+    app.dependency_overrides[get_model] = lambda: careful
+    return careful
+
+
+def do_all_jobs(new_session: sessionmaker[Session]) -> None:
+    """What the worker would do."""
+    while work_once(new_session):
+        pass
 
 
 def act_as(member: Member) -> None:

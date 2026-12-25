@@ -9,12 +9,18 @@ x-app-settings: &app-settings
   LIBRARY_REDIS_URL: redis://cache:6379/0
   LIBRARY_LOG_FORMAT: json
   LIBRARY_METRICS_PORT: 9100
+  # The AI (lessons 87 to 96). "fake" is free. The key comes from .env, too.
+  LIBRARY_AI_PROVIDER: ${LIBRARY_AI_PROVIDER:-fake}
+  LIBRARY_AI_KEY: ${LIBRARY_AI_KEY:-}
+  LIBRARY_AI_CENTS_PER_MEMBER: ${LIBRARY_AI_CENTS_PER_MEMBER:-50}
+  LIBRARY_AI_CENTS_FOR_ALL: ${LIBRARY_AI_CENTS_FOR_ALL:-500}
   # Reachable from the other boxes, but not from outside: the port is not published.
   LIBRARY_METRICS_ADDRESS: 0.0.0.0
 
 services:
   database:
-    image: postgres:16.16
+    # PostgreSQL 16 together with pgvector, for the search by meaning (lesson 90).
+    image: pgvector/pgvector:1.0.0-pg16-trixie
     # Count each kind of question, and add up its time (lesson 47).
     command: postgres -c shared_preload_libraries=pg_stat_statements
     environment:

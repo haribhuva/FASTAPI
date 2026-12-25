@@ -29,12 +29,19 @@ Three more things can run beside the app, and it also works without them:
 - **The worker** (lesson 83) does jobs, such as letters after a loan: `uv run python -m app.worker`. Without it, the jobs wait in the table `jobs`.
 - **The metrics** (lesson 77) are on their own port, if you set `LIBRARY_METRICS_PORT`.
 
+**Ask the Librarian** (lessons 84 to 99) works at once, with a pretend model that is free and needs no key. Two things to know:
+
+- Before the first question, read the books: `uv run python -m app.read_books`. After that, the worker does it for each new or changed book.
+- To use a real model, set `LIBRARY_AI_PROVIDER=claude` and `LIBRARY_AI_KEY` in `.env`. **Then each question costs money.** The daily limits stand in `.env`, too. We had no key while writing this course, so this part was tested only against a pretend service.
+
+Since lesson 90, `compose.yaml` uses another image: PostgreSQL 16 with pgvector. Your data stays. Run `docker compose up --detach --wait`, and then `uv run alembic upgrade head`.
+
 To see whether the app is well, open http://127.0.0.1:8000/health/ready. How to run everything in Docker, with HTTPS in front, stands in lessons 78 and 79.
 
 Run its tests with `uv run pytest app`, and with `TEST_ON=postgres` in front to use PostgreSQL.
 
-By the end it will manage books, members, loans and reviews. It will also search
-books by meaning and answer questions through "Ask the Librarian".
+It manages books, members, loans and reviews. It also searches books by meaning, and
+answers questions through "Ask the Librarian".
 
 | File | What it holds |
 |---|---|
@@ -59,6 +66,19 @@ books by meaning and answer questions through "Ask the Librarian".
 | [metrics.py](metrics.py) | Numbers about all visits, for Prometheus |
 | [jobs.py](jobs.py) | Work for later, written down in the database |
 | [worker.py](worker.py) | A program of its own that does these jobs |
+| [llm.py](llm.py) | Asks a language model, with a time limit, a fuse and prices |
+| [fake_llm.py](fake_llm.py) | The pretend model: free, always the same, and gullible on purpose |
+| [pretend_claude.py](pretend_claude.py) | A small server that behaves like the service of Claude, for tests |
+| [meaning.py](meaning.py) | Turns texts into embeddings: a fake one and a real one |
+| [passages.py](passages.py) | Cuts texts into passages, and finds the nearest |
+| [read_books.py](read_books.py) | Makes the passages of all books |
+| [ask.py](ask.py) | "Ask the Librarian": answers with sources |
+| [assistant.py](assistant.py) | An assistant with three tools. It changes nothing |
+| [summaries.py](summaries.py) | What readers think of a book, summed up by the worker |
+| [ai_budget.py](ai_budget.py) | How much money the AI may spend in a day |
+| [ai_text.py](ai_text.py) | Puts foreign texts into boxes, and removes links from answers |
+| [once.py](once.py) | Makes a thing only once, also with many threads |
+| [check_answers.py](check_answers.py) | An exam for the assistant, with [ask_questions.json](ask_questions.json) |
 | [slow_questions.py](slow_questions.py) | A log line for each slow question to the database |
 | [settings.py](settings.py) | The settings |
 | [add_examples.py](add_examples.py) | Puts three books on empty shelves |
