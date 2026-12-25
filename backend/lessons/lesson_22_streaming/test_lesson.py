@@ -53,7 +53,8 @@ def test_both_catalogues_are_the_same() -> None:
 
 
 def test_everybody_hears_and_a_leaving_visitor_is_forgotten() -> None:
-    with better.websocket_connect("/desk") as first:
+    # Inside "with", both visitors share one event loop, as on a real server.
+    with better, better.websocket_connect("/desk") as first:
         with better.websocket_connect("/desk") as second:
             second.send_text("hello")
             assert first.receive_text() == second.receive_text() == "hello"
