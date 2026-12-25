@@ -157,20 +157,20 @@ See the [instructions](lessons/checkpoint_d/README.md).
 
 | Status | # | Title | After it, you can | Needs | Type |
 |---|---|---|---|---|---|
-| ⬜ | 70 | Latency, throughput, p95/p99 | Describe speed honestly | 19 | core |
-| ⬜ | 71 | Profiling and load testing | Find the real bottleneck | 70 | core |
-| ⬜ | 72 | Redis caching and invalidation | Serve repeat reads faster without stale data | 36, 71 | core |
-| ⬜ | 73 | Cache stampede and HTTP caching | Survive a popular cache entry expiring | 72 | optional |
-| ⬜ | 74 | Timeouts, retries, backoff, jitter | Handle a slow service politely | 13, 40 | core |
-| ⬜ | 75 | Circuit breakers, graceful shutdown | Stop one failure spreading | 18, 74 | core |
-| ⬜ | 76 | Structured logs and health checks | See whether the app is well | 67 | core |
-| ⬜ | 77 | Metrics and traces | Follow a slow request step by step | 70, 76 | core |
-| ⬜ | 78 | Docker images and workers | Package the app and choose a worker count | 36, 46 | core |
-| ⬜ | 79 | Reverse proxy and HTTPS | Put a safe front door on the app | 62, 78 | core |
-| ⬜ | 80 | CI/CD and zero-downtime deployment | Release automatically without an outage | 43, 75, 79 | core |
-| ⬜ | 81 | Services and repositories | Know when extra layers help or hurt | 24, 31 | optional |
-| ⬜ | 82 | Stateless apps and scaling | Choose bigger machines or more machines | 72, 78 | core |
-| ⬜ | 83 | Queues, monolith vs microservices | Build a real job queue; avoid splitting too early | 23, 82 | core |
+| ✅ | 70 | Latency, throughput, p95/p99 | Describe speed honestly | 19 | core |
+| ✅ | 71 | Profiling and load testing | Find the real bottleneck | 70 | core |
+| ✅ | 72 | Redis caching and invalidation | Serve repeat reads faster without stale data | 36, 71 | core |
+| ✅ | 73 | Cache stampede and HTTP caching | Survive a popular cache entry expiring | 72 | optional |
+| ✅ | 74 | Timeouts, retries, backoff, jitter | Handle a slow service politely | 13, 40 | core |
+| ✅ | 75 | Circuit breakers, graceful shutdown | Stop one failure spreading | 18, 74 | core |
+| ✅ | 76 | Structured logs and health checks | See whether the app is well | 67 | core |
+| ✅ | 77 | Metrics and traces | Follow a slow request step by step | 70, 76 | core |
+| ✅ | 78 | Docker images and workers | Package the app and choose a worker count | 36, 46 | core |
+| ✅ | 79 | Reverse proxy and HTTPS | Put a safe front door on the app | 62, 78 | core |
+| ✅ | 80 | CI/CD and zero-downtime deployment | Release automatically without an outage | 43, 75, 79 | core |
+| ✅ | 81 | Services and repositories | Know when extra layers help or hurt | 24, 31 | optional |
+| ✅ | 82 | Stateless apps and scaling | Choose bigger machines or more machines | 72, 78 | core |
+| ✅ | 83 | Queues, monolith vs microservices | Build a real job queue; avoid splitting too early | 23, 82 | core |
 
 ### ⬜ Checkpoint E
 
@@ -184,6 +184,7 @@ See the [instructions](lessons/checkpoint_d/README.md).
 **Build it yourself:** a "most borrowed books" endpoint. Measure it, cache it, and
 clear the cache when a loan changes. Show a before-and-after table made from your own
 measurements.
+See the [instructions](lessons/checkpoint_e/README.md).
 
 ## Part F: AI engineering with FastAPI
 
