@@ -190,22 +190,22 @@ See the [instructions](lessons/checkpoint_e/README.md).
 
 | Status | # | Title | After it, you can | Needs | Type |
 |---|---|---|---|---|---|
-| ⬜ | 84 | Models, tokens, embeddings, context | Explain AI basics without magic | 3 | core |
-| ⬜ | 85 | Serving a small ML model | Load once and keep the API responsive | 18, 20, 84 | core |
-| ⬜ | 86 | Batching predictions | Trade a little waiting for more throughput | 70, 85 | optional |
-| ⬜ | 87 | Calling an LLM safely | Use a fake or real provider with timeouts and retries | 74, 84 | core |
-| ⬜ | 88 | Streaming AI answers | Show words as they arrive | 22, 87 | core |
-| ⬜ | 89 | Structured output, tokens and cost | Check AI output and track spending | 10, 87 | core |
-| ⬜ | 90 | Embeddings and exact search with pgvector | Search books by meaning | 41, 84 | core |
-| ⬜ | 91 | Approximate vector search | Balance speed and accuracy | 90 | optional |
-| ⬜ | 92 | RAG: chunking, retrieval, citations | Build "Ask the Librarian" with sources | 87, 90 | core |
-| ⬜ | 93 | Hybrid search and reranking | Improve what the assistant finds | 91, 92 | optional |
-| ⬜ | 94 | Tool calling and simple agents | Let AI act within strict limits | 58, 89 | core |
-| ⬜ | 95 | MCP basics | Offer library tools in a standard way | 94 | optional |
-| ⬜ | 96 | Long AI jobs, caching and budgets | Control slow, costly work per user | 52, 72, 83, 89 | core |
-| ⬜ | 97 | Prompt injection and data leakage | Attack and defend our own assistant | 92, 94 | core |
-| ⬜ | 98 | Unsafe output and excessive agency | Treat AI output as untrusted | 94, 97 | core |
-| ⬜ | 99 | Evaluating and monitoring AI answers | Catch quality drops before users do | 77, 92 | core |
+| ✅ | 84 | Models, tokens, embeddings, context | Explain AI basics without magic | 3 | core |
+| ✅ | 85 | Serving a small ML model | Load once and keep the API responsive | 18, 20, 84 | core |
+| ✅ | 86 | Batching predictions | Trade a little waiting for more throughput | 70, 85 | optional |
+| ✅ | 87 | Calling an LLM safely | Use a fake or real provider with timeouts and retries | 74, 84 | core |
+| ✅ | 88 | Streaming AI answers | Show words as they arrive | 22, 87 | core |
+| ✅ | 89 | Structured output, tokens and cost | Check AI output and track spending | 10, 87 | core |
+| ✅ | 90 | Embeddings and exact search with pgvector | Search books by meaning | 41, 84 | core |
+| ✅ | 91 | Approximate vector search | Balance speed and accuracy | 90 | optional |
+| ✅ | 92 | RAG: chunking, retrieval, citations | Build "Ask the Librarian" with sources | 87, 90 | core |
+| ✅ | 93 | Hybrid search and reranking | Improve what the assistant finds | 91, 92 | optional |
+| ✅ | 94 | Tool calling and simple agents | Let AI act within strict limits | 58, 89 | core |
+| ✅ | 95 | MCP basics | Offer library tools in a standard way | 94 | optional |
+| ✅ | 96 | Long AI jobs, caching and budgets | Control slow, costly work per user | 52, 72, 83, 89 | core |
+| ✅ | 97 | Prompt injection and data leakage | Attack and defend our own assistant | 92, 94 | core |
+| ✅ | 98 | Unsafe output and excessive agency | Treat AI output as untrusted | 94, 97 | core |
+| ✅ | 99 | Evaluating and monitoring AI answers | Catch quality drops before users do | 77, 92 | core |
 
 ### ⬜ Checkpoint F
 
@@ -219,6 +219,7 @@ See the [instructions](lessons/checkpoint_e/README.md).
 **Build it yourself:** "Would this book suit me?" using the fake provider. Return a
 checked, structured answer that names its sources, and limit each member's daily use.
 Add a ten-question test set and one prompt injection test.
+See the [instructions](lessons/checkpoint_f/README.md).
 
 ## Part G: Capstone
 
