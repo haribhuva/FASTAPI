@@ -1,5 +1,6 @@
 """Tests for the database itself: files, rules and the real way to open it."""
 
+import asyncio
 from pathlib import Path
 
 import pytest
@@ -8,8 +9,10 @@ from sqlalchemy import Engine, make_url, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
+from app import database
 from app.add_examples import add_examples
-from app.database import make_engine, open_database, pool_options
+from app.database import get_place, make_engine, open_database, pool_options
+from app.errors import LibraryBusyError
 from app.main import app
 from app.migrate import upgrade
 from app.models import Book
@@ -75,3 +78,35 @@ def test_the_real_app_uses_the_limits(
     finally:
         opened.close()
         get_settings.cache_clear()
+
+
+def test_waiting_for_a_place_ends_soon(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(database, "PATIENCE", 0.05)
+
+    async def two_visitors_and_one_place() -> None:
+        places = asyncio.Semaphore(1)
+        first = get_place(places)
+        await anext(first)
+        with pytest.raises(LibraryBusyError):
+            await anext(get_place(places))
+        await first.aclose()
+        await anext(get_place(places))  # now there is one again
+
+    asyncio.run(two_visitors_and_one_place())
+
+
+def test_there_are_fewer_places_than_threads() -> None:
+    # FastAPI has 40 threads. If more are inside, everything can stand still.
+    assert database.MOST_INSIDE < 40
+
+
+def test_a_full_house_gives_an_honest_answer(
+    visitor: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(database, "MOST_INSIDE", 0)
+    monkeypatch.setattr(database, "PATIENCE", 0.05)
+    # The places are made when the app starts, so we start it once more.
+    with TestClient(app, base_url="https://localhost") as late_visitor:
+        answer = late_visitor.get("/books")
+    assert (answer.status_code, answer.json()["code"]) == (503, "library_busy")
+    assert answer.headers["Retry-After"] == "5"

@@ -1,12 +1,14 @@
 """The one engine of the app, and a session for each request."""
 
-from collections.abc import Iterator
+import asyncio
+from collections.abc import AsyncIterator, Iterator
 from typing import Annotated, Any
 
 from fastapi import Depends
 from sqlalchemy import URL, Engine, MetaData, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
+from app.errors import LibraryBusyError
 from app.settings import get_settings
 from app.slow_questions import report_slow
 
@@ -75,7 +77,36 @@ def open_database() -> Iterator[sessionmaker[Session]]:
 NewSession = Annotated[sessionmaker[Session], Depends(open_database, scope="lifespan")]
 
 
-def get_session(new_session: NewSession) -> Iterator[Session]:
+# So many visitors may be busy with the database at once. There must be fewer than the
+# 40 threads of FastAPI. Otherwise all threads can wait for a connection, and those who
+# have one find no thread to go on. Then everything stands still (lesson 100).
+MOST_INSIDE = 30
+PATIENCE = 2.0  # seconds at the door. After that, an honest "try again" is better
+
+
+def open_places() -> Iterator[asyncio.Semaphore]:
+    yield asyncio.Semaphore(MOST_INSIDE)
+
+
+Places = Annotated[asyncio.Semaphore, Depends(open_places, scope="lifespan")]
+
+
+async def get_place(places: Places) -> AsyncIterator[None]:
+    """Wait at the door for a place. This is async, so waiting needs no thread."""
+    try:
+        async with asyncio.timeout(PATIENCE):
+            await places.acquire()
+    except TimeoutError:
+        raise LibraryBusyError from None
+    try:
+        yield
+    finally:
+        places.release()
+
+
+def get_session(
+    new_session: NewSession, place: Annotated[None, Depends(get_place)]
+) -> Iterator[Session]:
     """Give each request its own session. What is not committed is taken back."""
     with new_session() as session:
         yield session

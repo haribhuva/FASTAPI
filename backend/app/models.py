@@ -10,6 +10,7 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     String,
     Text,
     UniqueConstraint,
@@ -31,12 +32,13 @@ NEVER_REUSE_NUMBERS = {"sqlite_autoincrement": True}
 # So many numbers describe one text (lesson 90). SQLite has no vectors, only JSON.
 NUMBERS = 384
 Meaning = Vector(NUMBERS).with_variant(JSON(), "sqlite")
-# The migration does the same. This line is for tests, which make tables without it.
-event.listen(
-    Base.metadata,
-    "before_create",
-    DDL("CREATE EXTENSION IF NOT EXISTS vector").execute_if(dialect="postgresql"),
-)
+# The migrations do the same. These lines are for tests, which make tables without them.
+for part in ("vector", "pg_trgm"):
+    event.listen(
+        Base.metadata,
+        "before_create",
+        DDL(f"CREATE EXTENSION IF NOT EXISTS {part}").execute_if(dialect="postgresql"),
+    )
 
 # lazy="raise": whoever needs a linked thing must load it with the question.
 # So a page can never send hundreds of hidden questions (lesson 33).
@@ -47,6 +49,14 @@ class Book(Base):
     __table_args__ = (
         CheckConstraint("pages >= 1", name="pages_are_positive"),
         CheckConstraint("copies >= 0", name="copies_are_not_negative"),
+        # It knows which titles contain which three letters. So a search for a rare word
+        # does not read all books (lesson 100). SQLite makes an ordinary index.
+        Index(
+            "ix_books_title_parts",
+            "title",
+            postgresql_using="gin",
+            postgresql_ops={"title": "gin_trgm_ops"},
+        ),
         NEVER_REUSE_NUMBERS,
     )
 

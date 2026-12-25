@@ -52,6 +52,15 @@ class NotReadyError(LibraryError):
     detail = "The library cannot serve visitors at the moment"
 
 
+class LibraryBusyError(LibraryError):
+    """Too many visitors at once. Better a quick no than a long nothing (lesson 100)."""
+
+    status_code = 503
+    code = "library_busy"
+    detail = "Please try again in a moment"
+    headers = {"Retry-After": "5"}
+
+
 class LoanNotFoundError(LibraryError):
     status_code = 404
     code = "loan_not_found"
@@ -101,6 +110,21 @@ class NoCopyLeftError(LibraryError):
     detail = "All copies of this book are lent"
 
 
+class TooManyJoinsError(LibraryError):
+    status_code = 429
+    code = "too_many_joins"
+    detail = "Too many new members from your address. Please wait"
+
+    def __init__(self, wait: float) -> None:
+        self.headers = {"Retry-After": str(math.ceil(wait))}
+
+
+class ReviewNotFoundError(LibraryError):
+    status_code = 404
+    code = "review_not_found"
+    detail = "There is no such review"
+
+
 class TooManyLoansError(LibraryError):
     status_code = 409
     code = "too_many_loans"
@@ -132,7 +156,15 @@ class AlreadyReviewedError(LibraryError):
 
 
 class AiNotReadyError(LibraryError):
-    """The text says why. It is for our log, and never for the visitor."""
+    """The text says why. It is for our log, and never for the visitor.
+
+    maybe_paid: we have not waited for the end, but the provider may have worked. Then
+    the price stays on the bill (lesson 101).
+    """
+
+    def __init__(self, reason: str = "", maybe_paid: bool = False) -> None:
+        super().__init__(reason)
+        self.maybe_paid = maybe_paid
 
     status_code = 503
     code = "ai_not_ready"
