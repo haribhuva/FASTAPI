@@ -1,0 +1,67 @@
+# GitHub runs this for each push and each pull request (lesson 80).
+# It works only in the folder .github/workflows of the whole repository. From there:
+#     mkdir -p .github/workflows
+#     cp backend/deploy/github-checks.yml .github/workflows/checks.yml
+name: checks
+
+on:
+  push:
+    branches: [main, course]
+  pull_request:
+
+# These jobs only read. If one of the tools is evil, it cannot change our code.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      database:
+        image: postgres:16.16
+        env:
+          POSTGRES_USER: library
+          POSTGRES_PASSWORD: only-for-this-test
+          POSTGRES_DB: library
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready --username library"
+          --health-interval 2s --health-timeout 5s --health-retries 30
+      cache:
+        image: redis:8.12.2
+        ports: ["6380:6379"]
+    env:
+      LIBRARY_DATABASE_URL: postgresql+psycopg://library@127.0.0.1:5433/library
+      LIBRARY_DATABASE_PASSWORD: only-for-this-test
+      LIBRARY_REDIS_URL: redis://127.0.0.1:6380/0
+      TEST_ON: postgres
+    steps:
+      # The long number is one exact version. A tag could be moved (lesson 61).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.9"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run alembic upgrade head
+      # Is there a change in the models without a migration?
+      - run: uv run alembic check
+      - run: uv run pytest app
+
+  image:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag smart-library .
