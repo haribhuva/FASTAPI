@@ -14,11 +14,22 @@ x-app-settings: &app-settings
   LIBRARY_AI_KEY: ${LIBRARY_AI_KEY:-}
   LIBRARY_AI_CENTS_PER_MEMBER: ${LIBRARY_AI_CENTS_PER_MEMBER:-50}
   LIBRARY_AI_CENTS_FOR_ALL: ${LIBRARY_AI_CENTS_FOR_ALL:-500}
+  LIBRARY_AI_MODEL: ${LIBRARY_AI_MODEL:-claude-opus-5-6}
+  # The limits. Without a line in .env, these numbers hold.
+  LIBRARY_MAX_LOANS_PER_MEMBER: ${LIBRARY_MAX_LOANS_PER_MEMBER:-5}
+  LIBRARY_BURST_OF_REQUESTS: ${LIBRARY_BURST_OF_REQUESTS:-60}
+  LIBRARY_REQUESTS_PER_SECOND: ${LIBRARY_REQUESTS_PER_SECOND:-10}
   # Reachable from the other boxes, but not from outside: the port is not published.
   LIBRARY_METRICS_ADDRESS: 0.0.0.0
 
+# Without a limit, the logs fill the disk one day (lesson 101). 5 files of 10 MB each.
+x-small-logs: &small-logs
+  driver: json-file
+  options: {max-size: 10m, max-file: "5"}
+
 services:
   database:
+    logging: *small-logs
     # PostgreSQL 16 together with pgvector, for the search by meaning (lesson 90).
     image: pgvector/pgvector:1.0.0-pg16-trixie
     # Count each kind of question, and add up its time (lesson 47).
@@ -42,6 +53,7 @@ services:
   # Remembers expensive answers (lesson 72). It may forget everything at any time,
   # so it has no volume.
   cache:
+    logging: *small-logs
     image: redis:8.12.2
     # Nothing goes to the disk. At 100 MB, the keys that nobody uses must go.
     command: redis-server --save "" --maxmemory 100mb --maxmemory-policy allkeys-lru
@@ -57,6 +69,7 @@ services:
   # The app in a box of its own (lesson 78). While you develop, you do not need it.
   # Start everything:  docker compose --profile app up --build --detach --wait
   migrate:
+    logging: *small-logs
     build: .
     image: smart-library
     profiles: [app]
@@ -67,6 +80,7 @@ services:
         condition: service_healthy
 
   app:
+    logging: *small-logs
     build: .
     image: smart-library
     profiles: [app]
@@ -99,6 +113,7 @@ services:
 
   # Does the jobs that the app writes down (lesson 83). It has no door at all.
   worker:
+    logging: *small-logs
     build: .
     image: smart-library
     profiles: [app]

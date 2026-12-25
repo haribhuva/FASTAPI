@@ -4,7 +4,16 @@
 # LIBRARY_DOMAIN in .env is the name of your website, such as library.example.
 
 services:
+  # After a restart of the server, they must come back by themselves (lesson 102).
+  database:
+    restart: unless-stopped
+  cache:
+    restart: unless-stopped
+
   app:
+    # Two, so that one can stop and the library stays open. release.sh may change it.
+    deploy:
+      replicas: 2
     environment: &internet-settings
       LIBRARY_ENVIRONMENT: production
       LIBRARY_ALLOWED_HOSTS: '["${LIBRARY_DOMAIN:?Write your domain into .env}", "127.0.0.1"]'
@@ -28,12 +37,16 @@ services:
 
   proxy:
     image: caddy:2.11.9
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "5"}
     profiles: [app]
     environment:
       LIBRARY_DOMAIN: ${LIBRARY_DOMAIN}
     ports:
-      - "80:80"
-      - "443:443"
+      # Only IPv4. With IPv6, all visitors could look like one (lesson 101).
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       # The certificates must survive, or we ask for new ones too often.
