@@ -11,8 +11,10 @@ from lessons.lesson_80_release.library import BACKEND
 FAKE_DOCKER = """#!/usr/bin/env bash
 echo "$*" >> "$NOTES"
 case "$*" in
-  *"ps --all --quiet app") printf 'old1\\nold2\\nnew1\\nnew2\\n' ;;
-  *"ps --quiet app") printf 'old1\\nold2\\n' ;;
+  *"ps --all --quiet app")
+    printf 'old1\\nold2\\n'
+    if grep --quiet " up " "$NOTES"; then printf 'new1\\nnew2\\n'; fi ;;
+  inspect*) echo old-image ;;
   *" up "*) exit "$UP_FAILS" ;;
 esac
 """
@@ -38,7 +40,7 @@ def test_a_broken_version_never_meets_a_visitor() -> None:
     assert set(answers) == {"1"}
 
 
-def run_release(folder: Path, up_fails: int) -> tuple[int, list[str]]:
+def run_release(folder: Path, up_fails: int, **more: str) -> tuple[int, list[str]]:
     """Run deploy/release.sh with a docker that only writes down what it is told."""
     docker = folder / "docker"
     docker.write_text(FAKE_DOCKER)
@@ -48,7 +50,7 @@ def run_release(folder: Path, up_fails: int) -> tuple[int, list[str]]:
     result = subprocess.run(
         ["bash", "deploy/release.sh"],
         cwd=BACKEND,
-        env={"PATH": path, "NOTES": str(notes), "UP_FAILS": str(up_fails)},
+        env={"PATH": path, "NOTES": str(notes), "UP_FAILS": str(up_fails), **more},
         capture_output=True,
         check=False,
     )
@@ -61,10 +63,10 @@ def run_release(folder: Path, up_fails: int) -> tuple[int, list[str]]:
 def test_our_release_removes_the_old_copies_last(tmp_path: Path) -> None:
     code, lines = run_release(tmp_path, up_fails=0)
     assert code == 0
-    assert lines[1:3] == ["build app", "run --rm migrate"]
-    assert "--scale app=4" in lines[3]
-    assert lines[4] == "up --detach --no-deps worker"
-    assert lines[5:] == ["stop old1", "rm old1", "stop old2", "rm old2"]
+    assert lines[2:4] == ["build app", "run --rm migrate"]
+    assert "--scale app=4" in lines[4]
+    assert lines[5] == "up --detach --no-deps worker"
+    assert lines[6:] == ["stop old1", "rm old1", "stop old2", "rm old2"]
 
 
 def test_our_release_keeps_the_old_copies_if_the_new_ones_are_sick(
@@ -72,8 +74,16 @@ def test_our_release_keeps_the_old_copies_if_the_new_ones_are_sick(
 ) -> None:
     code, lines = run_release(tmp_path, up_fails=1)
     assert code == 1
-    assert lines[-2:] == ["rm --force new1", "rm --force new2"]
-    assert not [line for line in lines if "old" in line]
+    assert lines[-3:-1] == ["rm --force new1", "rm --force new2"]
+    assert lines[-1] == "tag old-image smart-library"
+    assert not [line for line in lines if line.startswith(("stop", "rm old"))]
+
+
+def test_going_back_does_not_touch_the_tables(tmp_path: Path) -> None:
+    code, lines = run_release(tmp_path, up_fails=0, BACK="1", COPIES="3")
+    assert code == 0
+    assert "run --rm migrate" not in lines
+    assert "--scale app=5" in lines[3]
 
 
 def test_every_foreign_action_has_an_exact_number() -> None:

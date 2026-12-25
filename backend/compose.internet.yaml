@@ -5,7 +5,7 @@
 
 services:
   app:
-    environment:
+    environment: &internet-settings
       LIBRARY_ENVIRONMENT: production
       LIBRARY_ALLOWED_HOSTS: '["${LIBRARY_DOMAIN:?Write your domain into .env}", "127.0.0.1"]'
       LIBRARY_ALLOWED_ORIGINS: '["https://${LIBRARY_DOMAIN}"]'
@@ -23,8 +23,8 @@ services:
     ports: !reset []
 
   worker:
-    environment:
-      LIBRARY_ENVIRONMENT: production
+    # The same rules, or its settings would be refused, and no letter would go out.
+    environment: *internet-settings
 
   proxy:
     image: caddy:2.11.9
@@ -51,6 +51,8 @@ networks:
     ipam:
       config:
         - subnet: 172.30.0.0/24
+          # All others get higher numbers, so nobody can take the one of the proxy.
+          ip_range: 172.30.0.128/25
 
 volumes:
   certificates:

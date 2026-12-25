@@ -17,7 +17,7 @@ It must not know HTTP, and it must not commit. Test it without a web app in `tes
 
 ## Hard: exchange two books
 
-"Bring back Dune, and take Emma for it." If Emma cannot be lent, Dune must **stay** with the member.
+"Bring back Emma, and take Dune for it." If Dune cannot be lent, Emma must **stay** with the member.
 
 In `my_exchange.py`, write `exchange(engine, loan_id: int, new_book_id: int, member_id: int) -> bool`. Use `bring_back` from your last exercise, and `lend_book` from `step3_better.py`. Why is this only possible because neither of them commits?
 

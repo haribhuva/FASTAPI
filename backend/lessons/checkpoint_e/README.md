@@ -65,7 +65,7 @@ Then break your code: take away the line that clears the cache. One test must tu
 
 Write one or two sentences for each, as a comment in your code:
 
-1. `/books/most-borrowed` and `/books/{book_id}`: does the order of the two routes matter? (lesson 8)
+1. `/books/most-borrowed` and `/books/{book_id}`: does the order of the two routes matter? (lesson 9)
 2. How old may the list be? Would "at most one minute old" be enough, without any clearing? What would become simpler? (lesson 72)
 3. A thousand visitors come at the moment when the cache was cleared. What happens? And with three copies of the app? (lessons 73 and 82)
 4. If you save a number in the row of the book, every loan writes to this row. Does this make anything slower that was quick before? (lesson 39)

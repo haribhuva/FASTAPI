@@ -126,7 +126,7 @@ The usual surprises in other apps: uploaded files on the own disk, a dictionary 
 docker compose -f compose.yaml -f compose.internet.yaml --profile app up --detach --wait --scale app=3
 ```
 
-(Not run here, because this computer has no Docker.) The proxy from lesson 79 finds the new copies by itself. Think of the connections: 3 copies with a pool of 5 need 15 (lesson 46).
+(Not run here, because this computer has no Docker.) (A later release with `deploy/release.sh` keeps the number.) The proxy from lesson 79 finds the new copies by itself. Think of the connections: 3 copies with a pool of 5 need 15 (lesson 46).
 
 ## 6. Make it fast
 

@@ -38,6 +38,8 @@ RUN uv sync --locked --no-dev
 ```
 
 - `FROM`: the image on which we build. This one has Python in it.
+- `COPY --from=`: take a file out of another image. So we get `uv` without installing it.
+- `WORKDIR`: the folder for all lines that follow.
 - `COPY pyproject.toml uv.lock`: only these two files, and not our code.
 - `RUN`: carry out a command. `--no-dev` leaves out pytest and other tools that only you need.
 
@@ -55,6 +57,9 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", ...]
 ```
 
 - Only this second box is delivered. The tool `uv` stays behind.
+- `useradd`: make a user without a home folder and without a login.
+- `ENV`: settings inside of the box. `PATH` lets it find `uvicorn`. The others tell `uv` and Python how to work with files, and to show log lines at once.
+- `EXPOSE`: only a note about the port. It opens nothing.
 - `USER 10001`: from here on, no administrator any more.
 - `CMD`: what happens when the box starts.
 - `--host 0.0.0.0`: listen to calls from outside of the box. `127.0.0.1` would be only the box itself.
@@ -85,10 +90,17 @@ A change in the code installs nothing. (After a change in `uv.lock`, the second 
 docker compose --profile app up --build --detach --wait
 ```
 
-[compose.yaml](../../compose.yaml) has two new boxes with `profiles: [app]`. A normal `docker compose up` leaves them out, because you do not need them while you develop.
+[compose.yaml](../../compose.yaml) has three new boxes with `profiles: [app]`. A normal `docker compose up` leaves them out, because you do not need them while you develop.
 
 1. `migrate` runs `alembic upgrade head`, and ends.
 2. `app` starts only after that: `condition: service_completed_successfully`.
+3. `worker` comes in lesson 83. Ignore it for now.
+
+Some signs in this file are new:
+
+- `&app-settings` gives a block a name, and `*app-settings` puts it in again. So we write the settings only once. **Only the settings in this block reach the box.** If you need another one from your `.env`, such as `LIBRARY_DATABASE_POOL_SIZE`, add a line for it here.
+- `restart: unless-stopped`: if the program ends, Docker starts it again.
+- `start_period: 20s`: the app has 20 seconds to start, before a failed check counts.
 
 Then open http://127.0.0.1:8000/docs. In Docker, the boxes have names. So the address of the database is `@database:5432` there, and no longer `@127.0.0.1:5433`.
 
@@ -207,8 +219,8 @@ Our library waits for its database most of the time. So: begin with **one or two
 
 You can write `--workers 4`. Or you start the box four times, with one worker each. We take the second way:
 
-- If one box dies, the guard sees it, and starts it again (lesson 76).
-- Each box has its own page with numbers (lesson 77). With several workers in one box, each request would show you the numbers of another one.
+- If the program in one box ends, Docker starts it again, and the others go on. (If it only hangs, Docker marks the box as `unhealthy`, but does not restart it. Larger systems, such as Kubernetes, do.)
+- Each box has its own page with numbers (lesson 77). With several workers in one box, only the first one could open the port 9100, and the others would not start. Then you would have to set `LIBRARY_METRICS_PORT` to 0.
 - You can add boxes on a second computer.
 
 On a single server without such a guard, `--workers` is simpler.

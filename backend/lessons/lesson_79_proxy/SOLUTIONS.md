@@ -60,7 +60,12 @@ def make_proxy(apps: list[FastAPI]) -> FastAPI:
     def hand_on(path: str, request: Request) -> Response:
         # Only our own header goes on. So nothing forged can arrive.
         headers = {"X-Forwarded-For": request.client.host}
-        answer = next(copies).get(f"/{path}", headers=headers)
+        answer = next(copies).get(
+            f"/{path}",
+            params=request.query_params,
+            headers=headers,
+            follow_redirects=False,
+        )
         kind = answer.headers["content-type"]
         return Response(answer.content, answer.status_code, media_type=kind)
 
@@ -83,6 +88,10 @@ def make_copy(name: str) -> FastAPI:
     def answer(request: Request) -> list[str]:
         return [name, request.headers["x-forwarded-for"]]
 
+    @app.get("/search")
+    def search(word: str) -> str:
+        return word
+
     return app
 
 
@@ -94,6 +103,7 @@ def test_fair_and_honest() -> None:
     assert [name for name, _ in answers] == ["one", "two", "one", "two"]
     assert {address for _, address in answers} == {"192.0.2.66"}
     assert visitor.get("/nothing").status_code == 404
+    assert visitor.get("/search?word=dune").json() == "dune"
 ```
 
 `{path:path}` takes the whole rest of the address, also with slashes. A real proxy hands on much more: other methods, headers, cookies, large bodies. That is why we use a finished one.

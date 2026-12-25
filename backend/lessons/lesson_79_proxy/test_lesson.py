@@ -1,11 +1,14 @@
 """These tests check the claims of lesson 79."""
 
+import os
 import re
 
+import pytest
 from fastapi.testclient import TestClient
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from app.limits import Buckets, RateLimit
+from app.settings import Settings
 from lessons.lesson_79_proxy.library import (
     PROXY,
     app,
@@ -48,3 +51,22 @@ def test_the_app_believes_exactly_the_address_of_our_proxy() -> None:
     text = (BACKEND / "compose.internet.yaml").read_text()
     believed = re.search(r"--forwarded-allow-ips=(\S+)", text)[1]
     assert believed == re.search(r"ipv4_address: (\S+)", text)[1] == PROXY
+
+
+def test_the_settings_for_the_internet_are_accepted(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    text = (BACKEND / "compose.internet.yaml").read_text()
+    block = text.split("environment: &internet-settings\n")[1].split("    #")[0]
+    # The worker needs the same ones, or it would refuse to start.
+    assert "environment: *internet-settings" in text.split("  worker:\n")[1]
+    for key in [key for key in os.environ if key.startswith("LIBRARY_")]:
+        monkeypatch.delenv(key)
+    monkeypatch.setenv("LIBRARY_DATABASE_PASSWORD", "only for this one test")
+    for key, value in re.findall(r"(LIBRARY_\w+): (.+)", block):
+        value = re.sub(r"\$\{LIBRARY_DOMAIN[^}]*\}", "library.example", value)
+        monkeypatch.setenv(key, value.strip("'"))
+    settings = Settings(_env_file=None)
+    assert settings.environment == "production"
+    assert settings.allowed_hosts == ["library.example", "127.0.0.1"]
+    assert settings.allowed_origins == ["https://library.example"]

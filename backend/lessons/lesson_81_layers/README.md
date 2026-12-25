@@ -107,10 +107,8 @@ It hides the database behind functions such as `get_book(7)`. The usual reasons 
 
 [too_much.py](too_much.py) shows where it leads if one adds layers "because one does it that way":
 
-```python
-manager.get(
-    1
-)  # calls service.get(1), which calls repository.get(1), which calls db.get(Book, 1)
+```text
+manager.get(1) → service.get(1) → repository.get(1) → db.get(Book, 1)
 ```
 
 Three classes, 25 lines, and not one decision in them. **A layer that only hands on is not a layer. It is a detour.**

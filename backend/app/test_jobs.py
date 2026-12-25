@@ -8,7 +8,7 @@ from threading import Event
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app import jobs
@@ -80,6 +80,26 @@ def test_a_job_that_fails_comes_again_later(
     # Given up. But it is still there, so that somebody can look at it.
     assert not work_once(new_session, now)
     assert len(waiting(new_session)) == 1
+
+
+def test_the_reason_is_logged_even_if_the_job_is_gone(
+    new_session: Factory,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    def ask_and_fail(db: Session, facts: Facts) -> None:
+        db.scalar(select(Job.id))
+        db.rollback()
+        with new_session() as other:  # somebody else has finished it meanwhile
+            other.execute(delete(Job))
+            other.commit()
+        db.scalar(select(Job.id))
+        raise ConnectionError
+
+    monkeypatch.setitem(jobs.KINDS, "test", ask_and_fail)
+    add_letters(new_session, 1)
+    assert work_once(new_session)
+    assert "job 1: try 1: ConnectionError" in caplog.text
 
 
 def test_an_unknown_job_does_not_stop_the_worker(new_session: Factory) -> None:

@@ -22,7 +22,7 @@ Test it with a certificate that ends in 10 days, and with one that ended yesterd
 In `my_proxy.py`, write a FastAPI app that hands on `GET` requests to one of two other apps, in turn.
 
 - `make_proxy(apps: list[FastAPI]) -> FastAPI`. Use a `TestClient` for each app inside, so you need no network.
-- The status and the body come back unchanged.
+- The status and the body come back unchanged, also for an address with a query, such as `/search?word=dune`. (`request.query_params` has it.)
 - Whatever the visitor writes into `X-Forwarded-For` is thrown away. The proxy writes the real address (`request.client.host`).
 
 Test: four requests are shared fairly, and a forged header does not arrive.

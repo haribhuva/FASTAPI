@@ -35,6 +35,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Backoff | Waiting longer after each failed try. | Lesson 74 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
+| Blue-green release | Start all copies of the new version beside the old ones, and then move the visitors. | Lesson 80 |
 | Body | The main data inside a request or a response. | Lesson 6 |
 | BOLA | Broken Object Level Authorization: the app forgets to ask whether a thing belongs to the visitor. | Lesson 58 |
 | `bool` | Python's type for `True` or `False`. | Lesson 11 |
@@ -281,7 +282,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Revocation | Taking back a token before it runs out. | Lesson 55 |
 | Role | What a person is, such as member or librarian. It limits what they may do. | Lesson 57 |
 | Rollback | Taking back all changes since the last commit. | Lesson 25 |
-| Rolling release | Start the new version beside the old one, and only then stop the old one. | Lesson 80 |
+| Rolling release | Replace the copies of the app one by one, so that some always work. | Lesson 80 |
 | Rotation (tokens) | Each refresh token works once, and is exchanged for a new one. | Lesson 55 |
 | Router (`APIRouter`) | A group of routes that an app can include. | Lesson 18 |
 | Row | One thing in a table, such as one book. | Lesson 25 |

@@ -18,7 +18,7 @@ Two ideas help.
 
 **First: let a machine do what must not be forgotten.** After each change, it runs the same checks in the same order. If one fails, it stops. This is called **CI** (continuous integration). If the machine also puts the new version in place, it is called **CD** (continuous delivery or deployment).
 
-**Second: never be without a working version.** Start the new one **beside** the old one. Look at it. Only if it is well, lead the visitors there. Then say goodbye to the old one. This is called a **rolling release**.
+**Second: never be without a working version.** Start the new one **beside** the old one. Look at it. Only if it is well, lead the visitors there. Then say goodbye to the old one. If all copies change at once, this is called a **blue-green release**: blue is the old version, green the new one. If you replace the copies one by one, it is a **rolling release**.
 
 ```mermaid
 flowchart LR
@@ -100,7 +100,12 @@ For some seconds, the old and the new version ask the same tables. So **the old 
 
 For example, you want to rename a column. In one step, it is impossible without a break. In three releases, it works: add the new one, use it, delete the old one.
 
-And one more advantage: if the new version is bad, you can go **back** to the old one, because the tables still suit it.
+And one more advantage: if the new version is bad, you can go **back** to the old one, because the tables still suit it. Take the older code with Git, and leave the migration out. The old code does not know the newest migration, and Alembic would stop with an error:
+
+```bash
+git switch --detach the-older-commit
+BACK=1 bash deploy/release.sh
+```
 
 ### For our library
 
@@ -108,9 +113,13 @@ And one more advantage: if the new version is bad, you can go **back** to the ol
 
 1. Build the new version.
 2. Run the migrations.
-3. Start new copies beside the old ones, and wait until they are ready. If they are not, take them away.
+3. Start as many new copies as there were before, beside the old ones. Wait until they are ready, but at most two minutes. If they are not, take them away.
 4. Start the new worker. (It comes in lesson 83. It does jobs in the background.)
 5. Stop the old copies, one after another.
+
+With `COPIES=3 bash deploy/release.sh` you choose the number of copies yourself.
+
+**For the first start, use the command from lesson 79.** The script only replaces a running app. It does not start the proxy, and it does not notice a changed `Caddyfile`.
 
 **One weak point, honestly:** Docker shows the new copies to the proxy as soon as they run, and not only when they are ready. As long as nobody listens there, the proxy tries another copy. But a version that starts and then gives wrong answers would meet some visitors until step 3 takes it away. Larger systems, such as Kubernetes, wait for "ready" first.
 
@@ -126,6 +135,8 @@ uv run alembic upgrade head
 uv run alembic check
 uv run pytest app
 ```
+
+If all of this passes, a second job builds the image. So you see whether the `Dockerfile` still works.
 
 `alembic check` asks: is there a change in the models without a migration?
 

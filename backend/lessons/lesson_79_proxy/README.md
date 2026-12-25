@@ -114,6 +114,14 @@ The file [compose.internet.yaml](../../compose.internet.yaml) changes three thin
 2. **The proxy has a fixed address**, `172.30.0.10`. Only this one is believed.
 3. **The app is in production mode.** Now all rules from lesson 60 are checked: a strong password, only `https`, no `*`.
 
+Is your password too short? The database keeps its old one, even if you change `.env` (lesson 36). So first change it in the database, and then write the same one into `.env`:
+
+```bash
+docker compose exec database psql -U library -c "\password library"
+```
+
+**Do not give your domain an IPv6 address (an AAAA record) yet.** Our Docker network has only IPv4. Visitors with IPv6 could all arrive with one and the same address, and then they would share one bucket (lesson 52). We could not try this here.
+
 Write the name of your website into `.env`, for example `LIBRARY_DOMAIN=library.example`. Then:
 
 ```bash

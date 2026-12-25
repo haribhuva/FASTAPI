@@ -87,13 +87,13 @@ if __name__ == "__main__":
         lend_book(db, book_id=2, member_id=7)
         lend_book(db, book_id=1, member_id=8)
         db.commit()
-    print("Emma for Dune, but Dune is lent:", exchange(engine, 1, 1, 7))
-    print("Emma for Kim:", exchange(engine, 1, 3, 7))
+    print("Dune for Emma, but Dune is lent:", exchange(engine, 1, 1, 7))
+    print("Kim for Emma:", exchange(engine, 1, 3, 7))
 ```
 
 The first exchange says `False`, and the second one `True`. So after the first one, loan 1 was still there.
 
-If `bring_back` had committed, Dune would be gone already when the second step fails. Both steps belong into **one** transaction, and only the caller knows that.
+If `bring_back` had committed, Emma would be gone already when the second step fails. Both steps belong into **one** transaction, and only the caller knows that.
 
 ## Quiz
 

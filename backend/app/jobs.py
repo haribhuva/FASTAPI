@@ -2,6 +2,7 @@
 
 import logging
 import random
+import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -57,6 +58,8 @@ def write_loan_letter(db: Session, facts: Facts) -> None:
     member = db.get(Member, facts["member_id"])
     if member is None:
         return
+    # A real mail service would be asked here. Before that, call db.rollback():
+    # no transaction may stay open while we wait for somebody else (lesson 46).
     logger.info("letter for member=%s, due on %s", member.id, facts["due_on"])
 
 
@@ -76,20 +79,24 @@ def work_once(new_session: sessionmaker[Session], now: datetime | None = None) -
         job = borrow_job(db, now)
         if job is None:
             return False
+        # After a rollback, SQLAlchemy would ask for the job again. It may be gone.
+        number, tries, kind, facts = job.id, job.tries, job.kind, job.facts
         # Only if it is still our try. Perhaps we were too slow, and it was lent again.
-        ours = (Job.id == job.id, Job.tries == job.tries)
+        ours = (Job.id == number, Job.tries == tries)
+        began = time.monotonic()
         try:
-            KINDS[job.kind](db, job.facts)
+            KINDS[kind](db, facts)
             db.execute(delete(Job).where(*ours))
             db.commit()
         except Exception as error:
             # Whatever went wrong, it must not stop the worker.
             db.rollback()
             what = type(error).__name__
-            logger.warning("job %s: try %s: %s", job.id, job.tries, what)
-            if job.tries == MOST_TRIES:
-                logger.error("job %s: given up. Somebody must look at it", job.id)
-            later = now + pause_after(job.tries)
+            logger.warning("job %s: try %s: %s", number, tries, what)
+            if tries == MOST_TRIES:
+                logger.error("job %s: given up. Somebody must look at it", number)
+            needed = timedelta(seconds=time.monotonic() - began)
+            later = now + needed + pause_after(tries)
             db.execute(update(Job).where(*ours).values(run_at=later))
             db.commit()
     return True

@@ -97,6 +97,8 @@ services:
     image: smart-library
     profiles: [app]
     command: python -m app.worker
+    # Time to finish a job (lesson 83). Docker would give it only 10 seconds.
+    stop_grace_period: 5m
     environment: *app-settings
     depends_on:
       migrate:

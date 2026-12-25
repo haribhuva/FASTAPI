@@ -110,8 +110,9 @@ The last two lines show a worker that **died** after it had borrowed a job. At f
 - The try is counted **before** the work. So a job that kills its worker does not come back for ever.
 - After a failure, the job waits at most 30 seconds, then at most 1 minute, 2 minutes and 4 minutes. It is never exactly the same time (jitter, lesson 74).
 - After five tries, it stays in the table, and nobody touches it any more. A line with ERROR is in the log. A person must look at it.
+- If the last try **kills** the worker, nobody writes this line. So also ask the table.
 
-You find such jobs with:
+You find such jobs with this question. (After the last failure, it can take up to 8 minutes until they appear, because `run_at` is still in the future.)
 
 ```sql
 SELECT * FROM jobs WHERE tries >= 5 AND run_at <= now();
@@ -149,7 +150,7 @@ INFO library.worker [-] the worker is waiting for jobs
 INFO library.jobs [-] letter for member=1, due on 2026-03-29
 ```
 
-(Your date will be another one.) We have no mail service, so our "letter" is only this line. If the worker is asked to stop, it finishes its job first (lesson 75). In [compose.yaml](../../compose.yaml), it has its own box.
+(Your date will be another one.) We have no mail service, so our "letter" is only this line. If the worker is asked to stop, it finishes its job first (lesson 75). In [compose.yaml](../../compose.yaml), it has its own box. There, `stop_grace_period: 5m` gives it the time. Without it, Docker would kill it after 10 seconds.
 
 ## 6. Make it fast
 
