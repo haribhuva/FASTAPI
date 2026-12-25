@@ -7,25 +7,33 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
-from app import books, loans, login, members, reviews
+from app import books, health, loans, login, members, reviews
 from app.browser_rules import OnlyOurPages, SafeHeaders, safe_headers
+from app.cache import common_memory
 from app.errors import add_error_handlers
 from app.limits import Buckets, RateLimit
+from app.metrics import show_metrics
 from app.request_facts import RequestFacts, set_up_logs
 from app.settings import get_settings
 
 MOST_BYTES = 1_000_000  # for the body of a request
 
 logger = logging.getLogger("library")
-set_up_logs()
 settings = get_settings()
-buckets = Buckets(settings.burst_of_requests, settings.requests_per_second)
+set_up_logs(settings.log_format)
+buckets = Buckets(
+    settings.burst_of_requests,
+    settings.requests_per_second,
+    shared=common_memory(),
+    name="visits",
+)
 
 on_the_internet = settings.environment == "production"
 logger.info("environment: %s", settings.environment)
 
 app = FastAPI(
     title="Smart Library",
+    lifespan=show_metrics,
     max_body_size=MOST_BYTES,
     # Without the list of all routes, /docs is gone too.
     openapi_url=None if on_the_internet else "/openapi.json",
@@ -51,6 +59,7 @@ app.include_router(books.router)
 app.include_router(reviews.router)
 app.include_router(members.router)
 app.include_router(loans.router)
+app.include_router(health.router)
 
 
 @app.get("/")

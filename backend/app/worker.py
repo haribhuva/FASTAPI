@@ -1,0 +1,47 @@
+"""Does the jobs of the library, one after another (lesson 83).
+
+Start it beside the app:  uv run python -m app.worker
+"""
+
+import logging
+import signal
+from contextlib import contextmanager
+from threading import Event
+
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.database import open_database
+from app.jobs import work_once
+from app.request_facts import set_up_logs
+from app.settings import get_settings
+
+logger = logging.getLogger("library.worker")
+
+
+def work(new_session: sessionmaker[Session], stop: Event) -> None:
+    """Work until somebody asks us to stop. A job that has begun is finished."""
+    while not stop.is_set():
+        try:
+            busy = work_once(new_session)
+        except SQLAlchemyError as error:
+            logger.error("the database does not answer: %s", type(error).__name__)
+            stop.wait(5)
+            continue
+        if not busy:
+            stop.wait(1)
+
+
+def main() -> None:
+    set_up_logs(get_settings().log_format)
+    stop = Event()
+    for name in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(name, lambda *_: stop.set())
+    with contextmanager(open_database)() as new_session:
+        logger.info("the worker is waiting for jobs")
+        work(new_session, stop)
+    logger.info("the worker has stopped")
+
+
+if __name__ == "__main__":
+    main()

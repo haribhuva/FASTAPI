@@ -46,6 +46,12 @@ class EmailTakenError(LibraryError):
     detail = "A member with this email address exists already"
 
 
+class NotReadyError(LibraryError):
+    status_code = 503
+    code = "not_ready"
+    detail = "The library cannot serve visitors at the moment"
+
+
 class LoanNotFoundError(LibraryError):
     status_code = 404
     code = "loan_not_found"

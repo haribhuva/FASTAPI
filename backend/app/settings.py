@@ -35,6 +35,19 @@ class Settings(BaseSettings):
     # must stay below the limit of the server, which is 100 by default (lesson 46).
     database_pool_size: Annotated[int, Field(ge=1, le=50)] = 5
 
+    # Where to remember expensive answers (lesson 72). Empty means: remember nothing.
+    redis_url: str = ""
+
+    # "text" is for people, "json" for programs that collect logs (lesson 76).
+    log_format: Literal["text", "json"] = "text"
+    # The door for the program that watches the app (lesson 77). 0 means: no door.
+    metrics_port: Annotated[int, Field(ge=0, le=65_535)] = 0
+    metrics_address: str = "127.0.0.1"
+
+    # The name of the website. Only Compose and the proxy need it (lesson 79). It stands
+    # here because an unknown name in .env stops the app, to protect us from typos.
+    domain: str = "localhost"
+
     # Names under which visitors may reach the app, and websites that may use it from
     # a browser (lesson 51). In .env, a list is written like this: ["a", "b"]
     allowed_hosts: list[str] = ["localhost", "127.0.0.1"]

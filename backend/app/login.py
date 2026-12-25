@@ -10,6 +10,7 @@ from fastapi import APIRouter, Cookie, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import delete, select
 
+from app.cache import common_memory
 from app.database import Db
 from app.errors import (
     NotAllowedError,
@@ -29,7 +30,7 @@ SESSION_TIME = timedelta(hours=12)
 
 settings = get_settings()
 router = APIRouter(tags=["login"])
-guard = LoginGuard()
+guard = LoginGuard(shared=common_memory())
 
 # The password, the kept hash and the email address go in.
 CheckPassword = Callable[[str, str | None, str], tuple[bool, str | None]]

@@ -14,7 +14,10 @@ BOOK = {"title": "Persuasion", "author": "Jane Austen", "pages": 249}
 
 EVERYBODY = {
     ("GET", "/"),
+    ("GET", "/health/live"),
+    ("GET", "/health/ready"),
     ("GET", "/books"),
+    ("GET", "/books/best"),
     ("GET", "/books/{book_id}"),
     ("GET", "/books/{book_id}/reviews"),
     ("POST", "/members"),

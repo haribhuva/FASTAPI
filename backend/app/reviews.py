@@ -7,7 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.books import AskedBook
+from app.books import BEST_BOOKS, AskedBook
+from app.cache import AppCache
 from app.database import Db
 from app.errors import AlreadyReviewedError
 from app.login import CurrentMember
@@ -50,7 +51,11 @@ def list_reviews(
 
 @router.post("", status_code=201, response_model=PublicReview)
 def add_review(
-    me: CurrentMember, book: AskedBook, new_review: NewReview, db: Db
+    me: CurrentMember,
+    book: AskedBook,
+    new_review: NewReview,
+    db: Db,
+    cache: AppCache,
 ) -> Review:
     """Review a book. Each member can do this once for each book."""
     # The session says who is writing. A visitor cannot write in another name.
@@ -60,4 +65,5 @@ def add_review(
         db.commit()
     except IntegrityError as error:
         raise AlreadyReviewedError from error
+    cache.forget(BEST_BOOKS)
     return review

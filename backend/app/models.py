@@ -123,3 +123,18 @@ class LendingKey(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class Job(Base):
+    """Work that a worker does later. When it is done, the row is deleted."""
+
+    __tablename__ = "jobs"
+    __table_args__ = NEVER_REUSE_NUMBERS
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(50))
+    # Only numbers of rows, and no email address. The worker looks it up.
+    facts: Mapped[dict[str, Any]] = mapped_column(JSON)
+    tries: Mapped[int]
+    # Not before this time. Also: until then, a worker has borrowed the job.
+    run_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)

@@ -13,12 +13,17 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app import passwords
 from app.add_examples import add_examples
+from app.cache import Cache, open_cache
 from app.database import Base, make_engine, open_database
 from app.login import get_current_member, guard
 from app.main import app, buckets
 from app.models import Member
 from app.practice_database import practice_database
 from app.security_log import security_log
+
+# Count only in the memory. The tests must not fill the buckets of the real app.
+for each in (buckets, guard.pairs, guard.addresses):
+    each.shared = Cache(None)
 
 # Not in the database, so that the first member of a test still gets the number 1.
 LIBRARIAN = Member(id=1_000, name="Libby", email="libby@example.com", is_librarian=True)
@@ -57,6 +62,8 @@ def new_session(engine: Engine) -> sessionmaker[Session]:
 def visitor(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     """Start the app with the test's own database, and never with the real one."""
     app.dependency_overrides[open_database] = lambda: new_session
+    # Without a cache. test_cache.py gives the app a real one.
+    app.dependency_overrides[open_cache] = lambda: Cache(None)
     buckets.forget()
     guard.forget()
     security_log.forget()

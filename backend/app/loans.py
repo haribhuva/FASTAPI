@@ -20,6 +20,7 @@ from app.errors import (
     NotAllowedError,
     TooManyLoansError,
 )
+from app.jobs import add_job
 from app.login import CurrentMember, Librarian
 from app.members import PublicMember
 from app.models import LARGEST_ID, Book, LendingKey, Loan, Member
@@ -160,7 +161,9 @@ def lend(
     answer = PublicLoan.model_validate(loan)
     if lending_key is not None:
         lending_key.answer = answer.model_dump(mode="json")
-    # The key and the loan are saved together. After an error, both are gone,
+    letter = {"member_id": member.id, "book_id": book.id, "due_on": str(loan.due_on)}
+    add_job(db, "loan_letter", letter)
+    # The key, the loan and the job are saved together. After an error, all are gone,
     # so the visitor may use the same key again.
     db.commit()
     return answer

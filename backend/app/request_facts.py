@@ -1,13 +1,17 @@
 """A number, a time and a log line for each request (lesson 50)."""
 
+import json
 import logging
 import re
 import time
 import uuid
 from contextvars import ContextVar
+from datetime import UTC, datetime
 
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+from app.metrics import note_visit
 
 logger = logging.getLogger("library.visits")
 
@@ -42,10 +46,22 @@ class RequestFacts:
         try:
             await self.app(scope, receive, send_with_number)
         finally:
-            needed = (time.perf_counter() - start) * 1000
-            # %r shows line breaks as \n, so one visit is always one line.
-            facts = (scope["method"], scope["path"], status, needed)
-            logger.info("%s %r %s %.1f ms", *facts)
+            seconds = time.perf_counter() - start
+            note_visit(scope, status, seconds)
+            self.write(scope["method"], scope["path"], status, seconds * 1000)
+
+    def write(self, method: str, path: str, status: int, needed: float) -> None:
+        # A machine asks every few seconds. Only its bad news is worth a line.
+        if path.startswith("/health/") and status == 200:
+            return
+        # %r shows line breaks as \n, so one visit is always one line.
+        facts = {
+            "method": method,
+            "path": path,
+            "status": status,
+            "ms": round(needed, 1),
+        }
+        logger.info("%s %r %s %.1f ms", *facts.values(), extra={"facts": facts})
 
 
 class AddNumber(logging.Filter):
@@ -70,7 +86,24 @@ class HideDetail(logging.Filter):
         return True
 
 
-def set_up_logs() -> None:
+class JsonLines(logging.Formatter):
+    """One line, one JSON object. A program can search in its fields (lesson 76)."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        line = {
+            "time": datetime.fromtimestamp(record.created, UTC).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "request_id": getattr(record, "request_id", "-"),
+            "message": record.getMessage(),
+            **getattr(record, "facts", {}),
+        }
+        if record.exc_info or record.exc_text:
+            line["error"] = record.exc_text or self.formatException(record.exc_info)
+        return json.dumps(line, default=str)
+
+
+def set_up_logs(log_format: str = "text") -> None:
     """Show all lines of the library in the terminal, with their request number."""
     crashes = logging.getLogger("uvicorn.error")
     if not any(isinstance(rule, HideDetail) for rule in crashes.filters):
@@ -80,7 +113,11 @@ def set_up_logs() -> None:
     if not library.handlers:
         handler = logging.StreamHandler()
         handler.addFilter(AddNumber())
-        handler.setFormatter(
-            logging.Formatter("%(levelname)s %(name)s [%(request_id)s] %(message)s")
-        )
+        text = "%(levelname)s %(name)s [%(request_id)s] %(message)s"
+        as_json = log_format == "json"
+        handler.setFormatter(JsonLines() if as_json else logging.Formatter(text))
         library.addHandler(handler)
+        if as_json:
+            # Crashes too, or their long texts would tear the lines apart.
+            crashes.addHandler(handler)
+            crashes.propagate = False
