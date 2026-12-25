@@ -1,0 +1,11 @@
+# Everything stays outside, except for what is named here.
+# So a new secret file cannot slip into the box by mistake.
+*
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!migrations
+!app
+**/__pycache__
+**/conftest.py
+**/test_*.py

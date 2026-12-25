@@ -1,6 +1,16 @@
-# The course database. Start it:  docker compose up --detach --wait
-# Lesson 36 explains each line.
+# The course database and cache. Start them:  docker compose up --detach --wait
+# Lessons 36 and 72 explain the lines.
 name: smart-library
+
+# The app gets its settings here. Inside of Docker, the other boxes have names.
+x-app-settings: &app-settings
+  LIBRARY_DATABASE_URL: postgresql+psycopg://library@database:5432/library
+  LIBRARY_DATABASE_PASSWORD: ${LIBRARY_DATABASE_PASSWORD:?Copy .env.example to .env first}
+  LIBRARY_REDIS_URL: redis://cache:6379/0
+  LIBRARY_LOG_FORMAT: json
+  LIBRARY_METRICS_PORT: 9100
+  # Reachable from the other boxes, but not from outside: the port is not published.
+  LIBRARY_METRICS_ADDRESS: 0.0.0.0
 
 services:
   database:
@@ -22,6 +32,80 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
+
+  # Remembers expensive answers (lesson 72). It may forget everything at any time,
+  # so it has no volume.
+  cache:
+    image: redis:8.12.2
+    # Nothing goes to the disk. At 100 MB, the keys that nobody uses must go.
+    command: redis-server --save "" --maxmemory 100mb --maxmemory-policy allkeys-lru
+    ports:
+      # Redis has no password here. So nobody outside this computer may reach it.
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # The app in a box of its own (lesson 78). While you develop, you do not need it.
+  # Start everything:  docker compose --profile app up --build --detach --wait
+  migrate:
+    build: .
+    image: smart-library
+    profiles: [app]
+    command: alembic upgrade head
+    environment: *app-settings
+    depends_on:
+      database:
+        condition: service_healthy
+
+  app:
+    build: .
+    image: smart-library
+    profiles: [app]
+    environment: *app-settings
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      # First the tables, then the app.
+      migrate:
+        condition: service_completed_successfully
+      cache:
+        condition: service_healthy
+    # The box may write only here, and only into the memory.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      # The small image has no curl, so Python asks.
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as r; r.urlopen("http://127.0.0.1:8000/health/ready")
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # Does the jobs that the app writes down (lesson 83). It has no door at all.
+  worker:
+    build: .
+    image: smart-library
+    profiles: [app]
+    command: python -m app.worker
+    environment: *app-settings
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
 
 volumes:
   library-data:
