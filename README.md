@@ -34,8 +34,10 @@ The two are **not connected yet**. See [Current status](#current-status).
 
 | Part | Status |
 |---|---|
-| Course | Lessons 1 to 69 of 103 are written (parts A to D) |
-| Smart Library API | Works, with login, roles, migrations and rate limits |
+| Course | Complete: all 103 lessons and 7 checkpoints are written (parts A to G) |
+| Smart Library API | Works, with login, roles, limits, a cache, a job queue, and an AI assistant. Four security risks are still open: see [lesson 101](backend/lessons/lesson_101_review) before you put it on the internet |
+| AI answers | Work with a free pretend model. A real model needs a key and costs money. It was not tested with the real service |
+| Docker and deployment | The files and guides are ready, but were not run with real Docker or on a real server yet |
 | Frontend pages | Work with demo data, which is saved in your browser |
 | Frontend login | Does not work with the API yet: the form sends a `username`, but the API expects an `email`. Open [`/homepage`](http://localhost:3000/homepage) directly instead |
 
@@ -46,11 +48,10 @@ The course is for beginners who want to understand **why** things work, and to m
 | | Count |
 |---|---|
 | Topics (one lesson each) | **103** in 7 parts |
-| Written so far | **69** |
-| Still planned | **34** |
+| Written | **103** |
 | Core / optional topics | 94 / 9 |
 | Checkpoints (a quiz and a build-it-yourself task) | 7, one after each part |
-| Words explained in the [glossary](backend/GLOSSARY.md) | 291 |
+| Words explained in the [glossary](backend/GLOSSARY.md) | 416 |
 
 | Part | Subject | Lessons | Topics | Status |
 |---|---|---|---|---|
@@ -58,9 +59,9 @@ The course is for beginners who want to understand **why** things work, and to m
 | [B](#part-b) | FastAPI core | 8–24 | 17 | ✅ written |
 | [C](#part-c) | Database and SQLAlchemy | 25–48 | 24 | ✅ written |
 | [D](#part-d) | Middleware and security | 49–69 | 21 | ✅ written |
-| [E](#part-e) | Production and optimisation | 70–83 | 14 | ⬜ planned |
-| [F](#part-f) | AI engineering with FastAPI | 84–99 | 16 | ⬜ planned |
-| [G](#part-g) | Capstone | 100–103 | 4 | ⬜ planned |
+| [E](#part-e) | Production and optimisation | 70–83 | 14 | ✅ written |
+| [F](#part-f) | AI engineering with FastAPI | 84–99 | 16 | ✅ written |
+| [G](#part-g) | Capstone | 100–103 | 4 | ✅ written |
 
 **Start here:** the [setup guide](backend/docs/SETUP.md), then [lesson 1](backend/lessons/lesson_01_toolbox). The [roadmap](backend/ROADMAP.md) also shows which lessons each one needs, and holds the checkpoint quizzes.
 
@@ -173,58 +174,64 @@ Then: [Checkpoint D](backend/lessons/checkpoint_d/README.md)
 
 <a id="part-e"></a>
 
-#### Part E: Production and optimisation (14 topics, planned)
+#### Part E: Production and optimisation (14 topics)
 
 | # | Topic | After it, you can |
 |---|---|---|
-| 70 | Latency, throughput, p95/p99 | Describe speed honestly |
-| 71 | Profiling and load testing | Find the real bottleneck |
-| 72 | Redis caching and invalidation | Serve repeat reads faster without stale data |
-| 73 | Cache stampede and HTTP caching *(optional)* | Survive a popular cache entry expiring |
-| 74 | Timeouts, retries, backoff, jitter | Handle a slow service politely |
-| 75 | Circuit breakers, graceful shutdown | Stop one failure spreading |
-| 76 | Structured logs and health checks | See whether the app is well |
-| 77 | Metrics and traces | Follow a slow request step by step |
-| 78 | Docker images and workers | Package the app and choose a worker count |
-| 79 | Reverse proxy and HTTPS | Put a safe front door on the app |
-| 80 | CI/CD and zero-downtime deployment | Release automatically without an outage |
-| 81 | Services and repositories *(optional)* | Know when extra layers help or hurt |
-| 82 | Stateless apps and scaling | Choose bigger machines or more machines |
-| 83 | Queues, monolith vs microservices | Build a real job queue; avoid splitting too early |
+| 70 | [Latency, throughput, p95/p99](backend/lessons/lesson_70_latency) | Describe speed honestly |
+| 71 | [Profiling and load testing](backend/lessons/lesson_71_profiling) | Find the real bottleneck |
+| 72 | [Redis caching and invalidation](backend/lessons/lesson_72_redis) | Serve repeat reads faster without stale data |
+| 73 | [Cache stampede and HTTP caching](backend/lessons/lesson_73_stampede) *(optional)* | Survive a popular cache entry expiring |
+| 74 | [Timeouts, retries, backoff, jitter](backend/lessons/lesson_74_retries) | Handle a slow service politely |
+| 75 | [Circuit breakers, graceful shutdown](backend/lessons/lesson_75_breaker) | Stop one failure spreading |
+| 76 | [Structured logs and health checks](backend/lessons/lesson_76_logs_health) | See whether the app is well |
+| 77 | [Metrics and traces](backend/lessons/lesson_77_metrics) | Follow a slow request step by step |
+| 78 | [Docker images and workers](backend/lessons/lesson_78_docker) | Package the app and choose a worker count |
+| 79 | [Reverse proxy and HTTPS](backend/lessons/lesson_79_proxy) | Put a safe front door on the app |
+| 80 | [CI/CD and zero-downtime deployment](backend/lessons/lesson_80_release) | Release automatically without an outage |
+| 81 | [Services and repositories](backend/lessons/lesson_81_layers) *(optional)* | Know when extra layers help or hurt |
+| 82 | [Stateless apps and scaling](backend/lessons/lesson_82_scaling) | Choose bigger machines or more machines |
+| 83 | [Queues, monolith vs microservices](backend/lessons/lesson_83_queues) | Build a real job queue; avoid splitting too early |
+
+Then: [Checkpoint E](backend/lessons/checkpoint_e/README.md)
 
 <a id="part-f"></a>
 
-#### Part F: AI engineering with FastAPI (16 topics, planned)
+#### Part F: AI engineering with FastAPI (16 topics)
 
 | # | Topic | After it, you can |
 |---|---|---|
-| 84 | Models, tokens, embeddings, context | Explain AI basics without magic |
-| 85 | Serving a small ML model | Load once and keep the API responsive |
-| 86 | Batching predictions *(optional)* | Trade a little waiting for more throughput |
-| 87 | Calling an LLM safely | Use a fake or real provider with timeouts and retries |
-| 88 | Streaming AI answers | Show words as they arrive |
-| 89 | Structured output, tokens and cost | Check AI output and track spending |
-| 90 | Embeddings and exact search with pgvector | Search books by meaning |
-| 91 | Approximate vector search *(optional)* | Balance speed and accuracy |
-| 92 | RAG: chunking, retrieval, citations | Build "Ask the Librarian" with sources |
-| 93 | Hybrid search and reranking *(optional)* | Improve what the assistant finds |
-| 94 | Tool calling and simple agents | Let AI act within strict limits |
-| 95 | MCP basics *(optional)* | Offer library tools in a standard way |
-| 96 | Long AI jobs, caching and budgets | Control slow, costly work per user |
-| 97 | Prompt injection and data leakage | Attack and defend our own assistant |
-| 98 | Unsafe output and excessive agency | Treat AI output as untrusted |
-| 99 | Evaluating and monitoring AI answers | Catch quality drops before users do |
+| 84 | [Models, tokens, embeddings, context](backend/lessons/lesson_84_ai_basics) | Explain AI basics without magic |
+| 85 | [Serving a small ML model](backend/lessons/lesson_85_serving_ml) | Load once and keep the API responsive |
+| 86 | [Batching predictions](backend/lessons/lesson_86_batching) *(optional)* | Trade a little waiting for more throughput |
+| 87 | [Calling an LLM safely](backend/lessons/lesson_87_calling_llm) | Use a fake or real provider with timeouts and retries |
+| 88 | [Streaming AI answers](backend/lessons/lesson_88_streaming_ai) | Show words as they arrive |
+| 89 | [Structured output, tokens and cost](backend/lessons/lesson_89_structured) | Check AI output and track spending |
+| 90 | [Embeddings and exact search with pgvector](backend/lessons/lesson_90_embeddings) | Search books by meaning |
+| 91 | [Approximate vector search](backend/lessons/lesson_91_approximate) *(optional)* | Balance speed and accuracy |
+| 92 | [RAG: chunking, retrieval, citations](backend/lessons/lesson_92_rag) | Build "Ask the Librarian" with sources |
+| 93 | [Hybrid search and reranking](backend/lessons/lesson_93_hybrid) *(optional)* | Improve what the assistant finds |
+| 94 | [Tool calling and simple agents](backend/lessons/lesson_94_tools) | Let AI act within strict limits |
+| 95 | [MCP basics](backend/lessons/lesson_95_mcp) *(optional)* | Offer library tools in a standard way |
+| 96 | [Long AI jobs, caching and budgets](backend/lessons/lesson_96_budgets) | Control slow, costly work per user |
+| 97 | [Prompt injection and data leakage](backend/lessons/lesson_97_injection) | Attack and defend our own assistant |
+| 98 | [Unsafe output and excessive agency](backend/lessons/lesson_98_agency) | Treat AI output as untrusted |
+| 99 | [Evaluating and monitoring AI answers](backend/lessons/lesson_99_evaluation) | Catch quality drops before users do |
+
+Then: [Checkpoint F](backend/lessons/checkpoint_f/README.md)
 
 <a id="part-g"></a>
 
-#### Part G: Capstone (4 topics, planned)
+#### Part G: Capstone (4 topics)
 
 | # | Topic | After it, you can |
 |---|---|---|
-| 100 | Finish and load test Smart Library | State what load it can handle, with evidence |
-| 101 | Full security review | Find, rank and fix weaknesses |
-| 102 | Deploy it | Run it on a host you choose |
-| 103 | Maintenance guide | Update, back up, restore and repair it alone |
+| 100 | [Finish and load test Smart Library](backend/lessons/lesson_100_load_test) | State what load it can handle, with evidence |
+| 101 | [Full security review](backend/lessons/lesson_101_review) | Find, rank and fix weaknesses |
+| 102 | [Deploy it](backend/lessons/lesson_102_deploy) | Run it on a host you choose |
+| 103 | [Maintenance guide](backend/lessons/lesson_103_maintenance) | Update, back up, restore and repair it alone |
+
+Then: [Checkpoint G](backend/lessons/checkpoint_g/README.md)
 
 ### What is inside a lesson folder
 
@@ -252,8 +259,16 @@ backend/
 │   ├── env.py           # tells Alembic which database and models to use
 │   ├── script.py.mako   # the template for new migrations
 │   └── versions/        # the migrations, in order
+├── deploy/
+│   ├── release.sh       # a new version without a break
+│   ├── backup.sh        # writes the database into a file
+│   ├── restore.sh       # loads such a file into a new database
+│   ├── check_server.py  # looks at your server from outside
+│   └── github-checks.yml # checks for GitHub Actions. Not active yet
 ├── docs/
 │   ├── SETUP.md         # how to prepare your computer
+│   ├── DEPLOY.md        # how to put the library on a server
+│   ├── MAINTENANCE.md   # backups, updates, and what to do on a bad day
 │   └── COURSE_RULES.md  # how the lessons are written
 ├── ROADMAP.md           # all lessons, quizzes and progress
 ├── GLOSSARY.md          # the meaning of new words
@@ -262,7 +277,11 @@ backend/
 ├── uv.lock              # the exact version of every package
 ├── .python-version      # the Python version for uv
 ├── alembic.ini          # the settings of Alembic
-├── compose.yaml         # PostgreSQL in Docker
+├── compose.yaml         # PostgreSQL, Redis, the app and the worker in Docker
+├── compose.internet.yaml # what is different on a real server
+├── Dockerfile           # how the box of the app is built
+├── Caddyfile            # the front door with HTTPS
+├── .dockerignore        # what never goes into the box
 ├── .env.example         # example settings, without real secrets
 └── .gitignore           # what Git must not save
 ```
@@ -272,10 +291,13 @@ backend/
 ```mermaid
 flowchart TD
     V[Visitor] --> M["Middleware (main.py)"]
-    M --> R["Route (books, members, loans, reviews, login)"]
+    M --> R["Route (books, loans, login, ask, ...)"]
     R --> S["Session (database.py)"]
+    R -.-> C[(Redis: cache and limits)]
+    R -.-> A["AI model (llm.py)"]
     S --> T["Tables (models.py)"]
     T --> D[(SQLite or PostgreSQL)]
+    W["Worker (worker.py)"] --> S
 ```
 
 The answer travels back the same way. A request meets the middleware in this order:
@@ -304,7 +326,10 @@ The answer travels back the same way. A request meets the middleware in this ord
 | [`books.py`](backend/app/books.py) | List, show, add, change and delete books |
 | [`members.py`](backend/app/members.py) | Join the library, and show a member |
 | [`loans.py`](backend/app/loans.py) | Lend books and bring them back, safely when many people ask at once |
-| [`reviews.py`](backend/app/reviews.py) | Read and write reviews of a book |
+| [`reviews.py`](backend/app/reviews.py) | Read, write and delete reviews of a book |
+| [`ask.py`](backend/app/ask.py) | "Ask the Librarian": answers with sources |
+| [`assistant.py`](backend/app/assistant.py) | An assistant with three tools. It changes nothing |
+| [`health.py`](backend/app/health.py) | Tells a machine whether the app is well |
 | [`login.py`](backend/app/login.py) | Login, logout, sessions, changing the password, and the rules "logged in" and "librarian" |
 
 **Database**
@@ -325,20 +350,49 @@ The answer travels back the same way. A request meets the middleware in this ord
 | [`limits.py`](backend/app/limits.py) | Limits the number of requests, and of password guesses |
 | [`security_log.py`](backend/app/security_log.py) | Records security events such as wrong logins, and raises an alarm |
 
-**Errors and logs**
+**AI**
+
+| File | What it does |
+|---|---|
+| [`llm.py`](backend/app/llm.py) | Asks a language model, with a time limit and a fuse |
+| [`fake_llm.py`](backend/app/fake_llm.py) | The pretend model: free, and always the same |
+| [`pretend_claude.py`](backend/app/pretend_claude.py) | A pretend server of the provider, for tests |
+| [`meaning.py`](backend/app/meaning.py) | Turns texts into numbers for their meaning |
+| [`passages.py`](backend/app/passages.py) | Cuts texts into passages, and finds the nearest |
+| [`read_books.py`](backend/app/read_books.py) | Makes the passages of all books |
+| [`summaries.py`](backend/app/summaries.py) | Sums up the reviews of a book |
+| [`ai_budget.py`](backend/app/ai_budget.py) | How much money the AI may spend in a day |
+| [`ai_text.py`](backend/app/ai_text.py) | Puts foreign texts into boxes, and removes links from answers |
+| [`check_answers.py`](backend/app/check_answers.py) | An exam for the assistant, with [`ask_questions.json`](backend/app/ask_questions.json) |
+
+**Speed and background work**
+
+| File | What it does |
+|---|---|
+| [`cache.py`](backend/app/cache.py) | Remembers expensive answers in Redis |
+| [`once.py`](backend/app/once.py) | Makes a thing only once, also with many threads |
+| [`breaker.py`](backend/app/breaker.py) | Stops asking a helper that does not answer |
+| [`jobs.py`](backend/app/jobs.py) | Work for later, written down in the database |
+| [`worker.py`](backend/app/worker.py) | A program of its own that does these jobs |
+| [`clean_up.py`](backend/app/clean_up.py) | Deletes old rows that nobody needs any more |
+| [`practice_redis.py`](backend/app/practice_redis.py) | A corner of Redis for lessons and tests |
+
+**Errors, logs and metrics**
 
 | File | What it does |
 |---|---|
 | [`errors.py`](backend/app/errors.py) | The app's own errors, and the answers that visitors see |
 | [`request_facts.py`](backend/app/request_facts.py) | A number, a time and a log line for each request |
 | [`slow_questions.py`](backend/app/slow_questions.py) | A log line for each slow database query |
+| [`metrics.py`](backend/app/metrics.py) | Numbers about all visits, for Prometheus |
 
 **Commands**
 
 | File | What it does |
 |---|---|
 | [`add_examples.py`](backend/app/add_examples.py) | Adds three example books, if there are none |
-| [`make_librarian.py`](backend/app/make_librarian.py) | Makes a member a librarian |
+| [`make_librarian.py`](backend/app/make_librarian.py) | Makes a member a librarian, or takes the right away |
+| [`load_test.py`](backend/app/load_test.py) | Sends many visitors to your own app, and shows how long they wait |
 
 **Tests**
 
@@ -358,6 +412,19 @@ The answer travels back the same way. A request meets the middleware in this ord
 | [`test_request_facts.py`](backend/app/test_request_facts.py) | Request numbers and the log of visits |
 | [`test_slow_questions.py`](backend/app/test_slow_questions.py) | The log of slow queries |
 | [`test_settings.py`](backend/app/test_settings.py) | The settings |
+| [`test_health.py`](backend/app/test_health.py) | Health checks, metrics and logs for machines |
+| [`test_cache.py`](backend/app/test_cache.py) | The cache |
+| [`test_shared_limits.py`](backend/app/test_shared_limits.py) | Several copies of the app count together |
+| [`test_breaker.py`](backend/app/test_breaker.py) | The breaker |
+| [`test_once.py`](backend/app/test_once.py) | Things that are made only once |
+| [`test_jobs.py`](backend/app/test_jobs.py) | No job is lost, and none is done twice at once |
+| [`test_clean_up.py`](backend/app/test_clean_up.py) | Old rows go, and everything else stays |
+| [`test_llm.py`](backend/app/test_llm.py) | A model that is slow, broken or wrong |
+| [`test_ask.py`](backend/app/test_ask.py) | Answers need a source |
+| [`test_assistant.py`](backend/app/test_assistant.py) | The assistant can change nothing |
+| [`test_passages.py`](backend/app/test_passages.py) | Books are found by what they are about |
+| [`test_ai_budget.py`](backend/app/test_ai_budget.py) | The money has an end |
+| [`test_review_findings.py`](backend/app/test_review_findings.py) | The holes that the security review found |
 
 ### Database tables
 
@@ -371,6 +438,10 @@ All of them are in [`models.py`](backend/app/models.py).
 | `reviews` | `Review` | Stars and a comment. One for each member and book |
 | `login_sessions` | `LoginSession` | Who is logged in. It keeps only a fingerprint of the token |
 | `lending_keys` | `LendingKey` | Keys of earlier lending requests, so that a repeated request never lends twice |
+| `jobs` | `Job` | Work that the worker does later |
+| `passages` | `Passage` | Pieces of the texts about books, with numbers for their meaning |
+| `review_summaries` | `ReviewSummary` | What readers think of a book, summed up by the AI |
+| `ai_spending` | `AiSpending` | What the AI has cost on each day |
 
 ### Migrations
 
@@ -380,6 +451,9 @@ All of them are in [`models.py`](backend/app/models.py).
 | [`0002_lending_keys.py`](backend/migrations/versions/0002_lending_keys.py) | The table for lending keys |
 | [`0003_indexes_for_foreign_keys.py`](backend/migrations/versions/0003_indexes_for_foreign_keys.py) | Indexes for the foreign keys |
 | [`0004_passwords_and_logins.py`](backend/migrations/versions/0004_passwords_and_logins.py) | Passwords, librarians and login sessions |
+| [`0005_jobs.py`](backend/migrations/versions/0005_jobs.py) | The table for jobs |
+| [`0006_ai.py`](backend/migrations/versions/0006_ai.py) | The tables for the AI |
+| [`0007_search_in_titles.py`](backend/migrations/versions/0007_search_in_titles.py) | An index for the search in titles |
 
 ## Run the backend
 
@@ -398,7 +472,7 @@ Then open the interactive documentation at <http://127.0.0.1:8000/docs>.
 
 Without any settings, the app keeps its data in a SQLite file, `backend/library.db`.
 
-### Use PostgreSQL instead
+### Use PostgreSQL and Redis instead
 
 You also need [Docker](https://docs.docker.com/get-started/get-docker/). In `backend/`, copy the example settings:
 
@@ -406,13 +480,20 @@ You also need [Docker](https://docs.docker.com/get-started/get-docker/). In `bac
 cp .env.example .env
 ```
 
-Choose your own `LIBRARY_DATABASE_PASSWORD` in `.env`, and then start the database:
+Choose your own `LIBRARY_DATABASE_PASSWORD` in `.env`, and then start both:
 
 ```bash
 docker compose up --detach --wait
 ```
 
 Now run the `alembic`, `add_examples` and `uvicorn` commands from above again. Git ignores `.env`, so your password stays on your computer.
+
+Two more things are optional. The app also works without them:
+
+```bash
+uv run python -m app.read_books   # prepare the books for the search by meaning
+uv run python -m app.worker       # do the jobs in the background, in a second window
+```
 
 ### Become a librarian
 
@@ -422,7 +503,11 @@ Changing books needs a librarian. Join with `POST /members` in `/docs`, and then
 uv run python -m app.make_librarian your@email.example
 ```
 
-Then log in with `POST /login` on the same page.
+It shows the number and the name of this member. Type `yes`, and then log in with `POST /login` on the same page.
+
+### Put it on a server
+
+Follow the [deploy guide](backend/docs/DEPLOY.md). Afterwards, the [maintenance guide](backend/docs/MAINTENANCE.md) shows how to back it up, update it and repair it.
 
 ## API overview
 
@@ -432,6 +517,11 @@ Then log in with `POST /login` on the same page.
 | `/books`, `/books/{book_id}` | `POST`, `PUT`, `DELETE` | librarians |
 | `/books/{book_id}/reviews` | `GET` | everybody |
 | `/books/{book_id}/reviews` | `POST` | members |
+| `/books/{book_id}/reviews/{member_id}` | `DELETE` | the member who wrote it, and librarians |
+| `/books/best`, `/books/by-meaning`, `/books/{book_id}/reviews/summary` | `GET` | everybody |
+| `/ask`, `/ask/stream`, `/assistant` | `POST` | members |
+| `/me/ai-budget` | `GET` | members |
+| `/health/live`, `/health/ready` | `GET` | everybody, but not from outside on a real server |
 | `/members` | `POST` | everybody |
 | `/members/{member_id}` | `GET` | librarians |
 | `/loans` | `GET`, `POST` | members for themselves, librarians for everybody |
@@ -490,7 +580,7 @@ In `backend/`:
 
 ```bash
 uv run pytest app        # test the Smart Library API
-uv run pytest            # test the app and all lessons (takes a few minutes)
+uv run pytest            # test the app and all lessons (takes several minutes, and many need PostgreSQL and Redis)
 uv run ruff check .      # look for mistakes
 ```
 
