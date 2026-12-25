@@ -31,6 +31,7 @@ MEMBERS = {
     ("DELETE", "/me/sessions"),
     ("PUT", "/me/password"),
     ("POST", "/books/{book_id}/reviews"),
+    ("DELETE", "/books/{book_id}/reviews/{member_id}"),
     ("GET", "/loans"),
     ("POST", "/loans"),
     ("POST", "/ask"),

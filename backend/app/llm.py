@@ -166,11 +166,16 @@ class ClaudeModel:
             raw=blocks,
         )
 
+    def not_ready(self, error: Exception) -> AiNotReadyError:
+        # After a time limit, nobody knows whether the model has written something.
+        slow = isinstance(error, self.errors.APITimeoutError)
+        return AiNotReadyError(type(error).__name__, maybe_paid=slow)
+
     def answer(self, prompt: Prompt) -> Reply:
         try:
             return self.read(self.client.messages.create(**self.options(prompt)))
         except self.errors.APIError as error:
-            raise AiNotReadyError(type(error).__name__) from error
+            raise self.not_ready(error) from error
 
     def stream(self, prompt: Prompt) -> Iterator[str | Reply]:
         try:
@@ -179,7 +184,7 @@ class ClaudeModel:
                 yield from line.text_stream
                 yield self.read(line.get_final_message())
         except self.errors.APIError as error:
-            raise AiNotReadyError(type(error).__name__) from error
+            raise self.not_ready(error) from error
 
 
 class CarefulModel:

@@ -13,8 +13,8 @@ from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import NewSession
-from app.errors import BudgetSpentError
-from app.llm import CarefulModel, Prompt, Reply
+from app.errors import AiNotReadyError, BudgetSpentError
+from app.llm import MORE_TRIES, CarefulModel, Prompt, Reply
 from app.models import AiSpending
 from app.settings import get_settings
 
@@ -112,7 +112,7 @@ class Budget:
 
         If nothing came back, the money goes back, too. If the answer broke off in the
         middle, we do not know what the provider has counted. Then the highest price
-        stays on the bill.
+        stays on the bill. After a time limit it is the same, for each try.
         """
         aside = model.most_cost(prompt)
         day = self.clock().date()
@@ -120,6 +120,11 @@ class Budget:
         bill = Bill()
         try:
             yield bill
+        except AiNotReadyError as error:
+            if error.maybe_paid and not bill.began:
+                bill.began = True
+                self.correct(member_id, day, aside * MORE_TRIES)
+            raise
         finally:
             if bill.reply is not None:
                 real = model.cost(bill.reply.tokens_in, bill.reply.tokens_out)

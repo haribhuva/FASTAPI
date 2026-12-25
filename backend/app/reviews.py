@@ -2,18 +2,24 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
 from app.books import BEST_BOOKS, AskedBook
 from app.cache import AppCache
 from app.database import Db
-from app.errors import AlreadyReviewedError, NoSummaryError
+from app.errors import (
+    AlreadyReviewedError,
+    NoSummaryError,
+    NotAllowedError,
+    ReviewNotFoundError,
+)
 from app.jobs import add_job
 from app.login import CurrentMember
-from app.models import Review, ReviewSummary
+from app.models import LARGEST_ID, Review, ReviewSummary
+from app.security_log import security_log
 from app.settings import get_settings
 from app.summaries import WhatReadersThink
 
@@ -71,6 +77,29 @@ def add_review(
         raise AlreadyReviewedError from error
     cache.forget(BEST_BOOKS)
     return review
+
+
+@router.delete("/{member_id}", status_code=204)
+def delete_review(
+    me: CurrentMember,
+    book: AskedBook,
+    member_id: Annotated[int, Path(ge=1, le=LARGEST_ID)],
+    db: Db,
+    cache: AppCache,
+) -> None:
+    """Take a review away. Members may do it with their own, and librarians with all."""
+    if me.id != member_id and not me.is_librarian:
+        security_log.note("not_allowed", me.id)
+        raise NotAllowedError
+    review = db.get(Review, (book.id, member_id))
+    if review is None:
+        raise ReviewNotFoundError
+    db.delete(review)
+    # The summary may repeat what must go. So it goes too, and is written once more.
+    db.execute(delete(ReviewSummary).where(ReviewSummary.book_id == book.id))
+    add_job(db, "sum_up_reviews", {"book_id": book.id})
+    db.commit()
+    cache.forget(BEST_BOOKS)
 
 
 class PublicSummary(WhatReadersThink):

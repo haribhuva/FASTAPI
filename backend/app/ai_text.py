@@ -5,7 +5,8 @@ from collections.abc import Iterable, Iterator
 from html import escape
 
 # http://..., //example.com, [text](address), www.example.com and example.com/page
-LINK = re.compile(r"\S*(?://\w|\]\(|www\.|\w\.[a-z]{2,}/)\S*", re.IGNORECASE)
+LINK = re.compile(r"//\w|\]\(|www\.|\w\.[a-z]{2,}/", re.IGNORECASE)
+WORD = re.compile(r"\S+")
 NO_LINK = "(link removed)"
 
 
@@ -17,7 +18,9 @@ def as_data(tag: str, text: str, **facts: object) -> str:
 
 def without_links(text: str) -> str:
     """The model may show no links. Nobody has checked where they lead."""
-    return LINK.sub(NO_LINK, text)
+    # Word by word. One pattern for everything needed seconds for a very long word, and
+    # meanwhile nobody else was served (lesson 101).
+    return WORD.sub(lambda word: NO_LINK if LINK.search(word[0]) else word[0], text)
 
 
 def clean_pieces(pieces: Iterable[str]) -> Iterator[str]:

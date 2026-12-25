@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.members import joins
 from app.models import Member
 
 PERSUASION = {"title": "Persuasion", "author": "Jane Austen", "pages": 249}
@@ -127,7 +128,8 @@ def test_many_books_at_once_all_get_their_own_number(client: TestClient) -> None
 
 
 def test_a_percent_sign_is_only_a_percent_sign(client: TestClient) -> None:
-    assert client.get("/books", params={"word": "%"}).json() == []
+    # As a wildcard, it would find Dune.
+    assert client.get("/books", params={"word": "dun%"}).json() == []
 
 
 def test_the_same_email_address_cannot_join_twice(client: TestClient) -> None:
@@ -140,6 +142,7 @@ def test_the_same_email_address_cannot_join_twice(client: TestClient) -> None:
 def test_a_refused_member_does_not_disturb_the_next_one(client: TestClient) -> None:
     for _ in range(20):  # more than the pool has connections
         client.post("/members", json=ASHA)
+        joins.forget()  # one address may not try so often
     ravi = ASHA | {"name": "Ravi", "email": "ravi@example.com"}
     assert client.post("/members", json=ravi).status_code == 201
 

@@ -22,12 +22,13 @@ from app.llm import CarefulModel, get_model
 from app.login import get_current_member, guard
 from app.main import app, buckets
 from app.meaning import FakeEmbedder, get_embedder
+from app.members import joins
 from app.models import Member
 from app.practice_database import practice_database
 from app.security_log import security_log
 
 # Count only in the memory. The tests must not fill the buckets of the real app.
-for each in (buckets, guard.pairs, guard.addresses):
+for each in (buckets, guard.pairs, guard.addresses, joins):
     each.shared = Cache(None)
 
 # Not in the database, so that the first member of a test still gets the number 1.
@@ -75,6 +76,7 @@ def visitor(new_session: sessionmaker[Session]) -> Iterator[TestClient]:
     app.dependency_overrides[load_ai] = lambda: None
     buckets.forget()
     guard.forget()
+    joins.forget()
     security_log.forget()
     # https, because the login cookie travels only over HTTPS.
     with TestClient(app, base_url="https://localhost") as test_client:

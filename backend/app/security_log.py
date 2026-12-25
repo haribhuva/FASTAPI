@@ -17,6 +17,9 @@ Event = Literal[
     "not_allowed",
     "foreign_page",
     "became_librarian",
+    "no_librarian_now",
+    "join_blocked",
+    "join_known_email",
 ]
 
 # So many of one kind within five minutes are not normal for a library of our size.
@@ -25,6 +28,8 @@ ALARMS: dict[Event, int] = {
     "login_blocked": 10,
     "not_allowed": 20,
     "foreign_page": 20,
+    "join_blocked": 10,
+    "join_known_email": 10,
 }
 SECONDS = 300
 

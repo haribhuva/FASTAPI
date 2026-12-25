@@ -1,9 +1,10 @@
 """Everything about books."""
 
+import re
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, Response
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, TypeAdapter
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import undefer
@@ -90,10 +91,20 @@ def get_book(book_id: Annotated[int, Path(ge=1, le=LARGEST_ID)], db: Db) -> Book
 AskedBook = Annotated[Book, Depends(get_book)]
 
 
+THREE_LETTERS = re.compile(r"[^\W_]{3}")
+
+
+def can_be_found(word: str) -> str:
+    """The index knows groups of three letters. Without one, we would read all books."""
+    if word and not THREE_LETTERS.search(word):
+        raise ValueError("a word needs at least three letters or digits in a row")
+    return word
+
+
 @router.get("", response_model=list[PublicBook])
 def list_books(
     db: Db,
-    word: Annotated[str, Query(max_length=100)] = "",
+    word: Annotated[str, Query(max_length=100), AfterValidator(can_be_found)] = "",
     limit: Annotated[int, Query(ge=1, le=settings.max_books_per_page)] = 10,
     after: Annotated[int, Query(ge=0, le=LARGEST_ID)] = 0,
 ) -> list[Book]:

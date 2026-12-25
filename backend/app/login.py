@@ -173,11 +173,12 @@ def get_unchanged(db: Db, member_id: int, stored: str | None) -> Member:
 
 @router.post("/login", response_model=Me)
 def log_in(
+    # First the seat, then the database (lesson 101).
+    check: PasswordCheck,
     login: Login,
     response: Response,
     db: Db,
     now: Now,
-    check: PasswordCheck,
 ) -> Member:
     """Start a session. The answer never says what exactly was wrong."""
     known = select(Member.id, Member.password_hash).where(Member.email == login.email)
