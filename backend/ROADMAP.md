@@ -225,10 +225,10 @@ See the [instructions](lessons/checkpoint_f/README.md).
 
 | Status | # | Title | After it, you can | Needs | Type |
 |---|---|---|---|---|---|
-| ⬜ | 100 | Finish and load test Smart Library | State what load it can handle, with evidence | core lessons in A–F | core |
-| ⬜ | 101 | Full security review | Find, rank and fix weaknesses | 69, 98, 100 | core |
-| ⬜ | 102 | Deploy it | Run it on a host you choose | 80, 101 | core |
-| ⬜ | 103 | Maintenance guide | Update, back up, restore and repair it alone | 102 | core |
+| ✅ | 100 | Finish and load test Smart Library | State what load it can handle, with evidence | core lessons in A–F | core |
+| ✅ | 101 | Full security review | Find, rank and fix weaknesses | 69, 98, 100 | core |
+| ✅ | 102 | Deploy it | Run it on a host you choose | 80, 101 | core |
+| ✅ | 103 | Maintenance guide | Update, back up, restore and repair it alone | 102 | core |
 
 ### ⬜ Checkpoint G
 
@@ -241,4 +241,4 @@ See the [instructions](lessons/checkpoint_f/README.md).
 
 **Build it yourself:** a maintenance drill using only your own guide. Restore a backup
 into an empty database, upgrade one package safely, and fix every step that was
-unclear.
+unclear. See the [instructions](lessons/checkpoint_g/README.md).

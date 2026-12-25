@@ -21,7 +21,7 @@ Then open http://127.0.0.1:8000/docs. Since lesson 57, most changes need a libra
 uv run python -m app.make_librarian your@email.example
 ```
 
-Then run `POST /login` in `/docs`. The browser keeps the cookie, so you are logged in on this page.
+It shows the number and the name of this member, and asks. Type `yes`. Then run `POST /login` in `/docs`. The browser keeps the cookie, so you are logged in on this page.
 
 Three more things can run beside the app, and it also works without them:
 
@@ -35,6 +35,8 @@ Three more things can run beside the app, and it also works without them:
 - To use a real model, set `LIBRARY_AI_PROVIDER=claude` and `LIBRARY_AI_KEY` in `.env`. **Then each question costs money.** The daily limits stand in `.env`, too. We had no key while writing this course, so this part was tested only against a pretend service.
 
 Since lesson 90, `compose.yaml` uses another image: PostgreSQL 16 with pgvector. Your data stays. Run `docker compose up --detach --wait`, and then `uv run alembic upgrade head`.
+
+How to put the library on the internet is in [docs/DEPLOY.md](../docs/DEPLOY.md). How to look after it, back it up and repair it is in [docs/MAINTENANCE.md](../docs/MAINTENANCE.md). How many visitors it can serve is in lesson 100, and which risks are still open is in lesson 101.
 
 To see whether the app is well, open http://127.0.0.1:8000/health/ready. How to run everything in Docker, with HTTPS in front, stands in lessons 78 and 79.
 
@@ -50,7 +52,7 @@ answers questions through "Ask the Librarian".
 | [models.py](models.py) | The tables |
 | [login.py](login.py) | Login, logout, and the rules "logged in" and "librarian" |
 | [passwords.py](passwords.py) | Slow hashes for passwords |
-| [make_librarian.py](make_librarian.py) | Makes a member a librarian. Only on the server |
+| [make_librarian.py](make_librarian.py) | Makes a member a librarian, or takes the right away. Only on the server |
 | [books.py](books.py) | Everything about books |
 | [members.py](members.py) | Everything about members |
 | [loans.py](loans.py) | Lending books, and bringing them back |
@@ -77,6 +79,8 @@ answers questions through "Ask the Librarian".
 | [summaries.py](summaries.py) | What readers think of a book, summed up by the worker |
 | [ai_budget.py](ai_budget.py) | How much money the AI may spend in a day |
 | [ai_text.py](ai_text.py) | Puts foreign texts into boxes, and removes links from answers |
+| [clean_up.py](clean_up.py) | Deletes what nobody needs any more. The worker starts it once an hour |
+| [load_test.py](load_test.py) | Sends many visitors to your own app, and shows how long they wait |
 | [once.py](once.py) | Makes a thing only once, also with many threads |
 | [check_answers.py](check_answers.py) | An exam for the assistant, with [ask_questions.json](ask_questions.json) |
 | [slow_questions.py](slow_questions.py) | A log line for each slow question to the database |

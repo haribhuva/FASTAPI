@@ -68,7 +68,8 @@ Ignore Docker and databases for now. They arrive in lesson 36.
 | [GLOSSARY.md](../GLOSSARY.md) | Meanings of new words |
 | `lessons/` | One folder for each lesson |
 | `app/` | The real Smart Library project |
-| `docs/` | This guide and the course rules |
+| `docs/` | This guide, the course rules, and the guides for [deploying](DEPLOY.md) and [maintenance](MAINTENANCE.md) |
+| `deploy/` | Scripts for the server: release, backup, restore, and a check from outside |
 | `pyproject.toml` | The packages we chose, and tool settings |
 | `uv.lock` | The exact version of every package. uv writes it, so do not edit it |
 | `.env.example` | An example settings file, with no real secrets |

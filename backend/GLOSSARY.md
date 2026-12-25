@@ -36,6 +36,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Backfill | Filling a new column for the old rows, in small batches. | Lesson 43 |
 | Background task | Work that the app does after the answer. After a crash, it is lost. | Lesson 23 |
 | Backoff | Waiting longer after each failed try. | Lesson 74 |
+| Backup | A copy of the data, from another time and in another place. | Lesson 103 |
 | Batching | Doing several pieces of work together, because that is quicker for each one. | Lesson 86 |
 | Blocking call | A call that keeps the turn while it waits, so nobody else can continue. | Lesson 19 |
 | Blue-green release | Start all copies of the new version beside the old ones, and then move the visitors. | Lesson 80 |
@@ -90,6 +91,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Covering index | An index that holds the whole answer, so the table is not needed. | Lesson 42 |
 | CPU work | Calculating. The processor is busy the whole time. | Lesson 20 |
 | Credential stuffing | Trying stolen pairs of email and password from another website. | Lesson 65 |
+| Cron | The clock of Linux that starts programs at fixed times. | Lesson 103 |
 | Cross-site scripting (XSS) | A stranger brings their own program into your page, and it runs in the browser of the visitor. | Lesson 98 |
 | CSRF | A foreign website sends a request in the name of a visitor who is logged in. | Lesson 56 |
 | Cursor | A bookmark in a long list. It says where to go on. | Lesson 44 |
@@ -104,6 +106,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Dependency injection | A function says what it needs, and somebody else hands it over. | Lesson 15 |
 | `dependency_overrides` | A dictionary that replaces a dependency, for example in a test. | Lesson 15 |
 | `Depends` | Tells FastAPI to call a function first, and to hand over its answer. | Lesson 15 |
+| Deploy | To put an app where its visitors can reach it. | Lesson 102 |
 | Deque | A list that is quick at both ends. | Lesson 67 |
 | Detached object | An object whose Session is closed. Its changes are not saved. | Lesson 29 |
 | Development | Your own computer, where you write the app. | Lesson 12 |
@@ -132,6 +135,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Fail closed | If a check cannot be made, the answer is no. | Lesson 68 |
 | FastAPI | The framework we use to build APIs. | Lesson 8 |
 | Field | One named value inside a model, such as `title`. | Lesson 10 |
+| Firewall | A guard that decides which ports of a computer can be reached from outside. | Lesson 102 |
 | Fixture | A function that prepares something for a test, and tidies up afterwards. | Lesson 24 |
 | Flush | The Session sends its changes to the database. They are not final yet. | Lesson 30 |
 | Foreign key | A column that holds the primary key of a row in another table. | Lesson 26 |
@@ -157,6 +161,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Hit rate | How many of 100 questions the cache could answer. | Lesson 72 |
 | HMAC | A signature made with one common secret key. Only who has the key can make or check it. | Lesson 66 |
 | HNSW | An index for vectors. It goes from neighbour to neighbour. | Lesson 91 |
+| Host | A company that gives you a computer on the internet for your app. | Lesson 102 |
 | Host header | The name of the server that a visitor wants to reach. A visitor can forge it. | Lesson 51 |
 | HSTS | A header that tells the browser: use only HTTPS with us. | Lesson 60 |
 | HTTP | The agreed way that web clients and servers write questions and answers. | Lesson 6 |
@@ -198,6 +203,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `Literal` | A type hint that allows only the exact values you list. | Lesson 12 |
 | Little's law | Visitors inside = visitors each second × seconds that each one stays. | Lesson 70 |
 | LLM | A large language model. It writes text, one token after another. | Lesson 84 |
+| Load shedding | To send some visitors away at once with an honest answer, so that the others are served well. | Lesson 100 |
 | Load test | Many artificial visitors at once, to see what the app can carry. | Lesson 71 |
 | Localhost | This computer. Its address is `127.0.0.1`. | Lesson 6 |
 | Lock | Lets only one thread at a time into a piece of code. | Lesson 20 |
@@ -211,6 +217,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | `lru_cache` | A decorator that remembers a function's answer, so it runs only once. | Lesson 12 |
 | Lua | A small language. Redis runs scripts in it. | Lesson 82 |
 | Machine learning | A program finds its rules in many examples, instead of a person writing them. | Lesson 84 |
+| Managed database | A database that the host looks after: updates, backups and repairs. | Lesson 102 |
 | Markdown | A simple way to write formatted text with normal signs, such as `**bold**`. | Lesson 98 |
 | Mass assignment | An attack: a visitor sends extra fields, and the app saves them. | Lesson 11 |
 | max_connections | The most connections that a PostgreSQL server allows, for all programs together. | Lesson 46 |
@@ -268,6 +275,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | pg_stat_statements | An extension that counts each kind of question, and adds up its time. | Lesson 47 |
 | pgvector | A part that you add to PostgreSQL. It saves vectors and compares them. | Lesson 90 |
 | Pickle | Python's way to save objects. Opening one can run code, so never open one from a stranger. | Lesson 66 |
+| Platform (PaaS) | A host that runs your app for you. You do not look after the server. | Lesson 102 |
 | Port | A number that says which program on a computer you want. | Lesson 6 |
 | PostgreSQL | A database server for many users at once. | Lesson 36 |
 | Pre-ping | A small check before a connection from the pool is used. | Lesson 46 |
@@ -297,6 +305,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Recall | Which part of the really best answers a search has found. | Lesson 91 |
 | Reciprocal rank fusion | A way to join two lists by the places, and not by the scores. | Lesson 93 |
 | Redis | A very quick store in the memory, which all copies of an app share. | Lesson 72 |
+| ReDoS | An attack with a text for which a search pattern needs extremely long. | Lesson 101 |
 | Refactoring | Changing the inside of a program while the outside stays the same. | Lesson 18 |
 | Refresh | Reading an object's row again right now. | Lesson 30 |
 | Refresh token | A long-lived token that is only used to get a new access token. | Lesson 55 |
@@ -311,15 +320,20 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Response | The answer sent by a server. | Lesson 6 |
 | `response_model` | Tells FastAPI which fields may go out in an answer. | Lesson 11 |
 | REST | A set of ideas for clear web addresses. The address names a thing, and the method says what to do. | Lesson 7 |
+| Restore | To turn a backup into a working database again. | Lesson 103 |
 | Retry | Trying the same request again after a failure. | Lesson 74 |
 | Reverse proxy | A program in front of the app that receives all visitors. | Lesson 79 |
 | Revocation | Taking back a token before it runs out. | Lesson 55 |
+| Risk | How likely something bad is, times how bad it would be. | Lesson 101 |
 | Role | What a person is, such as member or librarian. It limits what they may do. | Lesson 57 |
 | Rollback | Taking back all changes since the last commit. | Lesson 25 |
 | Rolling release | Replace the copies of the app one by one, so that some always work. | Lesson 80 |
 | Rotation (tokens) | Each refresh token works once, and is exchanged for a new one. | Lesson 55 |
 | Router (`APIRouter`) | A group of routes that an app can include. | Lesson 18 |
 | Row | One thing in a table, such as one book. | Lesson 25 |
+| RPO | How much data may be lost, counted in time. With one backup each night, up to a day. | Lesson 103 |
+| RTO | How long it may take until all works again after an accident. | Lesson 103 |
+| Runbook | A guide for an emergency. It says what to do, step by step. | Lesson 103 |
 | Salt | Random letters that are hashed together with a password, so that equal passwords look different. | Lesson 53 |
 | SameSite | A rule in a cookie: when does the browser keep it back? | Lesson 56 |
 | Sampling | Looking only at a part, such as one of 100 traces. | Lesson 77 |
@@ -329,6 +343,8 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Scope | A word in a token that says what one may do with this token. | Lesson 57 |
 | `scope` (of a dependency) | How long a dependency is kept: for the function, for the whole request, or for the lifespan of the app. | Lesson 16 |
 | `SecretStr` | A Pydantic type that hides its value when it is printed. | Lesson 11 |
+| Security review | A search for weaknesses in a whole app, with a plan and a list at the end. | Lesson 101 |
+| Semaphore | A counter of free places. Who finds none waits until somebody gives one back. | Lesson 100 |
 | Sequential scan | Reading a whole table from the beginning to the end. | Lesson 41 |
 | Server | The side that waits for questions and answers them. | Lesson 6 |
 | Server-sent events (SSE) | News from the server over one open HTTP answer. Only the server speaks. | Lesson 22 |
@@ -348,6 +364,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | SQL injection | An attack in which a visitor's words become part of an SQL command. | Lesson 25 |
 | SQLAlchemy | The best-known database package for Python. | Lesson 27 |
 | SQLite | A small database that keeps everything in one file. | Lesson 25 |
+| SSH | The encrypted way to type commands on another computer. | Lesson 102 |
 | SSRF | An attacker makes your server send requests to places that they cannot reach themselves. | Lesson 59 |
 | Staging area | The changes you have chosen for the next commit. | Lesson 2 |
 | Stale object | An object whose values are older than those in the table. | Lesson 34 |
@@ -381,6 +398,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Traceback | The trail of steps that led to a crash. Read it from the bottom up. | Lesson 1 |
 | Training | Showing a model many examples until its numbers fit. | Lesson 84 |
 | Transaction | Changes that happen all together, or not at all. | Lesson 27 |
+| Trigram | A group of three letters. With them, an index can find the middle of a word. | Lesson 100 |
 | TTL | How long an entry in the cache may live. | Lesson 72 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
 | Unbounded consumption | Nobody has limited how much a model may be used, and what it may cost. | Lesson 96 |
@@ -394,6 +412,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Version | A number that names one edition of a package. | Lesson 1 |
 | Virtual environment | A private set of packages for one project. Ours is in the `.venv` folder. | Lesson 1 |
 | Volume | A store outside the container. What is in it survives. | Lesson 36 |
+| VPS | A rented part of a big computer. It behaves like a computer of your own. | Lesson 102 |
 | WebSocket | An open connection on which both sides can speak at any time. | Lesson 22 |
 | Worker | A program that takes jobs from a queue and does them. | Lesson 23 |
 | Worker (Uvicorn) | One of several processes that run the same app on one machine. | Lesson 78 |
