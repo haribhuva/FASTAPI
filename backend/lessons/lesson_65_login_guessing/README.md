@@ -142,7 +142,7 @@ This limit makes the login **faster** for everybody else. A refused try needs no
 
 The last two lines above are a calculation, not a measurement: with only the general limit of lesson 52, one address could try 864,000 passwords in a day. Now it is 1,445 for each account.
 
-The buckets are in the memory of **one** process. Two processes give the attacker twice as many tries. After a restart, all buckets are full. For our size, that is fine. Lesson 72 shows Redis, a common memory for many processes.
+The buckets are in the memory of **one** process. Two processes give the attacker twice as many tries. After a restart, all buckets are full. For our size, that is fine. Lesson 82 moves them into Redis, a common memory for many processes.
 
 ## 7. Trade-offs
 

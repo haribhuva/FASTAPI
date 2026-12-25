@@ -131,7 +131,7 @@ One look into the bucket needs 3.5 µs. You will not notice it.
 | Fixed window | Twice as many at the edge | If the limit must be exact |
 | Bucket of tokens | A little more thinking | Hardly ever |
 | Name = network address | A whole school may share one address. And with IPv6, one visitor may have very many | After the login, count for each member |
-| Counting in memory | Each copy of the app counts alone, and a restart forgets | With several copies. Then count in Redis (lesson 72) |
+| Counting in memory | Each copy of the app counts alone, and a restart forgets | With several copies. Then count in Redis (lesson 82) |
 
 **Behind a proxy** (lesson 79), every request comes from the address of the proxy. Then all visitors would share one bucket. Then you want Uvicorn to read `X-Forwarded-For`. It does that only for requests from `127.0.0.1`, or from a proxy that you name in `--forwarded-allow-ips`. The proxy must overwrite whatever the visitor wrote there.
 
