@@ -1,0 +1,56 @@
+# With this second file, the library is ready for the internet (lesson 79):
+#     docker compose -f compose.yaml -f compose.internet.yaml --profile app \
+#         up --build --detach --wait
+# LIBRARY_DOMAIN in .env is the name of your website, such as library.example.
+
+services:
+  app:
+    environment:
+      LIBRARY_ENVIRONMENT: production
+      LIBRARY_ALLOWED_HOSTS: '["${LIBRARY_DOMAIN:?Write your domain into .env}", "127.0.0.1"]'
+      LIBRARY_ALLOWED_ORIGINS: '["https://${LIBRARY_DOMAIN}"]'
+    # Believe what the proxy says about the visitors, and nobody else.
+    command:
+      - uvicorn
+      - app.main:app
+      - --host=0.0.0.0
+      - --port=8000
+      - --proxy-headers
+      - --forwarded-allow-ips=172.30.0.10
+      - --no-access-log
+      - --timeout-graceful-shutdown=8
+    # No door to the outside any more. Everybody must go through the proxy.
+    ports: !reset []
+
+  worker:
+    environment:
+      LIBRARY_ENVIRONMENT: production
+
+  proxy:
+    image: caddy:2.11.9
+    profiles: [app]
+    environment:
+      LIBRARY_DOMAIN: ${LIBRARY_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # The certificates must survive, or we ask for new ones too often.
+      - certificates:/data
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      default:
+        ipv4_address: 172.30.0.10
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  certificates:

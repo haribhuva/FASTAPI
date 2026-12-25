@@ -1,0 +1,18 @@
+# The front door of the library (lesson 79). Caddy gets the certificate itself.
+# LIBRARY_DOMAIN is the name of your website, such as library.example.
+{$LIBRARY_DOMAIN:localhost} {
+	# These answers are for the guards inside, and not for visitors.
+	respond /health/* 404
+
+	reverse_proxy {
+		# Docker knows all running copies under the name "app". Ask again and again,
+		# because copies come and go (lessons 80 and 82).
+		dynamic a {
+			name {$LIBRARY_APP:app}
+			port {$LIBRARY_APP_PORT:8000}
+			refresh 2s
+		}
+		# If a copy has just stopped, try another one for a moment.
+		lb_try_duration 5s
+	}
+}
