@@ -23,7 +23,7 @@ BOOKS, COPIES = 20, 3
 @contextmanager
 def practice_app(join_limit: Buckets | None = None) -> Iterator[TestClient]:
     """60 books, no members. The limit for new members can be another one."""
-    before = joins.wait_for
+    before, visits_before = joins.wait_for, buckets.wait_for
     log = logging.getLogger("library")
     level = log.level
     log.setLevel(logging.CRITICAL)  # only for the lesson, so that you see the result
@@ -41,13 +41,16 @@ def practice_app(join_limit: Buckets | None = None) -> Iterator[TestClient]:
         for one in (joins, buckets):
             one.shared = Cache(None)
             one.forget()
+        # The general limit (lesson 52) only slows a real attacker down, who needs
+        # more time. Here, a quick computer would run into it, and a slow one not.
+        buckets.wait_for = Buckets(1_000_000, 1).wait_for
         if join_limit:
             joins.wait_for = join_limit.wait_for
         try:
             with TestClient(app, base_url="https://localhost") as visitor:
                 yield visitor
         finally:
-            joins.wait_for = before
+            joins.wait_for, buckets.wait_for = before, visits_before
             log.setLevel(level)
             app.dependency_overrides.clear()
             engine.dispose()
