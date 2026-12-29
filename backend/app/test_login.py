@@ -55,6 +55,7 @@ def test_nothing_secret_is_in_the_database(
 ) -> None:
     with new_session() as session:
         stored = session.get_one(Member, 1).password_hash
+        assert stored is not None
         assert stored.startswith("$argon2id$")
         assert SECRET not in stored
         kept = session.scalars(select(LoginSession.fingerprint)).one()

@@ -12,8 +12,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app import jobs
-from app.jobs import BORROWED, MOST_TRIES, Facts, add_job, borrow_job, work_once
-from app.models import Job
+from app.jobs import BORROWED, MOST_TRIES, add_job, borrow_job, work_once
+from app.models import Job, JobFacts
 from app.worker import work
 
 Factory = sessionmaker[Session]
@@ -28,11 +28,13 @@ def waiting(new_session: Factory) -> list[Job]:
 def add_letters(new_session: Factory, count: int) -> None:
     with new_session() as db:
         for number in range(count):
-            add_job(db, "test", {"number": number})
+            add_job(db, "test", {"book_id": number})
         db.commit()
 
 
-def do_instead(monkeypatch: pytest.MonkeyPatch, work: Callable[[Facts], None]) -> None:
+def do_instead(
+    monkeypatch: pytest.MonkeyPatch, work: Callable[[JobFacts], None]
+) -> None:
     monkeypatch.setitem(jobs.KINDS, "test", lambda db, facts: work(facts))
 
 
@@ -66,7 +68,7 @@ def test_a_loan_writes_down_one_letter(
 def test_a_job_that_fails_comes_again_later(
     new_session: Factory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def fail(facts: Facts) -> None:
+    def fail(facts: JobFacts) -> None:
         raise ConnectionError
 
     do_instead(monkeypatch, fail)
@@ -87,7 +89,7 @@ def test_the_reason_is_logged_even_if_the_job_is_gone(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    def ask_and_fail(db: Session, facts: Facts) -> None:
+    def ask_and_fail(db: Session, facts: JobFacts) -> None:
         db.scalar(select(Job.id))
         db.rollback()
         with new_session() as other:  # somebody else has finished it meanwhile
@@ -127,7 +129,7 @@ def test_a_worker_that_was_too_slow_does_not_delete_the_job_of_another(
     add_letters(new_session, 1)
     now = datetime.now(UTC)
 
-    def slow(facts: Facts) -> None:
+    def slow(facts: JobFacts) -> None:
         with new_session() as other:
             assert borrow_job(other, now + BORROWED) is not None
 
@@ -141,7 +143,7 @@ def test_many_workers_never_share_a_job(
     new_session: Factory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     done: list[int] = []
-    do_instead(monkeypatch, lambda facts: done.append(facts["number"]))
+    do_instead(monkeypatch, lambda facts: done.append(facts["book_id"]))
     add_letters(new_session, 60)
 
     def worker(_: int) -> None:
@@ -160,4 +162,4 @@ def test_the_worker_finishes_its_job_and_stops(
     do_instead(monkeypatch, lambda facts: stop.set())
     add_letters(new_session, 2)
     work(new_session, stop)
-    assert [job.facts for job in waiting(new_session)] == [{"number": 1}]
+    assert [job.facts for job in waiting(new_session)] == [{"book_id": 1}]

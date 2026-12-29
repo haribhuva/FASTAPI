@@ -1,6 +1,7 @@
 """Tests for the settings."""
 
 from pathlib import Path
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -23,7 +24,7 @@ def test_the_app_starts_without_any_settings() -> None:
 
 
 def test_the_example_file_is_valid_and_complete() -> None:
-    settings = Settings(_env_file=EXAMPLE)
+    settings = Settings(_env_file=EXAMPLE)  # type: ignore[call-arg]
     assert settings.model_fields_set == set(Settings.model_fields)
 
 
@@ -44,7 +45,7 @@ def test_the_password_is_joined_but_never_printed(
     assert "p@ss" not in f"{settings} {settings.database_address()}"
 
 
-SAFE = {
+SAFE: dict[str, Any] = {
     "environment": "production",
     "database_password": "seven quiet otters",
     "secure_cookies": True,
@@ -73,7 +74,7 @@ def test_safe_settings_may_go_on_the_internet() -> None:
         {"allowed_origins": ["*"]},
     ],
 )
-def test_dangerous_settings_stop_the_app(change: dict[str, object]) -> None:
+def test_dangerous_settings_stop_the_app(change: dict[str, Any]) -> None:
     with pytest.raises(ValidationError) as caught:
         Settings(**(SAFE | change))
     # The text may land in a log. It must not contain the password.

@@ -1,5 +1,7 @@
 """Books are found by what they are about (lessons 90 and 92)."""
 
+from collections.abc import Sequence
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -79,7 +81,7 @@ def test_an_old_text_does_not_win_over_a_new_one(
     new_session: Factory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     class SlowEmbedder(FakeEmbedder):
-        def passages(self, texts: list[str]) -> list[list[float]]:
+        def passages(self, texts: Sequence[str]) -> list[list[float]]:
             with new_session() as other:  # somebody changes the book meanwhile
                 other.get_one(Book, 1).about = "Recipes for soup."
                 other.commit()

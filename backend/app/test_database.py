@@ -57,7 +57,7 @@ def test_postgres_gets_limits_and_sqlite_does_not() -> None:
     postgres = make_url("postgresql+psycopg://library@127.0.0.1:5433/library")
     options = pool_options(postgres, pool_size=3)
     assert (options["pool_size"], options["max_overflow"]) == (3, 0)
-    assert "statement_timeout=10s" in options["connect_args"]["options"]
+    assert "statement_timeout=10s" in str(options["connect_args"])
     assert pool_options(make_url("sqlite:///library.db"), pool_size=3) == {}
 
 

@@ -74,6 +74,7 @@ def test_an_answer_is_made_only_once(cache: Cache) -> None:
 
 def test_nothing_is_remembered_for_ever(cache: Cache) -> None:
     cache.get_or_make("x", 60, NUMBER, lambda: 7)
+    assert cache.client is not None
     assert 0 < cache.client.ttl(cache.prefix + "x") <= 60
 
 
@@ -83,6 +84,7 @@ def test_a_correction_is_seen_at_once(
     app.dependency_overrides[open_cache] = lambda: cache
     with TestClient(app, base_url="https://localhost") as visitor:
         assert visitor.get("/books/best").json()[0]["title"] == "Emma"
+        assert cache.client is not None
         assert cache.client.exists(cache.prefix + BEST_BOOKS)
         better = {"title": "Emma!", "author": "Jane Austen", "pages": 474}
         assert visitor.put("/books/2", json=better).status_code == 200

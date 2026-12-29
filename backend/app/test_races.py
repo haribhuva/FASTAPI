@@ -49,7 +49,7 @@ def all_at_once(
 def shelf(new_session: sessionmaker[Session]) -> tuple[int, int]:
     with new_session() as session:
         loans = session.scalar(select(func.count()).select_from(Loan))
-        return session.get_one(Book, 1).copies, loans
+        return session.get_one(Book, 1).copies, loans or 0
 
 
 @pytest.mark.usefixtures("members")

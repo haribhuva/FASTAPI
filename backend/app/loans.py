@@ -9,7 +9,7 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
-from app.database import Db
+from app.database import Db, rows_changed
 from app.errors import (
     BookNotFoundError,
     HasBookAlreadyError,
@@ -23,7 +23,7 @@ from app.errors import (
 from app.jobs import add_job
 from app.login import CurrentMember, Librarian
 from app.members import PublicMember
-from app.models import LARGEST_ID, Book, LendingKey, Loan, Member
+from app.models import LARGEST_ID, Book, JobFacts, LendingKey, Loan, Member
 from app.security_log import security_log
 from app.settings import get_settings
 
@@ -114,7 +114,7 @@ def check_fair_share(db: Db, book: Book, member: Member) -> None:
     mine = select(func.count()).select_from(Loan).where(Loan.member_id == member.id)
     if db.scalar(mine.where(Loan.book_id == book.id)):
         raise HasBookAlreadyError
-    if db.scalar(mine) >= settings.max_loans_per_member:
+    if (db.scalar(mine) or 0) >= settings.max_loans_per_member:
         raise TooManyLoansError
 
 
@@ -133,12 +133,13 @@ def lend(
     if not me.is_librarian and new_loan.member_id != me.id:
         security_log.note("not_allowed", me.id)
         raise NotAllowedError
-    lending_key = None
+    lending_key: LendingKey | None = None
     if idempotency_key is not None:
         # Two members may choose the same key without seeing each other's answer.
-        lending_key = reserve_key(db, f"{me.id}:{idempotency_key}", new_loan)
-        if isinstance(lending_key, PublicLoan):
-            return lending_key
+        reserved = reserve_key(db, f"{me.id}:{idempotency_key}", new_loan)
+        if isinstance(reserved, PublicLoan):
+            return reserved
+        lending_key = reserved
     book = db.get(Book, new_loan.book_id)
     if book is None:
         raise BookNotFoundError
@@ -153,7 +154,7 @@ def lend(
         .where(Book.id == book.id, Book.copies > 0)
         .values(copies=Book.copies - 1)
     )
-    if db.execute(take_one).rowcount == 0:
+    if rows_changed(db, take_one) == 0:
         raise NoCopyLeftError
     loan = Loan(book=book, member=member, due_on=today + LOAN_TIME)
     db.add(loan)
@@ -161,7 +162,11 @@ def lend(
     answer = PublicLoan.model_validate(loan)
     if lending_key is not None:
         lending_key.answer = answer.model_dump(mode="json")
-    letter = {"member_id": member.id, "book_id": book.id, "due_on": str(loan.due_on)}
+    letter: JobFacts = {
+        "member_id": member.id,
+        "book_id": book.id,
+        "due_on": str(loan.due_on),
+    }
     add_job(db, "loan_letter", letter)
     # The key, the loan and the job are saved together. After an error, all are gone,
     # so the visitor may use the same key again.
@@ -182,6 +187,6 @@ def bring_back(
     db.execute(one_more)
     # Only one request can really delete the loan. For all others, we stop here,
     # and without a commit, their extra copy disappears again.
-    if db.execute(delete(Loan).where(Loan.id == loan_id)).rowcount == 0:
+    if rows_changed(db, delete(Loan).where(Loan.id == loan_id)) == 0:
         raise LoanNotFoundError
     db.commit()

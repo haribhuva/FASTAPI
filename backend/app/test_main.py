@@ -84,7 +84,7 @@ def test_a_member_can_join_without_showing_their_email(
     assert response.json() == {"id": 1, "name": "Asha"}
     assert client.get("/members/1").json() == {"id": 1, "name": "Asha"}
     with new_session() as session:
-        assert session.get(Member, 1).email == "asha@example.com"
+        assert session.get_one(Member, 1).email == "asha@example.com"
 
 
 def test_a_visitor_cannot_set_facts_that_are_not_theirs(
@@ -119,7 +119,8 @@ def test_replacing_follows_the_same_rules_as_showing_and_adding(
 
 def test_many_books_at_once_all_get_their_own_number(client: TestClient) -> None:
     def add(_: int) -> int:
-        return client.post("/books", json=PERSUASION).json()["id"]
+        number: int = client.post("/books", json=PERSUASION).json()["id"]
+        return number
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         numbers = list(pool.map(add, range(40)))

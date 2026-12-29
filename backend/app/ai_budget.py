@@ -1,6 +1,6 @@
 """How much money the AI may spend: each member, and all together (lesson 96)."""
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -12,7 +12,7 @@ from sqlalchemy import select, update
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.database import NewSession
+from app.database import NewSession, rows_changed
 from app.errors import AiNotReadyError, BudgetSpentError
 from app.llm import MORE_TRIES, CarefulModel, Prompt, Reply
 from app.models import AiSpending
@@ -83,7 +83,7 @@ class Budget:
             .where(AiSpending.millionths + millionths <= limit)
             .values(millionths=AiSpending.millionths + millionths)
         )
-        return db.execute(bill).rowcount == 1
+        return rows_changed(db, bill) == 1
 
     def put_aside(self, member_id: int, millionths: int) -> None:
         with self.new_session() as db:
@@ -163,7 +163,7 @@ class PayingModel:
             bill.reply = self.model.answer(prompt)
         return bill.reply
 
-    def stream(self, prompt: Prompt) -> Iterator[str | Reply]:
+    def stream(self, prompt: Prompt) -> Generator[str | Reply]:
         with self.budget.pay(self.member_id, self.model, prompt) as bill:
             for piece in self.model.stream(prompt):
                 bill.began = True

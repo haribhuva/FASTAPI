@@ -1,6 +1,8 @@
 """Ask the Librarian: an answer needs a source (lessons 88, 92, 97 and 98)."""
 
 import json
+from collections.abc import Iterator
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -35,7 +37,9 @@ def asha(visitor: TestClient, new_session: Factory) -> TestClient:
     return visitor
 
 
-def events(client: TestClient, question: dict[str, str]) -> list[tuple[str, dict]]:
+def events(
+    client: TestClient, question: dict[str, str]
+) -> list[tuple[str, dict[str, Any]]]:
     answer = client.post("/ask/stream", json=question)
     assert answer.status_code == 200
     assert answer.headers["content-type"].startswith("text/event-stream")
@@ -113,7 +117,7 @@ def test_a_stream_without_a_source_takes_the_draft_back(asha: TestClient) -> Non
 
 
 class BreaksInTheMiddle(FakeModel):
-    def stream(self, prompt: Prompt):  # noqa: ANN201
+    def stream(self, prompt: Prompt) -> Iterator[str | Reply]:
         yield "It is "
         raise AiNotReadyError("the line is dead")
 
@@ -140,6 +144,7 @@ def test_the_same_question_is_paid_only_once(asha: TestClient) -> None:
                 assert events(client, SPICE) == [("end", first)]
             assert len(model.prompts) == 1
             # Nobody can read the questions in Redis.
+            assert cache.client is not None
             keys = [key.decode() for key in cache.client.scan_iter(cache.prefix + "*")]
             assert keys and not any("spice" in key for key in keys)
     except NoRedisError as error:

@@ -2,6 +2,7 @@
 
 import pytest
 from fastapi.testclient import TestClient
+from starlette.routing import Route
 
 from app.conftest import act_as
 from app.main import app
@@ -64,13 +65,15 @@ def test_no_route_is_hidden_from_this_list() -> None:
         route = waiting.pop()
         if hasattr(route, "original_router"):  # what include_router has added
             waiting += route.original_router.routes
-        elif route.path not in own_pages:
+            continue
+        assert isinstance(route, Route)
+        if route.path not in own_pages:
             seen += 1
             assert route.include_in_schema, route.path
     assert seen == len(EVERYBODY | MEMBERS | LIBRARIANS)
 
 
-def names_in(schema: object, parts: dict[str, dict]) -> set[str]:
+def names_in(schema: object, parts: dict[str, object]) -> set[str]:
     """All names of fields in the description of an answer, also deep inside."""
     if isinstance(schema, list):
         return set().union(*(names_in(one, parts) for one in schema))

@@ -74,7 +74,10 @@ def certificate(server: Server) -> Problem:
         server.connect(server.https_port) as line,
         rules.wrap_socket(line, server_hostname=server.name) as encrypted,
     ):
-        ends = ssl.cert_time_to_seconds(encrypted.getpeercert()["notAfter"])
+        facts = encrypted.getpeercert()
+    if not facts:
+        return "it shows no certificate"
+    ends = ssl.cert_time_to_seconds(str(facts["notAfter"]))
     days = (ends - time.time()) / 86_400
     # Caddy's own certificates for tests are good for only 12 hours.
     if days < FEWEST_DAYS and server.trust is None:

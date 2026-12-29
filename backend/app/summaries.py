@@ -1,7 +1,7 @@
 """What readers think of a book, summed up by the model as a job (lesson 96)."""
 
 import logging
-from typing import Annotated, Any, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -11,7 +11,7 @@ from app.ai_budget import ALL, Budget, PayingModel
 from app.ai_text import as_data, without_links
 from app.errors import AiAnswerUnusableError, BudgetSpentError
 from app.llm import Prompt, get_model, read_shape
-from app.models import Review, ReviewSummary
+from app.models import JobFacts, Review, ReviewSummary
 
 logger = logging.getLogger("library.ai")
 
@@ -48,7 +48,7 @@ def make_prompt(reviews: list[tuple[int, str]]) -> Prompt:
     )
 
 
-def sum_up_reviews(db: Session, facts: dict[str, Any]) -> None:
+def sum_up_reviews(db: Session, facts: JobFacts) -> None:
     """A job. It asks the model only if there are twice as many reviews as last time.
 
     So 1000 reviews cost about 9 questions, and not 1000.

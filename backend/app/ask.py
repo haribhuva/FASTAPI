@@ -71,6 +71,9 @@ class Source(BaseModel):
 class Answer(BaseModel):
     """An AI wrote it, and the page must say so. The text is only text, never HTML."""
 
+    # Many visitors may get the same one, so nobody may change it.
+    model_config = ConfigDict(frozen=True)
+
     answer: str
     found: bool
     sources: list[Source]
@@ -118,14 +121,14 @@ def check(reply: Reply, passages: list[Found]) -> Answer:
 
 @dataclass
 class Asked:
-    """Everything that is needed for an answer. Perhaps it is there already."""
+    """Everything that is needed for an answer. Without a prompt, it is ready."""
 
     model: PayingModel
     cache: Cache
     key: str
     passages: list[Found]
     prompt: Prompt | None = None
-    ready: Answer | None = None
+    ready: Answer = NO_ANSWER
 
     def finish(self, reply: Reply) -> Answer:
         answer = check(reply, self.passages)
@@ -151,8 +154,9 @@ def look_up(
     key = "ask:" + hashlib.sha256(facts.encode()).hexdigest()
     asked = Asked(PayingModel(model, budget, me.id), cache, key, [])
     db.rollback()  # do not hold a connection during the slow parts (lesson 46)
-    asked.ready = cache.get(key, ANSWER)
-    if asked.ready is not None:
+    remembered = cache.get(key, ANSWER)
+    if remembered is not None:
+        asked.ready = remembered
         ai_answers.labels("remembered").inc()
         return asked
     meaning = embedder.question(question.question)
@@ -163,7 +167,6 @@ def look_up(
     else:
         # Without a source, the model could only guess. So we do not even ask it.
         ai_answers.labels("nothing_found").inc()
-        asked.ready = NO_ANSWER
     return asked
 
 

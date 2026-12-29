@@ -204,9 +204,10 @@ def answer_library_error(request: Request, error: LibraryError) -> JSONResponse:
 
 def answer_bad_input(request: Request, error: RequestValidationError) -> JSONResponse:
     """Say what is wrong, but do not repeat what the visitor sent."""
-    problems = []
-    for problem in error.errors():
-        problems.append({"where": problem["loc"], "problem": problem["msg"]})
+    problems = [
+        {"where": problem["loc"], "problem": problem["msg"]}
+        for problem in error.errors()
+    ]
     return JSONResponse(
         status_code=422,
         content={"code": "bad_input", "detail": "Check your input", "errors": problems},
@@ -259,9 +260,9 @@ def answer_surprise(request: Request, error: Exception) -> JSONResponse:
 
 def add_error_handlers(app: FastAPI) -> None:
     """Tell the app which function answers which error."""
-    app.add_exception_handler(LibraryError, answer_library_error)
-    app.add_exception_handler(RequestValidationError, answer_bad_input)
-    app.add_exception_handler(PoolTimeoutError, answer_busy)
-    app.add_exception_handler(OperationalError, answer_database_error)
-    app.add_exception_handler(DataError, answer_unusable)
-    app.add_exception_handler(Exception, answer_surprise)
+    app.exception_handler(LibraryError)(answer_library_error)
+    app.exception_handler(RequestValidationError)(answer_bad_input)
+    app.exception_handler(PoolTimeoutError)(answer_busy)
+    app.exception_handler(OperationalError)(answer_database_error)
+    app.exception_handler(DataError)(answer_unusable)
+    app.exception_handler(Exception)(answer_surprise)

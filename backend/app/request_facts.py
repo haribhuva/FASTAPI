@@ -98,8 +98,10 @@ class JsonLines(logging.Formatter):
             "message": record.getMessage(),
             **getattr(record, "facts", {}),
         }
-        if record.exc_info or record.exc_text:
-            line["error"] = record.exc_text or self.formatException(record.exc_info)
+        if record.exc_text:
+            line["error"] = record.exc_text
+        elif record.exc_info:
+            line["error"] = self.formatException(record.exc_info)
         return json.dumps(line, default=str)
 
 

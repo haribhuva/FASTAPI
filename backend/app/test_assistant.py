@@ -1,5 +1,7 @@
 """The assistant may look things up. It can change nothing (lessons 94 and 98)."""
 
+from typing import Any
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
@@ -32,10 +34,11 @@ def asha(client: TestClient, new_session: Factory) -> TestClient:
     return client
 
 
-def ask(client: TestClient, question: str) -> dict:
+def ask(client: TestClient, question: str) -> dict[str, Any]:
     answer = client.post("/assistant", json={"question": question})
     assert answer.status_code == 200
-    return answer.json()
+    facts: dict[str, Any] = answer.json()
+    return facts
 
 
 def calls(name: str, **inputs: object) -> Reply:
@@ -45,8 +48,9 @@ def calls(name: str, **inputs: object) -> Reply:
     return Reply("", 10, 10, "wants_tools", (call,), [block])
 
 
-def last_result(prompt: Prompt) -> dict:
-    return prompt.messages[-1]["content"][0]
+def last_result(prompt: Prompt) -> dict[str, Any]:
+    result: dict[str, Any] = prompt.messages[-1]["content"][0]
+    return result
 
 
 def test_asha_sees_her_own_loans_and_no_others(asha: TestClient) -> None:

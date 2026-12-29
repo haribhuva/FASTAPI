@@ -6,13 +6,12 @@ Lesson 90 explains the search, and lesson 92 the passages.
 import math
 import re
 from dataclasses import dataclass
-from typing import Any
 
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, undefer
 
 from app.meaning import Embedder, Numbers, get_embedder
-from app.models import Book, Passage
+from app.models import Book, JobFacts, Passage
 
 LONGEST = 400  # letters in one passage, if its sentences allow it
 
@@ -54,7 +53,7 @@ def make_passages(title: str, author: str, about: str) -> list[str]:
     return [f"{name} {piece}" for piece in cut(about)] or [name]
 
 
-def read_book(db: Session, facts: dict[str, Any]) -> None:
+def read_book(db: Session, facts: JobFacts) -> None:
     """A job (lesson 83): make the passages of one book new."""
     embedder = get_embedder()
     question = (
@@ -109,8 +108,10 @@ def nearest(
         return [Found(*row) for row in rows]
     # SQLite has no vectors. For a few books, Python can compare them one by one.
     found = [
-        Found(*row, similarity(meaning, numbers))
-        for *row, numbers in db.execute(question.add_columns(Passage.meaning))
+        Found(book_id, title, author, text, similarity(meaning, numbers))
+        for book_id, title, author, text, numbers in db.execute(
+            question.add_columns(Passage.meaning)
+        )
     ]
     found = [one for one in found if one.similarity >= embedder.near_enough]
     return sorted(found, key=lambda one: -one.similarity)[:most]

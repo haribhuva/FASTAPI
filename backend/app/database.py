@@ -1,12 +1,23 @@
 """The one engine of the app, and a session for each request."""
 
 import asyncio
-from collections.abc import AsyncIterator, Iterator
-from typing import Annotated, Any
+from collections.abc import AsyncGenerator, Generator
+from typing import Annotated, Any, cast
 
 from fastapi import Depends
-from sqlalchemy import URL, Engine, MetaData, create_engine, event
+from sqlalchemy import (
+    URL,
+    CursorResult,
+    Delete,
+    Engine,
+    MetaData,
+    Update,
+    create_engine,
+    event,
+)
+from sqlalchemy.engine.interfaces import DBAPIConnection
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.pool import ConnectionPoolEntry
 
 from app.errors import LibraryBusyError
 from app.settings import get_settings
@@ -36,7 +47,7 @@ LIMITS = {
 }
 
 
-def pool_options(url: URL, pool_size: int) -> dict[str, Any]:
+def pool_options(url: URL, pool_size: int) -> dict[str, object]:
     """Options for the engine of the app. A SQLite file does not need them."""
     if url.get_backend_name() != "postgresql":
         return {}
@@ -50,20 +61,24 @@ def pool_options(url: URL, pool_size: int) -> dict[str, Any]:
     }
 
 
-def make_engine(url: str | URL, **options: Any) -> Engine:  # noqa: ANN401
+def make_engine(url: str | URL, **options: object) -> Engine:
     # Error texts must not show the values. They may be private.
     engine = create_engine(url, hide_parameters=True, **options)
     if engine.dialect.name == "sqlite":
 
         @event.listens_for(engine, "connect")
-        def check_references(connection, record) -> None:  # noqa: ANN001
+        def check_references(
+            connection: DBAPIConnection, record: ConnectionPoolEntry
+        ) -> None:
             # SQLite checks foreign keys only if each connection asks for it.
-            connection.execute("PRAGMA foreign_keys = ON")
+            cursor = connection.cursor()
+            cursor.execute("PRAGMA foreign_keys = ON")
+            cursor.close()
 
     return engine
 
 
-def open_database() -> Iterator[sessionmaker[Session]]:
+def open_database() -> Generator[sessionmaker[Session]]:
     """Open the database when the app starts, and close it when the app stops."""
     settings = get_settings()
     url = settings.database_address()
@@ -84,14 +99,14 @@ MOST_INSIDE = 30
 PATIENCE = 2.0  # seconds at the door. After that, an honest "try again" is better
 
 
-def open_places() -> Iterator[asyncio.Semaphore]:
+def open_places() -> Generator[asyncio.Semaphore]:
     yield asyncio.Semaphore(MOST_INSIDE)
 
 
 Places = Annotated[asyncio.Semaphore, Depends(open_places, scope="lifespan")]
 
 
-async def get_place(places: Places) -> AsyncIterator[None]:
+async def get_place(places: Places) -> AsyncGenerator[None]:
     """Wait at the door for a place. This is async, so waiting needs no thread."""
     try:
         async with asyncio.timeout(PATIENCE):
@@ -106,10 +121,16 @@ async def get_place(places: Places) -> AsyncIterator[None]:
 
 def get_session(
     new_session: NewSession, place: Annotated[None, Depends(get_place)]
-) -> Iterator[Session]:
+) -> Generator[Session]:
     """Give each request its own session. What is not committed is taken back."""
     with new_session() as session:
         yield session
 
 
 Db = Annotated[Session, Depends(get_session)]
+
+
+def rows_changed(db: Session, command: Update | Delete) -> int:
+    """Run an UPDATE or a DELETE, and say how many rows it has changed."""
+    # SQLAlchemy promises only a Result, but for these two it is always this kind.
+    return cast(CursorResult[Any], db.execute(command)).rowcount

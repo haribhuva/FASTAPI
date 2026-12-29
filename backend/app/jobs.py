@@ -5,18 +5,15 @@ import random
 import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
-from typing import Any
 
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Job, Member
+from app.models import Job, JobFacts, Member
 from app.passages import read_book
 from app.summaries import sum_up_reviews
 
 logger = logging.getLogger("library.jobs")
-
-Facts = dict[str, Any]
 
 MOST_TRIES = 5
 # A worker borrows a job for so long. If it dies, another one may have the job then.
@@ -25,7 +22,7 @@ BORROWED = timedelta(minutes=5)
 FIRST_PAUSE = 30  # seconds. It doubles after each failure (lesson 74)
 
 
-def add_job(db: Session, kind: str, facts: Facts) -> None:
+def add_job(db: Session, kind: str, facts: JobFacts) -> None:
     """Write a job down. The caller commits it, together with the reason for it."""
     db.add(Job(kind=kind, facts=facts, tries=0, run_at=datetime.now(UTC)))
 
@@ -51,7 +48,7 @@ def borrow_job(db: Session, now: datetime) -> Job | None:
     return job
 
 
-def write_loan_letter(db: Session, facts: Facts) -> None:
+def write_loan_letter(db: Session, facts: JobFacts) -> None:
     """Tell a member when the book must be back.
 
     We have no mail service yet, so there is only a line in the log. It does not
@@ -65,7 +62,7 @@ def write_loan_letter(db: Session, facts: Facts) -> None:
     logger.info("letter for member=%s, due on %s", member.id, facts["due_on"])
 
 
-KINDS: dict[str, Callable[[Session, Facts], None]] = {
+KINDS: dict[str, Callable[[Session, JobFacts], None]] = {
     "loan_letter": write_loan_letter,
     "read_book": read_book,
     "sum_up_reviews": sum_up_reviews,

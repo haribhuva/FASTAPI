@@ -102,7 +102,7 @@ def pretend_claude() -> Iterator[PretendClaude]:
                 self.wfile.write(text.encode())
                 self.wfile.flush()
 
-        def log_message(self, *_: object) -> None:
+        def log_message(self, format: str, *args: object) -> None:
             pass
 
     server = Server(("127.0.0.1", 0), Door)

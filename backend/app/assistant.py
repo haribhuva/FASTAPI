@@ -15,6 +15,7 @@ from app.ask import Question
 from app.database import Db
 from app.errors import AiAnswerUnusableError
 from app.llm import AppModel, Prompt, Tool, ToolCall
+from app.llm import Message as Turn
 from app.login import CurrentMember
 from app.meaning import AppEmbedder, Embedder
 from app.metrics import ai_answers
@@ -87,13 +88,14 @@ class Desk:
         self.member_id = member_id
         self.suggestions: list[Suggestion] = []
         self.steps: list[str] = []
-        self.tools: dict[str, tuple[type[Inputs], Callable[[Any], Any]]] = {
+        # Any: each tool takes its own kind of inputs, and "use" checks them first.
+        self.tools: dict[str, tuple[type[Inputs], Callable[[Any], object]]] = {
             "find_books": (FindBooks, self.find_books),
             "my_loans": (MyLoans, self.my_loans),
             "suggest_loan": (SuggestLoan, self.suggest_loan),
         }
 
-    def find_books(self, inputs: FindBooks) -> list[dict[str, Any]]:
+    def find_books(self, inputs: FindBooks) -> list[dict[str, int | str]]:
         meaning = self.embedder.question(inputs.words)
         found = nearest(self.db, self.embedder, meaning, most=5)
         return [
@@ -101,7 +103,7 @@ class Desk:
             for one in found
         ]
 
-    def my_loans(self, inputs: MyLoans) -> list[dict[str, Any]]:
+    def my_loans(self, inputs: MyLoans) -> list[dict[str, str]]:
         question = (
             select(Loan)
             .options(joinedload(Loan.book))
@@ -120,7 +122,7 @@ class Desk:
         self.suggestions.append(Suggestion(book_id=book.id, title=book.title))
         return f"The member now sees a button to borrow {book.title}."
 
-    def use(self, call: ToolCall) -> dict[str, Any]:
+    def use(self, call: ToolCall) -> dict[str, object]:
         """Do what the model asks, if it is allowed. An error goes back to the model."""
         block = {"type": "tool_result", "tool_use_id": call.id}
         try:
@@ -136,7 +138,7 @@ class Desk:
 
 def help_member(question: str, model: PayingModel, desk: Desk) -> Help:
     """Ask, use tools, ask again. But not for ever."""
-    messages: list[dict[str, Any]] = [{"role": "user", "content": question}]
+    messages: list[Turn] = [{"role": "user", "content": question}]
     calls = 0
     for _ in range(MOST_ROUNDS):
         # A new list each time, so nobody can change a prompt that was sent already.

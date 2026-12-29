@@ -1,4 +1,5 @@
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
@@ -11,7 +12,7 @@ def slow() -> object:
 
 
 def test_many_at_once_get_the_same_thing() -> None:
-    def made_by(get: object) -> int:
+    def made_by(get: Callable[[], object]) -> int:
         with ThreadPoolExecutor(5) as pool:
             return len({id(thing) for thing in pool.map(lambda _: get(), range(5))})
 

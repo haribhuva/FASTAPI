@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from app import llm
 from app.errors import AiAnswerUnusableError, AiNotReadyError
 from app.fake_llm import FakeModel
-from app.llm import CarefulModel, ClaudeModel, Prompt, Reply, Tool, read_shape
+from app.llm import CarefulModel, ClaudeModel, Message, Prompt, Reply, Tool, read_shape
 from app.pretend_claude import PretendClaude, pretend_claude
 
 HELLO = Prompt(rules="Be kind.", messages=[{"role": "user", "content": "Hello"}])
@@ -71,7 +71,7 @@ def test_the_words_come_one_after_another(
     server: PretendClaude, claude: ClaudeModel
 ) -> None:
     *pieces, reply = claude.stream(HELLO)
-    assert "".join(pieces).split() == ["Dune", "[1]"]
+    assert "".join(map(str, pieces)).split() == ["Dune", "[1]"]
     assert isinstance(reply, Reply)
     assert (reply.tokens_in, reply.tokens_out) == (100, 20)
     assert server.asked[0]["stream"] is True
@@ -108,7 +108,7 @@ def test_a_shape_and_a_tool_are_sent_along(
     assert asked["tools"][0]["strict"] is True
     # The reply can go back as it is, together with the result.
     result = {"type": "tool_result", "tool_use_id": "toolu_1", "content": "5"}
-    messages = [
+    messages: list[Message] = [
         *HELLO.messages,
         {"role": "assistant", "content": reply.raw},
         {"role": "user", "content": [result]},

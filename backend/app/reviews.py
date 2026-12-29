@@ -114,4 +114,4 @@ def show_summary(book: AskedBook, db: Db) -> PublicSummary:
     summary = db.get(ReviewSummary, book.id)
     if summary is None:
         raise NoSummaryError
-    return PublicSummary(reviews=summary.reviews, **summary.facts)
+    return PublicSummary.model_validate({**summary.facts, "reviews": summary.reviews})

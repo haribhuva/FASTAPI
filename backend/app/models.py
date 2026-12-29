@@ -1,7 +1,7 @@
 """The tables of the library, as Python classes."""
 
 from datetime import date, datetime
-from typing import Any
+from typing import Any, TypedDict
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
@@ -157,10 +157,18 @@ class LendingKey(Base):
     key: Mapped[str] = mapped_column(String(100), primary_key=True)
     book_id: Mapped[int]
     member_id: Mapped[int]
-    answer: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True))
+    answer: Mapped[dict[str, object] | None] = mapped_column(JSON(none_as_null=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class JobFacts(TypedDict, total=False):
+    """What a job needs to know. Each kind of job uses only some of these."""
+
+    book_id: int
+    member_id: int
+    due_on: str
 
 
 class Job(Base):
@@ -172,7 +180,7 @@ class Job(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     kind: Mapped[str] = mapped_column(String(50))
     # Only numbers of rows, and no email address. The worker looks it up.
-    facts: Mapped[dict[str, Any]] = mapped_column(JSON)
+    facts: Mapped[JobFacts] = mapped_column(JSON)
     tries: Mapped[int]
     # Not before this time. Also: until then, a worker has borrowed the job.
     run_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
@@ -193,6 +201,7 @@ class Passage(Base):
     made_by: Mapped[str] = mapped_column(String(100))
     place: Mapped[int]
     text: Mapped[str] = mapped_column(Text)
+    # Any, because pgvector does not say which type it gives back.
     meaning: Mapped[Any] = mapped_column(Meaning)
 
     book: Mapped[Book] = relationship(lazy="raise")
@@ -208,7 +217,7 @@ class ReviewSummary(Base):
     )
     # How many reviews there were at that time.
     reviews: Mapped[int]
-    facts: Mapped[dict[str, Any]] = mapped_column(JSON)
+    facts: Mapped[dict[str, object]] = mapped_column(JSON)
 
 
 class AiSpending(Base):

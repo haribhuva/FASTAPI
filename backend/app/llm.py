@@ -6,10 +6,10 @@ one more class here, and no change anywhere else.
 
 import logging
 import time
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 from dataclasses import dataclass
 from threading import BoundedSemaphore
-from typing import Annotated, Any, Literal, Protocol
+from typing import TYPE_CHECKING, Annotated, Any, Literal, Protocol, TypedDict
 
 from fastapi import Depends
 from pydantic import BaseModel, ValidationError
@@ -19,6 +19,9 @@ from app.errors import AiAnswerUnusableError, AiNotReadyError
 from app.metrics import ai_seconds, ai_tokens
 from app.once import once
 from app.settings import get_settings
+
+if TYPE_CHECKING:
+    from anthropic.types import Message as ClaudeMessage
 
 logger = logging.getLogger("library.ai")
 
@@ -48,7 +51,14 @@ class Tool:
 class ToolCall:
     id: str
     name: str
-    inputs: Any  # written by the model, so check it before you use it
+    inputs: object  # written by the model, so check it before you use it
+
+
+class Message(TypedDict):
+    """One turn of the conversation: a text, or blocks as the provider wants them."""
+
+    role: Literal["user", "assistant"]
+    content: Any
 
 
 @dataclass(frozen=True)
@@ -56,7 +66,7 @@ class Prompt:
     """Everything that the model sees. It remembers nothing from the last time."""
 
     rules: str
-    messages: list[dict[str, Any]]
+    messages: list[Message]
     most_tokens: int = 4_000
     shape: type[BaseModel] | None = None
     tools: tuple[Tool, ...] = ()
@@ -147,10 +157,10 @@ class ClaudeModel:
             ]
         return options
 
-    def read(self, message: Any) -> Reply:  # noqa: ANN401
+    def read(self, message: ClaudeMessage) -> Reply:
         """Turn the message of the SDK into our own Reply."""
         blocks = message.content
-        stopped = self.STOPPED.get(message.stop_reason, "bad_shape")
+        stopped = self.STOPPED.get(message.stop_reason or "", "bad_shape")
         calls = tuple(
             ToolCall(block.id, block.name, block.input)
             for block in blocks
@@ -177,7 +187,7 @@ class ClaudeModel:
         except self.errors.APIError as error:
             raise self.not_ready(error) from error
 
-    def stream(self, prompt: Prompt) -> Iterator[str | Reply]:
+    def stream(self, prompt: Prompt) -> Generator[str | Reply]:
         try:
             # "with" closes the line if our visitor leaves. Then the model stops, too.
             with self.client.messages.stream(**self.options(prompt)) as line:
@@ -244,7 +254,7 @@ class CarefulModel:
         self.note(reply, start)
         return reply
 
-    def stream(self, prompt: Prompt) -> Iterator[str | Reply]:
+    def stream(self, prompt: Prompt) -> Generator[str | Reply]:
         self.take_seat()
         start = time.monotonic()
         try:

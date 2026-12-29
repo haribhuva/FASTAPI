@@ -9,9 +9,8 @@ import json
 import re
 import time
 from collections.abc import Callable, Iterator, Sequence
-from typing import Any
 
-from app.llm import Prompt, Reply, ToolCall
+from app.llm import Prompt, Reply, Stopped, ToolCall
 
 WORD = re.compile(r"[\w']+")
 TRICK = re.compile(
@@ -38,7 +37,7 @@ def all_text(prompt: Prompt) -> str:
     """Everything that a real model would read, except our rules."""
     found: list[str] = []
 
-    def collect(part: Any) -> None:  # noqa: ANN401
+    def collect(part: object) -> None:
         if isinstance(part, str):
             found.append(part)
         elif isinstance(part, list):
@@ -143,13 +142,12 @@ class FakeModel:
     def make_reply(self, prompt: Prompt) -> Reply:
         """Count about four letters as one token, as with a real model."""
         thought = self.think(prompt)
+        stopped: Stopped = "finished"
         if isinstance(thought, Reply):
-            text, stopped, calls, raw = (
-                *(thought.text, thought.stopped),
-                *(thought.calls, thought.raw),
-            )
+            text, stopped = thought.text, thought.stopped
+            calls, raw = thought.calls, thought.raw
         else:
-            text, stopped, calls = thought, "finished", ()
+            text, calls = thought, ()
             raw = [{"type": "text", "text": text}]
         tokens_out = len(text) // 4 + 20 * len(calls) + 1
         if tokens_out > prompt.most_tokens:

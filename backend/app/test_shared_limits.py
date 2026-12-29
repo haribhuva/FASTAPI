@@ -37,6 +37,7 @@ def test_a_shared_bucket_fills_up_again_and_disappears(shared: Cache) -> None:
     time.sleep(0.12)
     assert small.wait_for("asha") == 0
     # A full bucket and no bucket are the same, so Redis may forget it.
+    assert shared.client is not None
     assert 0 < shared.client.ttl(small.key("asha")) <= 1
 
 
@@ -49,6 +50,7 @@ def test_the_login_guard_is_shared_and_shows_no_address(shared: Cache) -> None:
     assert guesses[5] > 50
     other.was_right("10.0.0.1", "asha@example.com")
     assert one.wait_for("10.0.0.1", "asha@example.com") == 0
+    assert shared.client is not None
     keys = list(shared.client.scan_iter(match=shared.prefix + "*"))
     assert len(keys) == 2
     assert not any(b"asha" in key or b"10.0.0.1" in key for key in keys)

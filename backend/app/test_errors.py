@@ -66,16 +66,15 @@ def test_a_full_pool_is_a_503_and_not_a_mistake(
 @pytest.mark.parametrize(("sqlstate", "status"), [("55P03", 503), ("57014", 500)])
 def test_only_a_busy_lock_is_a_503(sqlstate: str, status: int) -> None:
     class DriverError(Exception):
-        pass
+        def __init__(self) -> None:
+            self.sqlstate = sqlstate
 
     small = FastAPI()
     add_error_handlers(small)
 
     @small.get("/")
     def fail() -> None:
-        problem = DriverError()
-        problem.sqlstate = sqlstate
-        raise OperationalError("UPDATE books", {}, problem)
+        raise OperationalError("UPDATE books", {}, DriverError())
 
     client = TestClient(small, raise_server_exceptions=False)
     assert client.get("/").status_code == status

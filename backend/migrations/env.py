@@ -26,7 +26,8 @@ if lent is not None:
     # A test lends us its own connection.
     run(lent)
 else:
-    fileConfig(context.config.config_file_name, disable_existing_loggers=False)
+    if context.config.config_file_name is not None:
+        fileConfig(context.config.config_file_name, disable_existing_loggers=False)
     engine = make_engine(get_settings().database_address())
     with engine.connect() as connection:
         if engine.dialect.name == "postgresql":

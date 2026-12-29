@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import delete
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.database import open_database
+from app.database import open_database, rows_changed
 from app.models import AiSpending, LendingKey, LoginSession
 from app.request_facts import set_up_logs
 from app.settings import get_settings
@@ -38,7 +38,7 @@ def clean_up(new_session: sessionmaker[Session], now: datetime) -> dict[str, int
     for name, command in old.items():
         # One transaction for each, so that no lock is held for long (lesson 43).
         with new_session.begin() as db:
-            gone[name] = db.execute(command).rowcount
+            gone[name] = rows_changed(db, command)
     logger.info("clean-up: %s", gone)
     return gone
 

@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from datetime import date
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -27,14 +28,17 @@ def two_members(client: TestClient) -> Iterator[None]:
     yield
 
 
-def lend(client: TestClient, book_id: int, member_id: int) -> tuple[int, dict]:
+def lend(
+    client: TestClient, book_id: int, member_id: int
+) -> tuple[int, dict[str, Any]]:
     loan = {"book_id": book_id, "member_id": member_id}
     response = client.post("/loans", json=loan)
     return response.status_code, response.json()
 
 
 def copies(client: TestClient, book_id: int) -> int:
-    return client.get(f"/books/{book_id}").json()["copies"]
+    count: int = client.get(f"/books/{book_id}").json()["copies"]
+    return count
 
 
 def test_a_book_is_lent_and_comes_back(client: TestClient) -> None:
@@ -74,7 +78,9 @@ def test_the_list_sends_the_same_number_of_questions_for_any_length(
     commands = []
 
     @event.listens_for(engine, "before_cursor_execute")
-    def write_down(connection, cursor, command, *rest) -> None:  # noqa: ANN001, ANN002
+    def write_down(
+        connection: object, cursor: object, command: str, *rest: object
+    ) -> None:
         commands.append(command)
 
     def questions() -> int:
@@ -160,7 +166,9 @@ def test_a_bad_review_is_refused(client: TestClient, change: dict[str, int]) -> 
     assert client.post("/books/1/reviews", json=review | change).status_code == 422
 
 
-def lend_with_key(client: TestClient, key: str, **change: int) -> tuple[int, dict]:
+def lend_with_key(
+    client: TestClient, key: str, **change: int
+) -> tuple[int, dict[str, Any]]:
     loan = {"book_id": 2, "member_id": 1} | change
     response = client.post("/loans", json=loan, headers={"Idempotency-Key": key})
     return response.status_code, response.json()
@@ -231,7 +239,9 @@ def test_a_return_locks_the_book_before_the_loan(
     commands = []
 
     @event.listens_for(new_session.kw["bind"], "before_cursor_execute")
-    def write_down(connection, cursor, command, *rest) -> None:  # noqa: ANN001, ANN002
+    def write_down(
+        connection: object, cursor: object, command: str, *rest: object
+    ) -> None:
         commands.append(command.split()[0])
 
     assert client.delete("/loans/1").status_code == 204

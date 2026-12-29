@@ -62,14 +62,15 @@ class SecurityLog:
         level = logging.INFO if calm else logging.WARNING
         logger.log(level, "%s member=%s", event, member_id or "unknown")
         if event in ALARMS and self.is_too_much(event):
-            minutes = SECONDS // 60
-            facts = (ALARMS[event], event, minutes)
-            logger.critical("ALARM: %d times %s within %d minutes", *facts)
+            logger.critical(
+                "ALARM: %d times %s within %d minutes",
+                *(ALARMS[event], event, SECONDS // 60),
+            )
 
         if event == "login_failed" and member_id and self.is_long_attack(member_id):
-            facts = (FAILED_IN_A_DAY, member_id)
             logger.critical(
-                "ALARM: %d times login_failed for member=%s in a day", *facts
+                "ALARM: %d times login_failed for member=%s in a day",
+                *(FAILED_IN_A_DAY, member_id),
             )
 
     def is_long_attack(self, member_id: int) -> bool:

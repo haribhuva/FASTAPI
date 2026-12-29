@@ -122,7 +122,8 @@ class LocalEmbedder:
 
     def question(self, text: str) -> Numbers:
         # Some models treat questions and passages differently, so we keep them apart.
-        return next(iter(self.model.query_embed(text))).tolist()
+        numbers: Numbers = next(iter(self.model.query_embed(text))).tolist()
+        return numbers
 
 
 @once
