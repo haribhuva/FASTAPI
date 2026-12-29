@@ -2,7 +2,7 @@
 
 For the person who looks after the library. Perhaps that is you, at night, and tired. So each part begins with what to do. The reasons are in lesson 103.
 
-> **What was tried, and what was not.** The backup, the restore, the swap in part 4 and the clean-up were run against a real PostgreSQL 16, with a pretend `docker` in front. The commands with the real `docker` were not run here. Try each part once **on a quiet day**.
+> **What was tried, and what was not.** The backup, the restore, the swap in part 4 and the clean-up were run against a real PostgreSQL 16, with a pretend `docker` in front. In December 2026, we also ran the real `docker` commands on one computer: `backup.sh` and `restore.sh`. The swap in part 4 was not tried with it. Try each part once **on a quiet day**.
 
 All commands run on the server, in the folder `backend`. First, once for each window:
 

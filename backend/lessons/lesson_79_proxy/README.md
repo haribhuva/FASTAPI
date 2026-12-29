@@ -2,7 +2,7 @@
 
 After this lesson your app has a safe front door: visitors come in encrypted, and the app still knows who they are.
 
-> **What was checked, and what was not.** We ran our real `Caddyfile` with Caddy 2.11.9 and the Smart Library in production mode, both started directly, without Docker. We used a certificate that Caddy makes itself, only for this computer. The `docker` commands, and a real certificate for a real domain, were **not** tried.
+> **What was checked, and what was not.** We ran our real `Caddyfile` with Caddy 2.11.9 and the Smart Library in production mode, both started directly, without Docker. We used a certificate that Caddy makes itself, only for this computer. In December 2026, we also ran the real `docker` commands on one computer, with other ports. A real certificate for a real domain was **not** tried.
 
 ## 1. The problem
 

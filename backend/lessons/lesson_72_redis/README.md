@@ -2,7 +2,7 @@
 
 After this lesson your app can remember expensive answers, and you know how to keep it from telling old news.
 
-> **What was checked, and what was not.** All programs and numbers come from real runs with PostgreSQL 16.16 and Redis 8.12.2, both started directly on a computer, without Docker. The `docker` commands were **not** run there.
+> **What was checked, and what was not.** All programs and numbers come from real runs with PostgreSQL 16.16 and Redis 8.12.2, both started directly on a computer, without Docker. In December 2026, we also ran the real `docker` commands on one computer: the cache starts, and the app works with it.
 
 ## 1. The problem
 

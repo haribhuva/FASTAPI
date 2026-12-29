@@ -2,7 +2,7 @@
 
 This guide leads from an empty server to a running website. Lesson 102 explains why each step is there.
 
-> **What was tried, and what was not.** The settings, the `Caddyfile`, the scripts and the check from outside were run on our own computer, without Docker. The commands for the server and for Docker come from the official instructions. We have **not** run them on a real server. If a step does not work as written, correct this file. That is part of your work now.
+> **What was tried, and what was not.** The settings, the `Caddyfile`, the scripts and the check from outside were run on our own computer. In December 2026, we also ran the real `docker` commands on one computer, also `deploy/release.sh`. The commands for the server come from the official instructions. We have **not** run them on a real server. If a step does not work as written, correct this file. That is part of your work now.
 
 ## Before you begin
 

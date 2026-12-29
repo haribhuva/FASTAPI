@@ -178,5 +178,5 @@ Now try the [exercises](EXERCISES.md).
 
 - [pgvector](https://github.com/pgvector/pgvector) and [pgvector for Python](https://github.com/pgvector/pgvector-python)
 - [The model bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
-- We ran everything with PostgreSQL 16.16 and pgvector 1.0.0, but not in Docker. The new image was not tried.
+- We ran everything with PostgreSQL 16.16 and pgvector 1.0.0, without Docker. Later, we also started the new image: the tests of the app pass with it.
 - [test_lesson.py](test_lesson.py) and [app/test_passages.py](../../app/test_passages.py) check the claims.

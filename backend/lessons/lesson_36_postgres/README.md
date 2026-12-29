@@ -2,7 +2,7 @@
 
 After this lesson, a real database server runs on your computer, and the Smart Library keeps its books there.
 
-> **What was checked, and what was not.** All programs and numbers in this lesson come from real runs with PostgreSQL 16.16, installed directly on a computer. The `docker` commands were **not** run there, because that computer has no Docker. They follow the official documentation. Please check them on your own device.
+> **What was checked, and what was not.** All programs and numbers in this lesson come from real runs with PostgreSQL 16.16, installed directly on a computer. The `docker` commands follow the official documentation. In December 2026, we also ran the real `docker` commands on one computer: the database starts, and the app works with it.
 
 ## 1. The problem
 

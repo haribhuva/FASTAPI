@@ -2,7 +2,7 @@
 
 After this lesson a machine checks each of your changes, and you can put a new version in place while visitors are inside.
 
-> **What was checked, and what was not.** The releases in this lesson run with real processes, and the numbers are real. We ran the script `deploy/release.sh` with a **pretend** `docker` that only writes down what it is told. We ran the same checks as the file for GitHub on our computer. The file itself has **not** run on GitHub yet.
+> **What was checked, and what was not.** The releases in this lesson run with real processes, and the numbers are real. We ran the script `deploy/release.sh` with a **pretend** `docker` that only writes down what it is told. We ran the same checks as the file for GitHub on our computer. In December 2026, we also ran the real `docker` commands on one computer: during a release, 242 visits came one after another, and none failed. The file for GitHub has **not** run there yet.
 
 ## 1. The problem
 
@@ -131,6 +131,7 @@ With `COPIES=3 bash deploy/release.sh` you choose the number of copies yourself.
 uv sync --locked
 uv run ruff check .
 uv run ruff format --check .
+uv run mypy
 uv run alembic upgrade head
 uv run alembic check
 uv run pytest app
@@ -139,6 +140,8 @@ uv run pytest app
 If all of this passes, a second job builds the image. So you see whether the `Dockerfile` still works.
 
 `alembic check` asks: is there a change in the models without a migration?
+
+`mypy` is a **type checker**. It reads the type hints of `app/`, and finds mistakes without running the code: a value that may be `None`, or a wrong name in a dictionary. It cannot see whether the answer is right. That is the work of the tests.
 
 This course works only inside of `backend`. But GitHub looks for such files only in `.github/workflows`, at the top of the whole repository. **So you must copy it there yourself.** In the top folder:
 

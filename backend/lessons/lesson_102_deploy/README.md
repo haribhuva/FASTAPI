@@ -2,7 +2,7 @@
 
 After this lesson you can choose a host, put the library on the internet, and check from outside that nothing is open that should be closed.
 
-> **What was checked, and what was not.** The check from outside is real. We ran it against our app in production mode, behind the real Caddy, on this computer. We have **not** rented a server, and we have no Docker here. So the steps on a server come from the official instructions, and you will be the first to try them.
+> **What was checked, and what was not.** The check from outside is real. We ran it against our app in production mode, behind the real Caddy, on this computer. In December 2026, we also ran the real `docker` commands on one computer. We have **not** rented a server. So the steps on a server come from the official instructions, and you will be the first to try them.
 
 ## 1. The problem
 

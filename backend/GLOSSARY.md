@@ -400,6 +400,7 @@ A plain-language dictionary. Each lesson adds its new words here, in alphabetica
 | Transaction | Changes that happen all together, or not at all. | Lesson 27 |
 | Trigram | A group of three letters. With them, an index can find the middle of a word. | Lesson 100 |
 | TTL | How long an entry in the cache may live. | Lesson 72 |
+| Type checker | A program that reads the type hints and finds mistakes without running the code. Ours is mypy. | Lesson 80 |
 | Type hint | A note saying what kind of value is expected. Python does not enforce it. | Lesson 3 |
 | Unbounded consumption | Nobody has limited how much a model may be used, and what it may cost. | Lesson 96 |
 | Unit of work | The Session collects changes, and writes them together in the right order. | Lesson 29 |

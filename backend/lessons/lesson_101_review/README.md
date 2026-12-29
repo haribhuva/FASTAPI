@@ -197,7 +197,7 @@ The index from lesson 100 knows groups of **three** letters. With two letters th
 - [app/ai_text.py](../../app/ai_text.py): the filter works word by word.
 - [app/ai_budget.py](../../app/ai_budget.py): an answer that came too late stays on the bill.
 - [app/books.py](../../app/books.py): the search needs three letters.
-- [compose.yaml](../../compose.yaml): the logs have a largest size. [compose.internet.yaml](../../compose.internet.yaml): the proxy listens only on IPv4. (Both were not tried with Docker.)
+- [compose.yaml](../../compose.yaml): the logs have a largest size. [compose.internet.yaml](../../compose.internet.yaml): the proxy listens only on IPv4. (In December 2026, both started with the real Docker.)
 
 ## Checklist
 
