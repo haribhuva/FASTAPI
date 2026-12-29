@@ -125,6 +125,8 @@ Nothing. Our library has a few thousand passages at most, and there the exact se
 
 If you need it one day: make it with `CREATE INDEX CONCURRENTLY` (lesson 43).
 
+> **In Docker**, PostgreSQL gets only 64 MB of shared memory. Building our index then ends with `could not resize shared memory segment ... No space left on device`, although the disk is not full. We saw this error, and that is why `compose.yaml` has the line `shm_size: 1gb`.
+
 ## Remember
 
 - Approximate means: fast, but perhaps one is missing. Recall says how many.

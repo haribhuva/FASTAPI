@@ -32,6 +32,9 @@ services:
     logging: *small-logs
     # PostgreSQL 16 together with pgvector, for the search by meaning (lesson 90).
     image: pgvector/pgvector:1.0.0-pg16-trixie
+    # Docker allows only 64 MB of shared memory. PostgreSQL needs more to build a large
+    # index with several helpers (lesson 91). This is a limit. It takes nothing away.
+    shm_size: 1gb
     # Count each kind of question, and add up its time (lesson 47).
     command: postgres -c shared_preload_libraries=pg_stat_statements
     environment:
