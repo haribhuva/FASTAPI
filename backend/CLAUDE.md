@@ -56,6 +56,7 @@ uv run python lessons/<lesson>/step1_works.py
 uv run pytest lessons/<lesson>            # test one lesson
 uv run ruff check .                       # look for mistakes
 uv run ruff format .                      # tidy the layout
+uv run mypy                               # check the types in app/
 ```
 
 In tests, import by full path so that lessons never mix:

@@ -2,8 +2,8 @@
 #     docker build --tag smart-library .
 
 # First box: here we install the packages. It is thrown away afterwards.
-FROM python:3.14.4-slim-trixie AS packages
-COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /bin/uv
+FROM python:3.14.11-slim-trixie AS packages
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
 WORKDIR /library
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 # Only these two files. So a change of our code does not install everything again.
@@ -11,7 +11,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev
 
 # Second box: only what the app needs to run.
-FROM python:3.14.4-slim-trixie
+FROM python:3.14.11-slim-trixie
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin library
 WORKDIR /library
 COPY --from=packages /library/.venv ./.venv

@@ -7,7 +7,7 @@ uv tree --package fastapi --depth 1
 ```
 
 ```text
-fastapi v0.168.4
+fastapi v0.170.1
 ├── annotated-doc v0.0.7
 ├── anyio v4.16.0
 ├── opentelemetry-api v1.46.2

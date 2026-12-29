@@ -35,7 +35,7 @@ shared. **FastAPI** is a package that helps us build the library's front desk.
 Packages use other packages. A package that yours needs is called a **dependency**.
 
 Packages also change over time, so each new edition gets a **version** number, such as
-`0.168.4`. Different versions can behave differently.
+`0.170.1`. Different versions can behave differently.
 
 Now the important step. Suppose two projects on one computer need different versions of
 the same package. If they share one set of packages, one project loses.
@@ -77,7 +77,7 @@ You should see something like this. Your folder path may differ:
 ```text
 Welcome to the Smart Library
 Python used: /home/dev-243/Desktop/Repos/FASTAPI/backend/.venv/bin/python
-FastAPI version: 0.168.4
+FastAPI version: 0.170.1
 ```
 
 The important lines of [step1_works.py](step1_works.py):
@@ -125,12 +125,12 @@ with an old Starlette. It only asks. It does not install anything in our project
 to learn the rest of this command, so just copy it. It needs the internet:
 
 ```bash
-printf 'fastapi==0.168.4\nstarlette==0.40.0\n' | uv pip compile -
+printf 'fastapi==0.170.1\nstarlette==0.40.0\n' | uv pip compile -
 ```
 
 ```text
 error: No solution found when resolving dependencies
-  cause: Because fastapi>=0.168.4 depends on starlette>=1.6.0 and you require fastapi==0.168.4, we can conclude that you require starlette>=1.6.0.
+  cause: Because fastapi>=0.170.1 depends on starlette>=1.6.0 and you require fastapi==0.170.1, we can conclude that you require starlette>=1.6.0.
          And because you require starlette==0.40.0, we can conclude that your requirements are unsatisfiable.
 ```
 
@@ -193,7 +193,7 @@ uv run python -c "import fastapi; print('our project:', fastapi.__version__)"
 
 ```text
 temporary environment: 0.115.0
-our project: 0.168.4
+our project: 0.170.1
 ```
 
 The first command may also print lines about downloading. Both versions exist on one
@@ -255,7 +255,7 @@ Now try the [exercises](EXERCISES.md).
 
 - `reference/fastapi/docs/en/docs/virtual-environments.md`
 - `pyproject.toml` and `uv.lock` in this project
-- FastAPI's Starlette requirement: `Requires-Dist` in the installed FastAPI 0.168.4
+- FastAPI's Starlette requirement: `Requires-Dist` in the installed FastAPI 0.170.1
 - All output above came from running the commands on Python 3.14.4 with uv 0.13.9.
   [test_lesson.py](test_lesson.py) checks the three programs. The two version commands in
   sections 4 and 5 need the internet, so they were run by hand.

@@ -25,7 +25,7 @@ def test_step1_uses_the_project_environment() -> None:
     result = run("step1_works.py")
     assert result.returncode == 0
     assert ".venv" in result.stdout
-    assert "FastAPI version: 0.168.4" in result.stdout
+    assert "FastAPI version: 0.170.1" in result.stdout
 
 
 def test_step1_fails_without_the_project_packages() -> None:

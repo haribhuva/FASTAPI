@@ -72,7 +72,7 @@ our own local app.
 
 | Source | Where |
 |---|---|
-| FastAPI 0.168.4 | `reference/fastapi/` (docs in `docs/`, examples in `docs_src/`) |
+| FastAPI 0.170.1 | `reference/fastapi/` (docs in `docs/`, examples in `docs_src/`) |
 | SQLAlchemy 2.1.10 | `reference/sqlalchemy/` (docs in `doc/build/`, examples in `examples/`) |
 | OWASP Top 10:2025 | https://owasp.org/Top10/2025/ |
 | OWASP API Security Top 10, 2023 | https://owasp.org/API-Security/ |
@@ -97,7 +97,7 @@ on 2026-12-24. Confirm how it treats SSRF before writing about it.
   because SQLite hides indexing and concurrency problems.
 - Something on this computer already uses port 5432. The course database uses
   port 5433.
-- Type hints everywhere, Ruff for linting, pytest for tests.
+- Type hints everywhere, Ruff for linting, mypy for types in `app/`, pytest for tests.
 - Add each new package in the lesson that first needs it.
 - FastAPI's `TestClient` needs the `httpx2` package. The older `httpx` still works
   but is deprecated in the installed Starlette 1.11.2.

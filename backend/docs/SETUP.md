@@ -30,7 +30,7 @@ You should see:
 
 ```text
 Python 3.14.4
-0.168.4 2.1.10
+0.170.1 2.1.10
 ```
 
 The last part of the Python number may be higher. That is fine.
@@ -52,7 +52,7 @@ uv sync
 **2. Download the reference code.** We use it only to check facts. Git ignores it.
 
 ```bash
-git clone --depth 1 --branch 0.168.4 https://github.com/fastapi/fastapi.git reference/fastapi
+git clone --depth 1 --branch 0.170.1 https://github.com/fastapi/fastapi.git reference/fastapi
 git clone --depth 1 --branch rel_2_1_10 https://github.com/sqlalchemy/sqlalchemy.git reference/sqlalchemy
 ```
 
