@@ -40,7 +40,7 @@ def lend_basket(session: Session, book_ids: list[int], member_id: int) -> bool:
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from lessons.lesson_39_last_copy.library import Base, Book, Loan
@@ -65,8 +65,9 @@ def test_one_member_gets_the_whole_basket(postgres: Engine) -> None:
         answers = list(pool.map(visit, [[1, 2], [2, 1]], [1, 2]))
     assert sorted(answers) == [False, True]
     with Session(postgres) as session:
-        assert len({loan.member_id for loan in session.query(Loan)}) == 1
-        assert session.query(Loan).count() == 2
+        loans = session.scalars(select(Loan)).all()
+        assert len({loan.member_id for loan in loans}) == 1
+        assert len(loans) == 2
 ```
 
 Try it without `sorted`: there is a deadlock. Now remove the `Barrier` too: the test is green, although the code is wrong. That is the nasty thing about such mistakes.

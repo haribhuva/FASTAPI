@@ -9,8 +9,8 @@ from pathlib import Path
 # Lets this file find the lesson's code when it is run directly.
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
-from lessons.lesson_03_functions.step1_works import find_book  # noqa: E402
-from lessons.lesson_03_functions.step3_better import build_catalogue  # noqa: E402
+from lessons.lesson_03_functions.step1_works import find_book
+from lessons.lesson_03_functions.step3_better import build_catalogue
 
 NUMBER_OF_BOOKS = 100_000
 

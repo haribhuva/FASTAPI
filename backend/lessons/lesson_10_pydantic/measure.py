@@ -12,7 +12,7 @@ from pydantic import TypeAdapter
 # Lets this file find the lesson's code when it is run directly.
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
-from lessons.lesson_10_pydantic.step3_better import NewBook  # noqa: E402
+from lessons.lesson_10_pydantic.step3_better import NewBook
 
 NUMBER_OF_BOOKS = 20_000
 one_book = {

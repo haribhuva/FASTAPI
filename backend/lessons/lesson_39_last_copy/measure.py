@@ -6,7 +6,7 @@ Run: uv run python -m lessons.lesson_39_last_copy.measure
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
 from app.practice_database import practice_database
@@ -37,7 +37,7 @@ def measure(lend: Lend, same_book: bool) -> float:
                 pool.submit(lend_often, engine, lend, book_id, LOANS // LIBRARIANS)
         needed = time.perf_counter() - start
         with Session(engine) as session:
-            assert session.query(Loan).count() == LOANS
+            assert session.scalar(select(func.count(Loan.id))) == LOANS
         return needed
 
 

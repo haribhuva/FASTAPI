@@ -4,6 +4,7 @@ from typing import Annotated, Any
 
 from fastapi import Body, FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from lessons.lesson_69_api_top10.library import Book, Member, ask_service, filled
@@ -35,7 +36,7 @@ def change_me(changes: Annotated[dict[str, Any], Body()]) -> dict[str, Any]:
 @app.get("/v0/members")  # "The old app still needs it. We delete it next month."
 def old_list() -> list[dict[str, Any]]:
     with Session(engine) as session:
-        return [as_dict(member) for member in session.query(Member)]
+        return [as_dict(member) for member in session.scalars(select(Member))]
 
 
 @app.put("/books/{isbn}")

@@ -29,7 +29,7 @@ In `my_app.py` in this folder, write an ASGI app without any framework:
 
 - `GET /hello` answers with status 200 and the JSON `{"message": "Welcome"}`.
 - Every other path answers with 404.
-- `GET` is the only method on `/hello`. Every other method answers with 405.
+- `GET` is the only method on `/hello`. Every other method answers with 405. (FastAPI itself makes one exception since version 0.170: whoever may `GET` a page may also ask with `HEAD`, which means "only the headers, please". You may leave that out.)
 
 Start from [step1_works.py](step1_works.py). `scope["method"]` holds the method. Start it from `backend`:
 

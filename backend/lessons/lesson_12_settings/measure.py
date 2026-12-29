@@ -14,7 +14,7 @@ from pathlib import Path
 # Lets this file find the lesson's code when it is run directly.
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
-from lessons.lesson_12_settings.step3_better import (  # noqa: E402
+from lessons.lesson_12_settings.step3_better import (
     Settings,
     get_settings,
 )

@@ -6,7 +6,7 @@ import os
 # the numbers jump. It must stand before numpy is loaded.
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-import numpy as np  # noqa: E402
+import numpy as np
 
 NUMBERS = 1_024
 

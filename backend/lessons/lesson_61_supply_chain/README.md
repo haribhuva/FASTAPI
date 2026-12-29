@@ -35,12 +35,12 @@ uv run python -m lessons.lesson_61_supply_chain.step1_works
 ```
 
 ```text
-chosen by us: 17
-in the lock:  45
+chosen by us: 25
+in the lock:  89
 came along:   annotated-doc, annotated-types, anyio, argon2-cffi, ...
 ```
 
-We chose 17. The others **came along**, because our packages need them. (The numbers grow with later lessons. A few are only for other systems, such as Windows, so they are in the list, but not on your computer.)
+We chose 25 for the whole course, also for later lessons. The others **came along**, because our packages need them. (A few are only for other systems, such as Windows, so they are in the list, but not on your computer.)
 
 Look at one entry in `uv.lock`:
 

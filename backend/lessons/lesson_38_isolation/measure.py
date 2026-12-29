@@ -7,7 +7,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from app.practice_database import practice_database
@@ -30,7 +30,7 @@ def work(engine: Engine, level: str, book_ids: list[int], tries: Counter) -> Non
 
 def measure(engine: Engine, level: str, same_book: bool) -> None:
     with Session(engine) as session:
-        for book in session.query(Book):
+        for book in session.scalars(select(Book)):
             book.copies = 0
         session.commit()
     tries = Counter()
@@ -40,7 +40,7 @@ def measure(engine: Engine, level: str, same_book: bool) -> None:
             pool.submit(work, engine, level, [1 if same_book else n], tries)
     needed = time.perf_counter() - start
     with Session(engine) as session:
-        copies = sum(book.copies for book in session.query(Book))
+        copies = sum(book.copies for book in session.scalars(select(Book)))
     kind = "same book" if same_book else "own book "
     print(
         f"{level:16} {kind} {needed:6.2f} s", tries["tries"], "tries,", copies, "copies"

@@ -10,7 +10,7 @@ def find_at_any_price(library: OtherLibrary, title: str) -> str | None:
     for _ in range(5):
         try:
             return library.find(title)
-        except Exception:  # noqa: BLE001, S112
+        except Exception:
             continue
     return None
 

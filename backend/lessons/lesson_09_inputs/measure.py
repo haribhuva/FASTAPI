@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 # Lets this file find the lesson's code when it is run directly.
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
-from lessons.lesson_09_inputs import step2_breaks, step3_better  # noqa: E402
+from lessons.lesson_09_inputs import step2_breaks, step3_better
 
 
 def measure(name: str, app: FastAPI, address: str) -> None:

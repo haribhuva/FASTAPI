@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.practice_database import practice_database
@@ -27,7 +28,7 @@ def move(
 
 
 def copies(session: Session) -> list[int]:
-    return [book.copies for book in session.query(Book).order_by(Book.id)]
+    return [book.copies for book in session.scalars(select(Book).order_by(Book.id))]
 
 
 if __name__ == "__main__":
